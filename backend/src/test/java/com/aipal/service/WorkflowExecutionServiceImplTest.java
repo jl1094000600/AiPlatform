@@ -25,6 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -247,6 +249,9 @@ class WorkflowExecutionServiceImplTest {
         service = createService(workflow(simpleDefinition()), stored, mock(AgentRegistry.class));
         WorkflowReliabilityService reliability = mock(WorkflowReliabilityService.class);
         when(reliability.finishCas(any(), any(), any(), any())).thenReturn(true);
+        // Happy path: the lease is granted (the rejection path is covered by
+        // WorkflowRepairVerificationTest.aWorkerWithoutTheLeaseMustNotStartExecution).
+        when(reliability.acquireLease(anyString(), anyString(), anyInt())).thenReturn(true);
         org.springframework.test.util.ReflectionTestUtils.setField(service, "workflowReliabilityService", reliability);
 
         service.triggerWorkflow(1L, "MANUAL", Map.of());

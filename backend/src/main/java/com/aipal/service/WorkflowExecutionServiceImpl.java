@@ -1031,7 +1031,10 @@ public class WorkflowExecutionServiceImpl implements WorkflowExecutionService {
         }
         boolean acquired = workflowReliabilityService.acquireLease(executionId, workerId, LEASE_SECONDS);
         if (!acquired) {
-            log.warn("Workflow execution {} lease not acquired by {} before start", executionId, workerId);
+            // RV-001: another worker owns this execution; starting anyway would run
+            // side effects without the lease and race its heartbeat/recovery.
+            throw new IllegalStateException(
+                    "Workflow execution lease not acquired: " + executionId + " (owner " + workerId + ")");
         }
     }
 

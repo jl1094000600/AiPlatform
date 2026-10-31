@@ -436,6 +436,10 @@ const executions = ref([])
 const workflowVersions = ref([])
 const viewingVersion = ref(null)
 const editorLocked = ref(false)
+// RV-007: every navigation invalidates in-flight loads; a late A response must
+// never overwrite the workflow the user opened next.
+let requestGeneration = 0
+const nextGeneration = () => ++requestGeneration
 const canvasEditable = computed(() => !editorLocked.value && canManageWorkflow.value && !workflowSupportMessage.value)
 const showVersionDetail = ref(false)
 const activeVersion = ref(null)
@@ -542,6 +546,7 @@ const loadExecutions = async (workflowId) => {
 }
 
 const createNewWorkflow = () => {
+  nextGeneration()
   if (!canManageWorkflow.value) {
     ElMessage.warning('当前账号无工作流管理权限')
     return
@@ -601,10 +606,12 @@ const editWorkflow = async (row) => {
     ElMessage.warning('当前账号无工作流管理权限')
     return
   }
+  const generation = nextGeneration()
   isEditing.value = true
   viewingVersion.value = null
   try {
     const res = await api.getWorkflow(row.id)
+    if (generation !== requestGeneration) return
     if (res.data.code === 200) {
       currentWorkflow.value = res.data.data || {}
       try {
@@ -626,6 +633,7 @@ const editWorkflow = async (row) => {
       showEditor.value = true
     }
   } catch (e) {
+    if (generation !== requestGeneration) return
     console.error('加载编排详情失败', e)
     ElMessage.error('加载编排详情失败')
   }
@@ -668,9 +676,37 @@ const triggerWorkflow = async (row) => {
 }
 
 const viewExecutions = async (row) => {
-  await loadExecutions(row.id)
-  currentWorkflow.value = { id: row.id, workflowName: row.workflowName }
-  showEditor.value = true
+  // RV-006: history must carry its own workflow context. Setting only id/name left
+  // the previous workflow's nodes on the canvas, so publishing wrote B's graph into A.
+  const generation = nextGeneration()
+  try {
+    const res = await api.getWorkflow(row.id)
+    if (generation !== requestGeneration) return
+    if (res.data.code !== 200) {
+      ElMessage.error('加载编排历史失败')
+      return
+    }
+    const workflow = res.data.data || {}
+    currentWorkflow.value = workflow
+    try {
+      const triggerConfig = JSON.parse(workflow.triggerConfig || '{}')
+      currentWorkflow.value.cron = triggerConfig.cron || ''
+      currentWorkflow.value.eventType = triggerConfig.eventType || ''
+    } catch (_) {
+      currentWorkflow.value.cron = ''
+      currentWorkflow.value.eventType = ''
+    }
+    const storedLayout = readStoredLayout(workflow)
+    hydrateCanvasFromDefinition(workflow.workflowDefinition, storedLayout)
+    viewingVersion.value = null
+    editorLocked.value = true
+    showEditor.value = true
+    await loadExecutions(row.id)
+  } catch (e) {
+    if (generation !== requestGeneration) return
+    console.error('加载编排历史失败', e)
+    ElMessage.error('加载编排历史失败')
+  }
 }
 
 // Drag and Drop

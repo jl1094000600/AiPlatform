@@ -238,15 +238,30 @@ public class WorkflowReliabilityService {
                 .lt(WorkflowExecution::getLeaseUntil, LocalDateTime.now()));
         int recovered = 0;
         for (WorkflowExecution execution : expired) {
-            boolean won = finishCas(execution.getExecutionId(), "FAILED", null,
-                    reason == null ? "Recovered after lease expiry" : reason);
-            if (won) {
-                executionMapper.update(null, new LambdaUpdateWrapper<WorkflowExecution>()
-                        .eq(WorkflowExecution::getExecutionId, execution.getExecutionId())
-                        .setSql("recover_count = COALESCE(recover_count, 0) + 1"));
-                recordEvent(execution.getExecutionId(), "RECOVERED", null, "lease expired");
-                recovered++;
+            // RV-002: re-check expiry inside the update. Between the scan read and
+            // this write the live owner may have renewed; killing that row would
+            // destroy a healthy execution.
+            LocalDateTime now = LocalDateTime.now();
+            String terminalMessage = reason == null ? "Recovered after lease expiry" : reason;
+            int updated = executionMapper.update(null, new LambdaUpdateWrapper<WorkflowExecution>()
+                    .eq(WorkflowExecution::getExecutionId, execution.getExecutionId())
+                    .in(WorkflowExecution::getStatus, recoverable)
+                    .isNotNull(WorkflowExecution::getLeaseUntil)
+                    .lt(WorkflowExecution::getLeaseUntil, now)
+                    .set(WorkflowExecution::getStatus, "FAILED")
+                    .set(WorkflowExecution::getResult, null)
+                    .set(WorkflowExecution::getErrorMessage, terminalMessage)
+                    .set(WorkflowExecution::getEndTime, now)
+                    .set(WorkflowExecution::getLeaseUntil, null)
+                    .set(WorkflowExecution::getOwner, null));
+            if (updated == 0) {
+                continue;
             }
+            executionMapper.update(null, new LambdaUpdateWrapper<WorkflowExecution>()
+                    .eq(WorkflowExecution::getExecutionId, execution.getExecutionId())
+                    .setSql("recover_count = COALESCE(recover_count, 0) + 1"));
+            recordEvent(execution.getExecutionId(), "RECOVERED", null, "lease expired");
+            recovered++;
         }
         return recovered;
     }

@@ -63,9 +63,11 @@ public class BillingService {
 
     public Map<String, Object> getCostTrends(LocalDate startDate, LocalDate endDate, Long agentId, Long bizModuleId,
                                             Long userId, String username, String source) {
-        List<BillingEntry> entries = queryEntries(startDate, endDate, agentId, bizModuleId, userId, username, source);
-        LocalDate start = startDate != null ? startDate : LocalDate.now().minusDays(6);
-        LocalDate end = endDate != null ? endDate : LocalDate.now();
+        // RV-004: validate the defaulted window before any query or trend build.
+        LocalDate[] range = effectiveRange(startDate, endDate);
+        LocalDate start = range[0];
+        LocalDate end = range[1];
+        List<BillingEntry> entries = queryEntries(start, end, agentId, bizModuleId, userId, username, source);
         List<Map<String, Object>> points = new ArrayList<>();
 
         for (LocalDate day = start; !day.isAfter(end); day = day.plusDays(1)) {
@@ -141,6 +143,10 @@ public class BillingService {
         if (source != null && !source.isBlank() && !LEDGER_SOURCES.contains(source.trim().toUpperCase(Locale.ROOT))) {
             throw new IllegalArgumentException(ErrorCode.BILLING_SOURCE_INVALID.getMessage(source));
         }
+        // RV-003/004: validate the effective range. Query span and record age are
+        // different concerns — a two-day range from two years ago is still two days.
+        // Defaults must be applied before this check so a defaulted start cannot
+        // bypass the limit or silently reverse the range.
         if (startDate != null && endDate != null) {
             if (startDate.isAfter(endDate)) {
                 throw new IllegalArgumentException(ErrorCode.BILLING_DATE_RANGE_INVALID.getMessage());
@@ -149,10 +155,14 @@ public class BillingService {
                 throw new IllegalArgumentException(ErrorCode.BILLING_QUERY_RANGE_EXCEEDED.getMessage(MAX_QUERY_RANGE_DAYS));
             }
         }
-        LocalDate bound = startDate != null ? startDate : endDate;
-        if (bound != null && bound.isBefore(LocalDate.now().minusDays(MAX_QUERY_RANGE_DAYS))) {
-            throw new IllegalArgumentException(ErrorCode.BILLING_QUERY_RANGE_EXCEEDED.getMessage(MAX_QUERY_RANGE_DAYS));
-        }
+    }
+
+    /** Apply the documented defaults, then validate the effective window. */
+    private LocalDate[] effectiveRange(LocalDate startDate, LocalDate endDate) {
+        LocalDate start = startDate != null ? startDate : LocalDate.now().minusDays(6);
+        LocalDate end = endDate != null ? endDate : LocalDate.now();
+        validateFilters(start, end, null);
+        return new LocalDate[] { start, end };
     }
 
     private List<BillingEntry> queryEntries(LocalDate startDate, LocalDate endDate, Long agentId, Long bizModuleId,
