@@ -47,6 +47,10 @@ public class RealtimeAsrSessionService {
 
     public SessionTicket requireSession(String sessionId, String token) {
         cleanupExpired();
+        // DEF-010: ConcurrentHashMap.get(null) throws NPE; reject blank ids as client errors.
+        if (sessionId == null || sessionId.isBlank()) {
+            throw new IllegalArgumentException("Invalid realtime ASR session");
+        }
         SessionTicket ticket = sessions.get(sessionId);
         if (ticket == null || token == null || !token.equals(ticket.token()) || ticket.expired()) {
             throw new IllegalArgumentException("Invalid realtime ASR session");

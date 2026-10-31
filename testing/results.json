@@ -1,0 +1,1242 @@
+{
+  "baseline": "00978f0",
+  "date": "2026-10-31",
+  "scope": "platform only; independent Agent business and standalone Embedding implementation excluded",
+  "inventory": {
+    "controllers": 52,
+    "routes": 356,
+    "businessGroups": 21,
+    "designedScenarios": 173,
+    "coverageStates": {
+      "PARTIAL": 54,
+      "DESIGNED": 59,
+      "ENVIRONMENT": 19,
+      "AUTOMATED": 41
+    }
+  },
+  "backend": {
+    "command": "mvn -o -B verify",
+    "status": "FAILED_EXPECTED_OPEN_DEFECTS",
+    "tests": 1425,
+    "failures": 20,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 1405,
+    "httpAccessCases": 702,
+    "newBusinessAndTransactionCases": 105,
+    "previousCases": 618,
+    "suites": [
+      {
+        "suite": "com.aipal.agent.TtsAgentTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.budget.RunBudgetGuardTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.tool.MemorySearchToolTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.tool.ModelAskToolTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.tool.builtin.AskUserToolTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.tool.builtin.FsToolsPathSafetyTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.tool.builtin.ShellExecToolTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.tool.builtin.TaskToolsTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.trace.RunTracerTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.workspace.DockerWorkspaceRealIntegrationTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.workspace.DockerWorkspaceStubTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.workspace.LocalWorkspaceTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.workspace.PosixWorkspaceFilesTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.workspace.ShellCommandGuardTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.workspace.WorkspaceFactoryFailClosedTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.workspace.WorkspaceManagerTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.agent.runtime.workspace.WorkspacePathsTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.common.GlobalExceptionHandlerTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.common.PasswordEncoderTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.config.JwtConfigTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.config.ModelCapabilitySchemaInitializerTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.config.ProjectCollaborationSchemaInitializerTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.config.PublicApiWhitelistTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.config.SecurityConfigurationTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.config.TenantContextTaskDecoratorTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.config.TenantSecurityWorkspaceMigrationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.config.WebConfigTenantFillTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.config.WorkflowMenuSeedTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.A2AControllerPermissionTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.AgentGraphControllerTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.AgentRunControllerTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.AgentRuntimeContractTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.AgentRuntimeEnumContractTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.AgentToolControllerTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.AlertControllerPermissionTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.AuthControllerWebMvcTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.BenchmarkControllerContractTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.MonitorControllerNewApiTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.MonitorControllerTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.PlatformHttpAccessScenariosTest",
+        "tests": 702,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.ProjectWorkspacePermissionTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.TenantManagementControllerSecurityTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.WorkflowControllerContractTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.controller.WorkspaceControllerTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.dto.AgentRuntimeConfigViewTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.integration.AgentGraphIntegrationTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.integration.AgentRuntimeMySqlConcurrencyTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.security.HeartbeatAuthenticatorTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.security.TenantContextTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.security.TenantTaskRunnerTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.A2ASessionKeyTenantIsolationTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.A2ASessionKeyTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentGraphServiceTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentLoopExecutorTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentQualityMetricCalculatorTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentRegistryCacheTenantIsolationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentRegistryServiceImplTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentRegistryTenantIsolationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentRunApprovalWaitingPathTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentRunCancelTenantBoundaryTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentRunExecutionServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentRunExecutionSnapshotServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentRunSnapshotCryptoTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentRunStreamEventServiceTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentRunTerminalReclaimTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentRunTimeoutServiceTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentRuntimeConfigServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentRuntimeDispatcherConcurrencyLimitTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentServiceRuntimeStatusTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentTaskServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentToolApprovalServiceTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentToolExecutorTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentToolPermissionEvaluatorTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentToolRegistryServiceTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentToolResponseServiceTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AgentToolSnapshotServiceTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AlertServiceTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AutomationBuildTestExecutionServiceTest",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AutomationCommandGuardTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AutomationPipelineServiceTest",
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.AutomationTestExecutionFailClosedTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.BillingBusinessScenariosTest",
+        "tests": 11,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": [
+          {
+            "test": "reversedDateRangeIsRejectedInsteadOfReturningAnEmptySuccess",
+            "kind": "failure"
+          },
+          {
+            "test": "billExportQuotesCommasQuotesAndNewlines",
+            "kind": "failure"
+          },
+          {
+            "test": "unknownLedgerSourceCannotSilentlyBroadenTheQuery(String)[1]",
+            "kind": "failure"
+          },
+          {
+            "test": "unknownLedgerSourceCannotSilentlyBroadenTheQuery(String)[2]",
+            "kind": "failure"
+          }
+        ]
+      },
+      {
+        "suite": "com.aipal.service.BusinessDashboardServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.CallRecordServiceRuntimeStatusTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.CallRecordServiceTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.CriteriaEngineServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.CustomerServiceTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.DataGeneratorServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.DatasetServiceTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.DeliveryConfigurationScenariosTest",
+        "tests": 11,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": [
+          {
+            "test": "blankDisabledRuleDoesNotCrashStandardCreation",
+            "kind": "failure"
+          }
+        ]
+      },
+      {
+        "suite": "com.aipal.service.EvaluationServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.EvaluationStatisticsServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.ExecutionChainServiceTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.GovernanceBusinessScenariosTest",
+        "tests": 7,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": [
+          {
+            "test": "unknownDetectorCannotSilentlyDisableABlockingPolicy",
+            "kind": "failure"
+          },
+          {
+            "test": "malformedBlockingRegexIsRejectedAtPolicyCreation",
+            "kind": "failure"
+          },
+          {
+            "test": "laterMajorMatchCannotDowngradeACriticalFinding",
+            "kind": "failure"
+          }
+        ]
+      },
+      {
+        "suite": "com.aipal.service.HeartbeatManagementServiceImplTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.MemoryWorkspaceAuthorizationDatabaseTest",
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.ModelServiceCapabilityTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.ModelTrainingServiceTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.MultimodalModelClientTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.ProjectAssignmentDatabaseTest",
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.ProjectCollaborationModelServiceTest",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.ProjectDiscussionServiceTest",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.ProjectDraftTransactionScenariosTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.ProjectPrivateAskServiceTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.ProjectTaskDraftServiceTest",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.ProjectTeamRunTransactionTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.ProjectWarRoomServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.ProjectWorkspaceContextServiceTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.PromptBusinessScenariosTest",
+        "tests": 8,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": [
+          {
+            "test": "deleteCannotUseAnotherPromptsTestCaseId",
+            "kind": "failure"
+          },
+          {
+            "test": "updateCannotUseAnotherPromptsTestCaseId",
+            "kind": "failure"
+          }
+        ]
+      },
+      {
+        "suite": "com.aipal.service.RagBusinessScenariosTest",
+        "tests": 20,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": [
+          {
+            "test": "nonnumericEmbeddingValuesAreRejectedInsteadOfConvertedToZero",
+            "kind": "failure"
+          }
+        ]
+      },
+      {
+        "suite": "com.aipal.service.RagChunkerTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.RagHybridChunkerTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.RealtimeAsrBusinessScenariosTest",
+        "tests": 7,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": [
+          {
+            "test": "invalidSessionIdIsAControlledClientError",
+            "kind": "failure"
+          }
+        ]
+      },
+      {
+        "suite": "com.aipal.service.RequirementAttachmentServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.RequirementDraftServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.RequirementPrdRevisionServiceTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.SkillServiceTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.TenantAuthServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.TestCaseGenerationServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.UserServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.WorkflowAgentRunAdapterTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.WorkflowDatabaseScenariosTest",
+        "tests": 18,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": [
+          {
+            "test": "leaseCannotBeStolenFromALiveOwner",
+            "kind": "failure"
+          },
+          {
+            "test": "approvalPauseContinuesRenewingItsWorkersLease",
+            "kind": "failure"
+          }
+        ]
+      },
+      {
+        "suite": "com.aipal.service.WorkflowDefinitionDslV1Test",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.WorkflowDefinitionServiceTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.WorkflowExecutionServiceImplTest",
+        "tests": 11,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": [
+          {
+            "test": "productionEntryAcquiresARecoveryLeaseBeforeRunning",
+            "kind": "failure"
+          }
+        ]
+      },
+      {
+        "suite": "com.aipal.service.WorkflowReliabilityServiceTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.WorkflowServiceTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.WorkflowTriggerServiceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.WorkflowTryRunAndNodeTraceTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.WorkflowVariableResolverTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.WorkflowVersionServiceTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.memory.MemoryAccessScopeResolverTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.memory.MemoryBudgetAndTraceScenariosTest",
+        "tests": 6,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": [
+          {
+            "test": "invalidNegativeBudgetCannotProduceNegativeTokenAccounting(int)[1]",
+            "kind": "failure"
+          },
+          {
+            "test": "invalidNegativeBudgetCannotProduceNegativeTokenAccounting(int)[2]",
+            "kind": "failure"
+          }
+        ]
+      },
+      {
+        "suite": "com.aipal.service.memory.MemoryPiiSanitizerTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": []
+      },
+      {
+        "suite": "com.aipal.service.memory.MemoryPolicyBusinessScenariosTest",
+        "tests": 8,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0,
+        "failingTests": [
+          {
+            "test": "unknownScopeTypeCannotCreateAnUnresolvablePolicy",
+            "kind": "failure"
+          },
+          {
+            "test": "invalidRecallModeIsRejected(String)[1]",
+            "kind": "failure"
+          },
+          {
+            "test": "invalidRecallModeIsRejected(String)[2]",
+            "kind": "failure"
+          }
+        ]
+      }
+    ]
+  },
+  "frontend": {
+    "command": "npm run test:business",
+    "status": "FAILED_EXPECTED_OPEN_DEFECTS",
+    "newCases": 25,
+    "passed": 12,
+    "failed": 13,
+    "legacyRegression": "PASS: BusinessOperations, ModelCapabilities, 18 assignment checks and 29 workflow checks"
+  },
+  "consumer": {
+    "command": "npm test",
+    "tests": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "defectGroups": 19,
+  "limitations": [
+    "Scenario design is not execution evidence.",
+    "Access gates are tested without downstream business services.",
+    "H2 transactions and HTTP stubs do not prove real MySQL/Redis/Chroma/model/browser/UAT acceptance.",
+    "Backend verify stops at failed tests; final packaging was not passed.",
+    "No independent Agent functionality is included in the final acceptance scope."
+  ],
+  "latestRepairVerification": {
+    "date": "2026-10-31",
+    "report": "testing/repair-verification.json",
+    "status": "NOT_READY_FOR_RELEASE",
+    "backend": {
+      "tests": 1431,
+      "failures": 6,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1425
+    },
+    "frontend": {
+      "tests": 31,
+      "passed": 29,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    }
+  }
+}

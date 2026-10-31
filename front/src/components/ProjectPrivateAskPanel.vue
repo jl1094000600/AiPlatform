@@ -63,10 +63,11 @@ function convert() {
 
 function clear() {
   thread.value = []
+  question.value = ''
   emit('clear')
 }
 
-defineExpose({ pushAnswer, thread })
+defineExpose({ pushAnswer, thread, clear })
 </script>
 
 <style scoped>

@@ -25,6 +25,9 @@ jobs:
       - name: Validate Compose topology and mounts
         run: node scripts/check-compose.mjs
 
+      - name: Require business scenarios for every API controller
+        run: node scripts/check-business-scenarios.mjs
+
   backend:
     runs-on: ubuntu-latest
     defaults:
@@ -43,6 +46,14 @@ jobs:
 
       - name: Test and package backend
         run: mvn -B clean verify
+
+      - name: Preserve backend test evidence on success or failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-results
+          path: backend/target/surefire-reports/
+          if-no-files-found: ignore
 
       - name: Build backend image
         run: docker build -f deploy/Dockerfile -t ai-platform-backend:${{ github.sha }} .

@@ -1,5 +1,6 @@
 package com.aipal.service;
 
+import com.aipal.common.ErrorCode;
 import com.aipal.dto.RagIngestionRequest;
 import com.aipal.dto.RagIngestionResponse;
 import com.aipal.entity.AiModel;
@@ -266,18 +267,40 @@ public class RagService {
         }
 
         List<List<Double>> embeddings = new ArrayList<>();
-        for (JsonNode item : data) {
+        Integer expectedDimension = null;
+        for (int position = 0; position < data.size(); position++) {
+            JsonNode item = data.get(position);
+            JsonNode indexNode = item.path("index");
+            if (!indexNode.isMissingNode() && (!indexNode.canConvertToInt() || indexNode.asInt() != position)) {
+                throw new IllegalStateException(ErrorCode.EMBEDDING_VECTOR_INVALID.getMessage("index mismatch at position " + position));
+            }
             JsonNode vector = item.path("embedding");
             if (!vector.isArray() || vector.isEmpty()) {
-                throw new IllegalStateException("Embedding response contains an empty vector");
+                throw new IllegalStateException(ErrorCode.EMBEDDING_VECTOR_INVALID.getMessage("empty vector at position " + position));
             }
-            List<Double> values = new ArrayList<>();
+            if (expectedDimension == null) {
+                expectedDimension = vector.size();
+            } else if (vector.size() != expectedDimension) {
+                throw new IllegalStateException(ErrorCode.EMBEDDING_VECTOR_INVALID.getMessage("dimension mismatch at position " + position));
+            }
+            List<Double> values = new ArrayList<>(vector.size());
             for (JsonNode number : vector) {
-                values.add(number.asDouble());
+                values.add(requireFiniteDouble(number));
             }
             embeddings.add(values);
         }
         return embeddings;
+    }
+
+    private double requireFiniteDouble(JsonNode node) {
+        if (node == null || !node.isNumber()) {
+            throw new IllegalStateException(ErrorCode.EMBEDDING_VECTOR_INVALID.getMessage("non-numeric element"));
+        }
+        double value = node.doubleValue();
+        if (!Double.isFinite(value)) {
+            throw new IllegalStateException(ErrorCode.EMBEDDING_VECTOR_INVALID.getMessage("non-finite element"));
+        }
+        return value;
     }
 
     private void writeToChroma(RagIngestionRecord record, List<String> chunks, List<List<Double>> embeddings) throws Exception {

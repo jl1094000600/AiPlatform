@@ -42,6 +42,18 @@ public enum ErrorCode {
     TOOL_INPUT_FIELD_MUST_BE_INTEGER(400, "Tool input field must be integer: %s"),
     TOOL_INPUT_FIELD_BELOW_MIN(400, "Tool input field below minimum: %s"),
     TOOL_INPUT_FIELD_ABOVE_MAX(400, "Tool input field above maximum: %s"),
+    BILLING_DATE_RANGE_INVALID(400, "开始日期不能晚于结束日期"),
+    BILLING_QUERY_RANGE_EXCEEDED(400, "查询范围不能超过 %s 天"),
+    BILLING_SOURCE_INVALID(400, "未知的账本来源: %s"),
+    PROMPT_TEST_CASE_NOT_FOUND(400, "测试样例不存在: %s"),
+    PROMPT_TEST_CASE_PROMPT_MISMATCH(400, "测试样例 %s 不属于提示词 %s"),
+    ASR_SESSION_INVALID(400, "Invalid realtime ASR session"),
+    MEMORY_RECALL_MODE_INVALID(400, "不支持的 recallMode: %s"),
+    MEMORY_SCOPE_TYPE_INVALID(400, "不支持的 scopeType: %s"),
+    POLICY_DETECTOR_UNKNOWN(400, "未知的 detectorType: %s"),
+    POLICY_REGEX_INVALID(400, "阻断策略正则无效: %s"),
+    POLICY_CONFIG_INVALID(400, "策略配置无效: %s"),
+    EMBEDDING_VECTOR_INVALID(502, "Embedding 向量非法: %s"),
 
     // ---------- 403 Forbidden ----------
     PERMISSION_DENIED(403, "无权限访问：%s"),

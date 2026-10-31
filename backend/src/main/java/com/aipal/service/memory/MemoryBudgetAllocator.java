@@ -9,18 +9,20 @@ import org.springframework.stereotype.Component;
 public class MemoryBudgetAllocator {
 
     public Allocation allocate(List<MemoryRecallCandidate> rankedCandidates, int tokenBudget) {
-        int remaining = Math.max(0, tokenBudget);
+        int budget = Math.max(0, tokenBudget);
+        int remaining = budget;
         List<MemoryRecallCandidate> accepted = new ArrayList<>();
         List<MemoryRecallCandidate> rejected = new ArrayList<>();
         for (MemoryRecallCandidate candidate : rankedCandidates) {
-            if (candidate.estimatedTokens() > remaining) {
+            int cost = candidate.estimatedTokens();
+            if (cost < 0 || cost > remaining) {
                 rejected.add(candidate.withReason("TOKEN_BUDGET_EXCEEDED"));
                 continue;
             }
             accepted.add(candidate.withReason("SELECTED"));
-            remaining -= candidate.estimatedTokens();
+            remaining -= cost;
         }
-        return new Allocation(List.copyOf(accepted), List.copyOf(rejected), tokenBudget - remaining);
+        return new Allocation(List.copyOf(accepted), List.copyOf(rejected), budget - remaining);
     }
 
     public int estimateTokens(String content) {

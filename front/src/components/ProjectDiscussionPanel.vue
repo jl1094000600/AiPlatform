@@ -4,7 +4,7 @@
       <strong>项目讨论</strong>
       <div>
         <el-button size="small" :loading="loading" @click="$emit('refresh')">刷新</el-button>
-        <el-button size="small" type="primary" :loading="coordinating" @click="onCoordinate">协调摘要</el-button>
+        <el-button v-if="canExecute" size="small" type="primary" :loading="coordinating" @click="onCoordinate">协调摘要</el-button>
       </div>
     </div>
     <p class="hint">项目成员可见的共享讨论。协调摘要只读生成风险/问题/任务草稿，不会自动执行。</p>
@@ -47,7 +47,8 @@ const props = defineProps({
   busy: Boolean,
   coordinating: Boolean,
   error: { type: String, default: '' },
-  coordinator: { type: Object, default: null }
+  coordinator: { type: Object, default: null },
+  canExecute: { type: Boolean, default: true }
 })
 const emit = defineEmits(['refresh', 'post', 'coordinate'])
 const draft = ref('')

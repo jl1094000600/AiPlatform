@@ -50,6 +50,7 @@
         :coordinating="coordinatorBusy"
         :error="discussionError"
         :coordinator="coordinatorResult"
+        :can-execute="canExecute"
         @refresh="loadDiscussions"
         @post="postDiscussion"
         @coordinate="runCoordinator"
@@ -70,6 +71,7 @@
         :loading="loadingTaskDrafts"
         :busy="taskDraftBusy"
         :error="taskDraftError"
+        :can-execute="canExecute"
         @refresh="loadTaskDrafts"
         @create="createTaskDraft"
         @confirm="confirmTaskDraft"
@@ -368,7 +370,7 @@ import ProjectDiscussionPanel from '../components/ProjectDiscussionPanel.vue'
 import ProjectPrivateAskPanel from '../components/ProjectPrivateAskPanel.vue'
 import ProjectTaskDraftPanel from '../components/ProjectTaskDraftPanel.vue'
 import { hasPermission } from '../utils/permissions'
-import { assigneeLabel, assignmentStatusText, assignmentTargetText, buildTeamRunPayload, createLatestRequestGuard, formatProjectTime, isConfirmationCancelled, projectErrorStatus, projectErrorText, projectResponseData, retainTeamRunBusinessId } from '../utils/projectAssignments'
+import { assigneeLabel, assignmentStatusText, assignmentTargetText, buildTeamRunPayload, createLatestRequestGuard, DISCUSSION_PAGE_LIMIT, formatProjectTime, isConfirmationCancelled, projectErrorStatus, projectErrorText, projectResponseData, retainTeamRunBusinessId } from '../utils/projectAssignments'
 
 const route = useRoute()
 const router = useRouter()
@@ -413,6 +415,8 @@ const taskDrafts = ref([])
 const loadingTaskDrafts = ref(false)
 const taskDraftBusy = ref(false)
 const taskDraftError = ref('')
+// Retry identity for a discussion send kept until success or project switch (DEF-005).
+let pendingDiscussionSend = null
 const canExecute = computed(() => hasPermission('project-workspace:execute'))
 const canApproveAutomation = computed(() => hasPermission('automation:approve'))
 const canManageAssignments = computed(() => warRoom.value?.canManageAssignments === true || warRoom.value?.project?.canManageAssignments === true)
@@ -501,6 +505,22 @@ const resetProjectContext = () => {
   runForm.inputText = ''
   loading.value = false
   loadingAssignments.value = false
+  // Collaboration zones are project-scoped: drop data, errors and any unsent retry identity.
+  discussionMessages.value = []
+  loadingDiscussions.value = false
+  discussionBusy.value = false
+  discussionError.value = ''
+  coordinatorResult.value = null
+  coordinatorBusy.value = false
+  taskDrafts.value = []
+  loadingTaskDrafts.value = false
+  taskDraftBusy.value = false
+  taskDraftError.value = ''
+  privateAskBusy.value = false
+  privateAskConverting.value = false
+  privateAskError.value = ''
+  pendingDiscussionSend = null
+  privateAskPanelRef.value?.clear()
 }
 
 const isCurrentContext = (projectKey, revision) => revision === contextRevision && projectKey === activeProjectKey.value
@@ -1040,161 +1060,215 @@ watch(() => route.params.projectKey, async (projectKey) => {
 const loadDiscussions = async () => {
   const projectKey = activeProjectKey.value
   if (!projectKey) return
+  const revision = contextRevision
   loadingDiscussions.value = true
   discussionError.value = ''
   try {
-    const res = await api.listProjectDiscussions(projectKey, { limit: 100 })
-    discussionMessages.value = res?.data?.data || res?.data || []
-    if (!Array.isArray(discussionMessages.value)) discussionMessages.value = []
+    const list = projectResponseData(await api.listProjectDiscussions(projectKey, { limit: DISCUSSION_PAGE_LIMIT }))
+    if (!isCurrentContext(projectKey, revision)) return
+    discussionMessages.value = Array.isArray(list) ? list : []
   } catch (e) {
+    if (!isCurrentContext(projectKey, revision)) return
     discussionError.value = e?.response?.data?.message || e?.message || '加载讨论失败'
   } finally {
-    loadingDiscussions.value = false
+    if (isCurrentContext(projectKey, revision)) loadingDiscussions.value = false
   }
 }
 
 const postDiscussion = async (content) => {
   const projectKey = activeProjectKey.value
   if (!projectKey || !content) return
+  const revision = contextRevision
+  // Keep the same idempotency key while retrying the same unsent content.
+  if (!pendingDiscussionSend || pendingDiscussionSend.content !== content) {
+    pendingDiscussionSend = {
+      content,
+      idempotencyKey: 'disc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8)
+    }
+  }
+  const { idempotencyKey } = pendingDiscussionSend
   discussionBusy.value = true
   discussionError.value = ''
   try {
-    await api.postProjectDiscussion(projectKey, {
-      content,
-      idempotencyKey: 'disc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8)
-    })
+    projectResponseData(await api.postProjectDiscussion(projectKey, { content, idempotencyKey }))
+    if (!isCurrentContext(projectKey, revision)) return
+    pendingDiscussionSend = null
     await loadDiscussions()
   } catch (e) {
+    if (!isCurrentContext(projectKey, revision)) return
     discussionError.value = e?.response?.data?.message || e?.message || '发送失败'
   } finally {
-    discussionBusy.value = false
+    if (isCurrentContext(projectKey, revision)) discussionBusy.value = false
   }
 }
 
 const runCoordinator = async () => {
   const projectKey = activeProjectKey.value
   if (!projectKey) return
+  if (!canExecute.value) {
+    discussionError.value = '当前账号缺少项目执行权限，无法发起协调'
+    return
+  }
+  const revision = contextRevision
   coordinatorBusy.value = true
   discussionError.value = ''
   try {
-    const res = await api.runProjectCoordinator(projectKey, {
+    const data = projectResponseData(await api.runProjectCoordinator(projectKey, {
       focus: warRoom.value?.project?.projectName || '',
       idempotencyKey: 'coord-' + Date.now()
-    })
-    coordinatorResult.value = res?.data?.data || res?.data || null
+    }))
+    if (!isCurrentContext(projectKey, revision)) return
+    coordinatorResult.value = data ?? null
   } catch (e) {
+    if (!isCurrentContext(projectKey, revision)) return
     discussionError.value = e?.response?.data?.message || e?.message || '协调摘要失败'
   } finally {
-    coordinatorBusy.value = false
+    if (isCurrentContext(projectKey, revision)) coordinatorBusy.value = false
   }
 }
 
 const handlePrivateAsk = async ({ question, history }) => {
   const projectKey = activeProjectKey.value
   if (!projectKey || !question) return
+  const revision = contextRevision
   privateAskBusy.value = true
   privateAskError.value = ''
   try {
-    const res = await api.privateAskProject(projectKey, {
+    const data = projectResponseData(await api.privateAskProject(projectKey, {
       question,
       history: (history || []).filter((h) => h && h.role).map((h) => ({ role: h.role, content: h.content }))
-    })
-    const answer = res?.data?.data?.answer || res?.data?.answer || ''
+    }))
+    if (!isCurrentContext(projectKey, revision)) return
+    const answer = data?.answer || ''
     privateAskPanelRef.value?.pushAnswer(answer || '(无回答)')
   } catch (e) {
+    if (!isCurrentContext(projectKey, revision)) return
     privateAskError.value = e?.response?.data?.message || e?.message || '私密问答失败'
   } finally {
-    privateAskBusy.value = false
+    if (isCurrentContext(projectKey, revision)) privateAskBusy.value = false
   }
 }
 
 const handlePrivateAskConvert = async ({ answer }) => {
   const projectKey = activeProjectKey.value
   if (!projectKey) return
+  if (!canExecute.value) {
+    privateAskError.value = '当前账号缺少项目执行权限，无法转为任务草稿'
+    return
+  }
+  const revision = contextRevision
   privateAskConverting.value = true
   privateAskError.value = ''
   try {
-    await api.convertPrivateAskToDraft(projectKey, {
+    projectResponseData(await api.convertPrivateAskToDraft(projectKey, {
       title: (answer || '私密问答任务').slice(0, 60),
       description: answer || '',
       idempotencyKey: 'pask-' + Date.now()
-    })
+    }))
+    if (!isCurrentContext(projectKey, revision)) return
     await loadTaskDrafts()
   } catch (e) {
+    if (!isCurrentContext(projectKey, revision)) return
     privateAskError.value = e?.response?.data?.message || e?.message || '转草稿失败'
   } finally {
-    privateAskConverting.value = false
+    if (isCurrentContext(projectKey, revision)) privateAskConverting.value = false
   }
 }
 
 const loadTaskDrafts = async () => {
   const projectKey = activeProjectKey.value
   if (!projectKey) return
+  const revision = contextRevision
   loadingTaskDrafts.value = true
   taskDraftError.value = ''
   try {
-    const res = await api.listProjectTaskDrafts(projectKey)
-    const list = res?.data?.data || res?.data || []
+    const list = projectResponseData(await api.listProjectTaskDrafts(projectKey))
+    if (!isCurrentContext(projectKey, revision)) return
     taskDrafts.value = Array.isArray(list) ? list : []
   } catch (e) {
+    if (!isCurrentContext(projectKey, revision)) return
     taskDraftError.value = e?.response?.data?.message || e?.message || '加载草稿失败'
   } finally {
-    loadingTaskDrafts.value = false
+    if (isCurrentContext(projectKey, revision)) loadingTaskDrafts.value = false
   }
 }
 
 const createTaskDraft = async (payload) => {
   const projectKey = activeProjectKey.value
   if (!projectKey) return
+  if (!canExecute.value) {
+    taskDraftError.value = '当前账号缺少项目执行权限，无法创建草稿'
+    return
+  }
+  const revision = contextRevision
   taskDraftBusy.value = true
   taskDraftError.value = ''
   try {
-    await api.createProjectTaskDraft(projectKey, {
+    projectResponseData(await api.createProjectTaskDraft(projectKey, {
       ...payload,
       idempotencyKey: 'draft-' + Date.now()
-    })
+    }))
+    if (!isCurrentContext(projectKey, revision)) return
     await loadTaskDrafts()
   } catch (e) {
+    if (!isCurrentContext(projectKey, revision)) return
     taskDraftError.value = e?.response?.data?.message || e?.message || '创建草稿失败'
   } finally {
-    taskDraftBusy.value = false
+    if (isCurrentContext(projectKey, revision)) taskDraftBusy.value = false
   }
 }
 
 const confirmTaskDraft = async (row) => {
   const projectKey = activeProjectKey.value
   if (!projectKey || !row?.id) return
+  if (!canExecute.value) {
+    taskDraftError.value = '当前账号缺少项目执行权限，无法确认执行'
+    return
+  }
+  const revision = contextRevision
   taskDraftBusy.value = true
   taskDraftError.value = ''
   try {
-    await api.confirmProjectTaskDraft(projectKey, row.id, {
+    // Frozen ConfirmTaskDraftRequest: agentId + optional assigneeUserId + expectedVersion + idempotencyKey.
+    projectResponseData(await api.confirmProjectTaskDraft(projectKey, row.id, {
+      agentId: runForm.agentId || row.suggestedAgentId || null,
+      assigneeUserId: canManageAssignments.value ? (runForm.assigneeUserId || row.suggestedAssigneeUserId || null) : null,
       expectedVersion: row.version,
       idempotencyKey: 'confirm-' + row.id + '-' + Date.now()
-    })
+    }))
+    if (!isCurrentContext(projectKey, revision)) return
     await loadTaskDrafts()
     await refreshAssignments()
   } catch (e) {
+    if (!isCurrentContext(projectKey, revision)) return
     taskDraftError.value = e?.response?.data?.message || e?.message || '确认失败'
   } finally {
-    taskDraftBusy.value = false
+    if (isCurrentContext(projectKey, revision)) taskDraftBusy.value = false
   }
 }
 
 const cancelTaskDraft = async (row) => {
   const projectKey = activeProjectKey.value
   if (!projectKey || !row?.id) return
+  if (!canExecute.value) {
+    taskDraftError.value = '当前账号缺少项目执行权限，无法取消草稿'
+    return
+  }
+  const revision = contextRevision
   taskDraftBusy.value = true
   taskDraftError.value = ''
   try {
-    await api.cancelProjectTaskDraft(projectKey, row.id, {
+    projectResponseData(await api.cancelProjectTaskDraft(projectKey, row.id, {
       expectedVersion: row.version,
       reason: '用户取消'
-    })
+    }))
+    if (!isCurrentContext(projectKey, revision)) return
     await loadTaskDrafts()
   } catch (e) {
+    if (!isCurrentContext(projectKey, revision)) return
     taskDraftError.value = e?.response?.data?.message || e?.message || '取消失败'
   } finally {
-    taskDraftBusy.value = false
+    if (isCurrentContext(projectKey, revision)) taskDraftBusy.value = false
   }
 }
 

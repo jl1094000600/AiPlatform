@@ -1,3 +1,6 @@
+// Keep in sync with ProjectDiscussionService.MAX_LIMIT.
+export const DISCUSSION_PAGE_LIMIT = 50
+
 export const assignmentTargetText = (type) => ({
   AGENT_RUN: '协作任务',
   AUTOMATION_APPROVAL: '审批项',

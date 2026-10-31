@@ -1,0 +1,3206 @@
+[
+  {
+    "controller": "A2AController",
+    "method": "POST",
+    "path": "/api/v1/a2a/send",
+    "handler": "sendMessage",
+    "permission": "agent:invoke",
+    "group": "A2A",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "A2AController",
+    "method": "GET",
+    "path": "/api/v1/a2a/session/{sessionId}/messages",
+    "handler": "getSessionMessages",
+    "permission": "agent:list",
+    "group": "A2A",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "A2AController",
+    "method": "GET",
+    "path": "/api/v1/a2a/response/{correlationId}",
+    "handler": "getResponse",
+    "permission": "agent:list",
+    "group": "A2A",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "A2AController",
+    "method": "GET",
+    "path": "/api/v1/a2a/agents",
+    "handler": "getRegisteredAgents",
+    "permission": "agent:list",
+    "group": "A2A",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "A2AController",
+    "method": "GET",
+    "path": "/api/v1/a2a/agent/{agentCode}",
+    "handler": "getAgent",
+    "permission": "agent:list",
+    "group": "A2A",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "A2AController",
+    "method": "POST",
+    "path": "/api/v1/a2a/agent/{agentCode}/refresh",
+    "handler": "refreshAgent",
+    "permission": "agent:update",
+    "group": "A2A",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "A2AGraphController",
+    "method": "GET",
+    "path": "/api/v1/a2a/graph/agents/{agentId}",
+    "handler": "getAgentDetail",
+    "permission": "agent:list",
+    "group": "A2A",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "A2AGraphController",
+    "method": "GET",
+    "path": "/api/v1/a2a/graph/agents/{agentId}/calls",
+    "handler": "getAgentCalls",
+    "permission": "agent:list",
+    "group": "A2A",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "A2AGraphController",
+    "method": "POST",
+    "path": "/api/v1/a2a/graph/export",
+    "handler": "exportGraph",
+    "permission": "graph:manage",
+    "group": "A2A",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "A2AGraphController",
+    "method": "GET",
+    "path": "/api/v1/a2a/graph/executions/{executionId}",
+    "handler": "getExecutionChain",
+    "permission": "monitor:view",
+    "group": "A2A",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentAuthController",
+    "method": "GET",
+    "path": "/api/v1/business-modules/{moduleId}/agent-auth",
+    "handler": "listAgentAuths",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentAuthController",
+    "method": "POST",
+    "path": "/api/v1/business-modules/{moduleId}/agent-auth",
+    "handler": "authorizeAgent",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentAuthController",
+    "method": "PUT",
+    "path": "/api/v1/business-modules/{moduleId}/agent-auth/{authId}",
+    "handler": "updateAgentAuth",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentAuthController",
+    "method": "DELETE",
+    "path": "/api/v1/business-modules/{moduleId}/agent-auth/{authId}",
+    "handler": "deleteAgentAuth",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentConfigController",
+    "method": "GET",
+    "path": "/api/v1/agent-config/{agentCode}",
+    "handler": "getEnabledConfig",
+    "permission": "agent:list",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentController",
+    "method": "GET",
+    "path": "/api/v1/agents",
+    "handler": "listAgents",
+    "permission": "agent:list",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentController",
+    "method": "GET",
+    "path": "/api/v1/agents/{id}",
+    "handler": "getAgent",
+    "permission": "agent:list",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentController",
+    "method": "POST",
+    "path": "/api/v1/agents",
+    "handler": "createAgent",
+    "permission": "agent:create",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentController",
+    "method": "PUT",
+    "path": "/api/v1/agents/{id}",
+    "handler": "updateAgent",
+    "permission": "agent:update",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentController",
+    "method": "DELETE",
+    "path": "/api/v1/agents/{id}",
+    "handler": "deleteAgent",
+    "permission": "agent:delete",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentController",
+    "method": "POST",
+    "path": "/api/v1/agents/{id}/publish",
+    "handler": "publishAgent",
+    "permission": "agent:update",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentController",
+    "method": "POST",
+    "path": "/api/v1/agents/{id}/offline",
+    "handler": "offlineAgent",
+    "permission": "agent:update",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentController",
+    "method": "POST",
+    "path": "/api/v1/agents/{id}/rollback",
+    "handler": "rollbackAgent",
+    "permission": "agent:update",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentController",
+    "method": "GET",
+    "path": "/api/v1/agents/{id}/versions",
+    "handler": "getVersions",
+    "permission": "agent:list",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentController",
+    "method": "POST",
+    "path": "/api/v1/agents/{id}/call",
+    "handler": "callAgent",
+    "permission": "agent:invoke",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentController",
+    "method": "GET",
+    "path": "/api/v1/agents/{id}/runtime-config",
+    "handler": "getRuntimeConfig",
+    "permission": "agent:list",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentController",
+    "method": "PUT",
+    "path": "/api/v1/agents/{id}/runtime-config",
+    "handler": "updateRuntimeConfig",
+    "permission": "agent:update",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentGraphEdgeController",
+    "method": "GET",
+    "path": "/api/v1/agent-graph/edges",
+    "handler": "listEdges",
+    "permission": "graph:manage",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentGraphEdgeController",
+    "method": "POST",
+    "path": "/api/v1/agent-graph/edges/evaluate",
+    "handler": "evaluate",
+    "permission": "graph:manage",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentGraphEdgeController",
+    "method": "POST",
+    "path": "/api/v1/agent-graph/edges",
+    "handler": "createEdge",
+    "permission": "graph:manage",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentGraphEdgeController",
+    "method": "DELETE",
+    "path": "/api/v1/agent-graph/edges/{edgeId}",
+    "handler": "deleteEdge",
+    "permission": "graph:manage",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentQualityController",
+    "method": "GET",
+    "path": "/api/v1/agent-quality/summary",
+    "handler": "getSummary",
+    "permission": "agent:list",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentQualityController",
+    "method": "GET",
+    "path": "/api/v1/agent-quality/trends",
+    "handler": "getTrends",
+    "permission": "agent:list",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentQualityController",
+    "method": "POST",
+    "path": "/api/v1/agent-quality/evaluations",
+    "handler": "runEvaluation",
+    "permission": "agent:update",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentQualityController",
+    "method": "GET",
+    "path": "/api/v1/agent-quality/evaluations",
+    "handler": "listEvaluations",
+    "permission": "agent:list",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentQualityController",
+    "method": "GET",
+    "path": "/api/v1/agent-quality/evaluations/{runId}/results",
+    "handler": "listResults",
+    "permission": "agent:list",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRegistryController",
+    "method": "POST",
+    "path": "/api/v1/registry/agents",
+    "handler": "register",
+    "permission": null,
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRegistryController",
+    "method": "DELETE",
+    "path": "/api/v1/registry/agents/{agentCode}",
+    "handler": "unregister",
+    "permission": "agent:delete",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRegistryController",
+    "method": "GET",
+    "path": "/api/v1/registry/agents/{agentCode}",
+    "handler": "getRegistration",
+    "permission": "agent:list",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRegistryController",
+    "method": "GET",
+    "path": "/api/v1/registry/agents",
+    "handler": "getAllRegistrations",
+    "permission": "agent:list",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRegistryController",
+    "method": "POST",
+    "path": "/api/v1/registry/agents/refresh",
+    "handler": "refreshRegistrations",
+    "permission": "agent:update",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRegistryController",
+    "method": "POST",
+    "path": "/api/v1/registry/agents/heartbeat",
+    "handler": "heartbeat",
+    "permission": "agent:update",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRegistryController",
+    "method": "GET",
+    "path": "/api/v1/registry/agents/{agentCode}/probe",
+    "handler": "probeAgent",
+    "permission": "agent:list",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRunController",
+    "method": "POST",
+    "path": "/api/v1/agent-runs",
+    "handler": "create",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRunController",
+    "method": "GET",
+    "path": "/api/v1/agent-runs",
+    "handler": "list",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRunController",
+    "method": "GET",
+    "path": "/api/v1/agent-runs/{id}",
+    "handler": "get",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRunController",
+    "method": "GET",
+    "path": "/api/v1/agent-runs/{id}/detail",
+    "handler": "detail",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRunController",
+    "method": "GET",
+    "path": "/api/v1/agent-runs/{id}/tool-calls",
+    "handler": "toolCalls",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRunController",
+    "method": "GET",
+    "path": "/api/v1/agent-runs/{id}/tools",
+    "handler": "toolCalls",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRunController",
+    "method": "GET",
+    "path": "/api/v1/agent-runs/{id}/trace",
+    "handler": "trace",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRunController",
+    "method": "POST",
+    "path": "/api/v1/agent-runs/{id}/tools/{callId}/respond",
+    "handler": "respondToTool",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRunController",
+    "method": "GET",
+    "path": "/api/v1/agent-runs/{id}/events",
+    "handler": "events",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRunController",
+    "method": "GET",
+    "path": "/api/v1/agent-runs/{id}/stream",
+    "handler": "stream",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRunController",
+    "method": "POST",
+    "path": "/api/v1/agent-runs/{id}/cancel",
+    "handler": "cancel",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRunController",
+    "method": "POST",
+    "path": "/api/v1/agent-runs/{id}/approve",
+    "handler": "approve",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentRunController",
+    "method": "POST",
+    "path": "/api/v1/agent-runs/{id}/reject",
+    "handler": "reject",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentToolController",
+    "method": "GET",
+    "path": "/api/v1/agent-tools",
+    "handler": "list",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentToolController",
+    "method": "GET",
+    "path": "/api/v1/agent-tools/{toolName:.+}",
+    "handler": "get",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AgentToolController",
+    "method": "POST",
+    "path": "/api/v1/agent-tools/{toolName:.+}/test",
+    "handler": "dryRun",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AiOutputGovernanceController",
+    "method": "GET",
+    "path": "/api/v1/ai-output-governance/records",
+    "handler": "listRecords",
+    "permission": "governance:list",
+    "group": "GOV",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AiOutputGovernanceController",
+    "method": "GET",
+    "path": "/api/v1/ai-output-governance/records/{id}",
+    "handler": "getRecord",
+    "permission": "governance:list",
+    "group": "GOV",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AiOutputGovernanceController",
+    "method": "GET",
+    "path": "/api/v1/ai-output-governance/policy-templates",
+    "handler": "listPolicyTemplates",
+    "permission": "governance:list",
+    "group": "GOV",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AiOutputGovernanceController",
+    "method": "GET",
+    "path": "/api/v1/ai-output-governance/policy-templates/enabled",
+    "handler": "listEnabledPolicyTemplates",
+    "permission": "governance:list",
+    "group": "GOV",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AiOutputGovernanceController",
+    "method": "POST",
+    "path": "/api/v1/ai-output-governance/policy-templates",
+    "handler": "createPolicyTemplate",
+    "permission": "governance:manage",
+    "group": "GOV",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AiOutputGovernanceController",
+    "method": "PUT",
+    "path": "/api/v1/ai-output-governance/policy-templates/{id}",
+    "handler": "updatePolicyTemplate",
+    "permission": "governance:manage",
+    "group": "GOV",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AiOutputGovernanceController",
+    "method": "DELETE",
+    "path": "/api/v1/ai-output-governance/policy-templates/{id}",
+    "handler": "deletePolicyTemplate",
+    "permission": "governance:manage",
+    "group": "GOV",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AlertController",
+    "method": "GET",
+    "path": "/api/v1/alerts/rules",
+    "handler": "rules",
+    "permission": "alert:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AlertController",
+    "method": "POST",
+    "path": "/api/v1/alerts/rules",
+    "handler": "createRule",
+    "permission": "alert:manage",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AlertController",
+    "method": "PUT",
+    "path": "/api/v1/alerts/rules/{id}",
+    "handler": "updateRule",
+    "permission": "alert:manage",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AlertController",
+    "method": "DELETE",
+    "path": "/api/v1/alerts/rules/{id}",
+    "handler": "deleteRule",
+    "permission": "alert:manage",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AlertController",
+    "method": "GET",
+    "path": "/api/v1/alerts/events",
+    "handler": "events",
+    "permission": "alert:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AlertController",
+    "method": "POST",
+    "path": "/api/v1/alerts/events/{id}/ack",
+    "handler": "acknowledge",
+    "permission": "alert:manage",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AlertController",
+    "method": "POST",
+    "path": "/api/v1/alerts/evaluate",
+    "handler": "evaluate",
+    "permission": "alert:manage",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AuditLogController",
+    "method": "GET",
+    "path": "/api/v1/audit-logs",
+    "handler": "listAuditLogs",
+    "permission": "audit:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AuditLogController",
+    "method": "GET",
+    "path": "/api/v1/audit-logs/{id}",
+    "handler": "getAuditLog",
+    "permission": "audit:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AuditLogController",
+    "method": "GET",
+    "path": "/api/v1/audit-logs/export",
+    "handler": "exportAuditLogs",
+    "permission": "audit:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AuthController",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "handler": "login",
+    "permission": null,
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AuthController",
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "handler": "register",
+    "permission": "member:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AuthController",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "handler": "me",
+    "permission": null,
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AuthController",
+    "method": "GET",
+    "path": "/api/v1/auth/menus",
+    "handler": "menus",
+    "permission": null,
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AuthController",
+    "method": "GET",
+    "path": "/api/v1/auth/tenants",
+    "handler": "tenants",
+    "permission": null,
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AuthController",
+    "method": "POST",
+    "path": "/api/v1/auth/switch-tenant",
+    "handler": "switchTenant",
+    "permission": null,
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/pipelines",
+    "handler": "listPipelines",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "POST",
+    "path": "/api/v1/automation/pipelines",
+    "handler": "createPipeline",
+    "permission": "automation:create",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/pipelines/{id}",
+    "handler": "getPipeline",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/pipelines/{id}/deploy-runs",
+    "handler": "getDeployRuns",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/pipelines/{id}/build-runs",
+    "handler": "getBuildRuns",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/pipelines/{id}/test-runs",
+    "handler": "getTestRuns",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/pipelines/{id}/code-quality-runs",
+    "handler": "getCodeQualityRuns",
+    "permission": "code-quality:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/code-quality-runs/{runId}/issues",
+    "handler": "getCodeQualityIssues",
+    "permission": "code-quality:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/code-quality-runs/{runId}/evidence",
+    "handler": "getCodeQualityEvidence",
+    "permission": "code-quality:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/deploy-profiles",
+    "handler": "listDeployProfiles",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/deploy-profiles/enabled",
+    "handler": "listEnabledDeployProfiles",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/deploy-profiles/{id}",
+    "handler": "getDeployProfile",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "POST",
+    "path": "/api/v1/automation/deploy-profiles",
+    "handler": "createDeployProfile",
+    "permission": "automation:create",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "PUT",
+    "path": "/api/v1/automation/deploy-profiles/{id}",
+    "handler": "updateDeployProfile",
+    "permission": "automation:create",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "DELETE",
+    "path": "/api/v1/automation/deploy-profiles/{id}",
+    "handler": "deleteDeployProfile",
+    "permission": "automation:delete",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "POST",
+    "path": "/api/v1/automation/stages/{stageId}/run",
+    "handler": "runStage",
+    "permission": "automation:run",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "POST",
+    "path": "/api/v1/automation/pipelines/{id}/regenerate-prd",
+    "handler": "regeneratePrd",
+    "permission": "automation:run",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "POST",
+    "path": "/api/v1/automation/pipelines/{id}/regenerate-code",
+    "handler": "regenerateCode",
+    "permission": "automation:run",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/pipelines/{id}/code-tree",
+    "handler": "getCodeTree",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/pipelines/{id}/code-file",
+    "handler": "getCodeFile",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/pipelines/{id}/code-feedback",
+    "handler": "getCodeFeedback",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "POST",
+    "path": "/api/v1/automation/pipelines/{id}/code-feedback",
+    "handler": "submitCodeFeedback",
+    "permission": "automation:approve",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/code-templates",
+    "handler": "listCodeTemplates",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/prd-templates",
+    "handler": "listPrdTemplates",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/code-template",
+    "handler": "getCodeTemplate",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/prd-template",
+    "handler": "getPrdTemplate",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "PUT",
+    "path": "/api/v1/automation/code-template",
+    "handler": "saveCodeTemplate",
+    "permission": "automation:create",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "PUT",
+    "path": "/api/v1/automation/prd-template",
+    "handler": "savePrdTemplate",
+    "permission": "automation:create",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/project-directories",
+    "handler": "getProjectDirectories",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/approvals",
+    "handler": "listApprovals",
+    "permission": "automation:approve",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/approvals/{approvalId}/document",
+    "handler": "getApprovalDocument",
+    "permission": "automation:approve",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "POST",
+    "path": "/api/v1/automation/approvals/{approvalId}/approve",
+    "handler": "approve",
+    "permission": "automation:approve",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "AutomationPipelineController",
+    "method": "GET",
+    "path": "/api/v1/automation/reports/summary",
+    "handler": "reportSummary",
+    "permission": "automation:list",
+    "group": "AUTO",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BadCaseController",
+    "method": "GET",
+    "path": "/api/v1/badcases",
+    "handler": "list",
+    "permission": "automation:list",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BadCaseController",
+    "method": "GET",
+    "path": "/api/v1/badcases/statistics",
+    "handler": "statistics",
+    "permission": "automation:list",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BenchmarkController",
+    "method": "POST",
+    "path": "/api/v1/benchmark/dataset/upload",
+    "handler": "uploadDataset",
+    "permission": "benchmark:run",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BenchmarkController",
+    "method": "POST",
+    "path": "/api/v1/benchmark/simdata/generate",
+    "handler": "generateSimData",
+    "permission": "benchmark:run",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BenchmarkController",
+    "method": "GET",
+    "path": "/api/v1/benchmark/history",
+    "handler": "getHistory",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BenchmarkController",
+    "method": "POST",
+    "path": "/api/v1/benchmark/start",
+    "handler": "startBenchmark",
+    "permission": "benchmark:run",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BenchmarkController",
+    "method": "POST",
+    "path": "/api/v1/benchmark/start/batch",
+    "handler": "startBatchBenchmark",
+    "permission": "benchmark:run",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BenchmarkController",
+    "method": "GET",
+    "path": "/api/v1/benchmark/progress/{id}",
+    "handler": "getProgress",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BenchmarkController",
+    "method": "GET",
+    "path": "/api/v1/benchmark/result/{id}",
+    "handler": "getResult",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BenchmarkController",
+    "method": "POST",
+    "path": "/api/v1/benchmark/standards",
+    "handler": "createStandard",
+    "permission": "benchmark:manage",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BenchmarkController",
+    "method": "GET",
+    "path": "/api/v1/benchmark/standards",
+    "handler": "getStandards",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BenchmarkController",
+    "method": "PUT",
+    "path": "/api/v1/benchmark/standards/{id}",
+    "handler": "updateStandard",
+    "permission": "benchmark:manage",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BenchmarkController",
+    "method": "DELETE",
+    "path": "/api/v1/benchmark/standards/{id}",
+    "handler": "deleteStandard",
+    "permission": "benchmark:manage",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BenchmarkController",
+    "method": "GET",
+    "path": "/api/v1/benchmark/export/{id}",
+    "handler": "exportResult",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BenchmarkController",
+    "method": "GET",
+    "path": "/api/v1/benchmark/statistics",
+    "handler": "getStatistics",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BenchmarkController",
+    "method": "GET",
+    "path": "/api/v1/benchmark/leaderboard",
+    "handler": "getLeaderboard",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BillingController",
+    "method": "GET",
+    "path": "/api/v1/billing/usage",
+    "handler": "usage",
+    "permission": "billing:view",
+    "group": "BILL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BillingController",
+    "method": "GET",
+    "path": "/api/v1/billing/cost-trends",
+    "handler": "costTrends",
+    "permission": "billing:view",
+    "group": "BILL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BillingController",
+    "method": "GET",
+    "path": "/api/v1/billing/budgets",
+    "handler": "budgets",
+    "permission": "billing:view",
+    "group": "BILL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BillingController",
+    "method": "POST",
+    "path": "/api/v1/billing/budgets",
+    "handler": "createBudget",
+    "permission": "billing:view",
+    "group": "BILL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BillingController",
+    "method": "PUT",
+    "path": "/api/v1/billing/budgets/{id}",
+    "handler": "updateBudget",
+    "permission": "billing:view",
+    "group": "BILL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BillingController",
+    "method": "GET",
+    "path": "/api/v1/billing/bills/export",
+    "handler": "exportBill",
+    "permission": "billing:view",
+    "group": "BILL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BizModuleController",
+    "method": "GET",
+    "path": "/api/v1/business-modules",
+    "handler": "listBizModules",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BizModuleController",
+    "method": "GET",
+    "path": "/api/v1/business-modules/{id}",
+    "handler": "getBizModule",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BizModuleController",
+    "method": "POST",
+    "path": "/api/v1/business-modules",
+    "handler": "createBizModule",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BizModuleController",
+    "method": "PUT",
+    "path": "/api/v1/business-modules/{id}",
+    "handler": "updateBizModule",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BizModuleController",
+    "method": "DELETE",
+    "path": "/api/v1/business-modules/{id}",
+    "handler": "deleteBizModule",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BusinessDashboardController",
+    "method": "GET",
+    "path": "/api/v1/business-dashboard/summary",
+    "handler": "summary",
+    "permission": "dashboard:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BusinessDashboardController",
+    "method": "GET",
+    "path": "/api/v1/business-dashboard/trends",
+    "handler": "trends",
+    "permission": "dashboard:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "BusinessDashboardController",
+    "method": "GET",
+    "path": "/api/v1/business-dashboard/exceptions",
+    "handler": "exceptions",
+    "permission": "dashboard:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "CodeQualityController",
+    "method": "GET",
+    "path": "/api/v1/code-quality/standards",
+    "handler": "listStandards",
+    "permission": "code-quality:list",
+    "group": "QUALITY",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "CodeQualityController",
+    "method": "GET",
+    "path": "/api/v1/code-quality/standards/enabled",
+    "handler": "listEnabledStandards",
+    "permission": "code-quality:list",
+    "group": "QUALITY",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "CodeQualityController",
+    "method": "GET",
+    "path": "/api/v1/code-quality/standards/{id}",
+    "handler": "getStandard",
+    "permission": "code-quality:list",
+    "group": "QUALITY",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "CodeQualityController",
+    "method": "POST",
+    "path": "/api/v1/code-quality/standards",
+    "handler": "createStandard",
+    "permission": "code-quality:manage",
+    "group": "QUALITY",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "CodeQualityController",
+    "method": "PUT",
+    "path": "/api/v1/code-quality/standards/{id}",
+    "handler": "updateStandard",
+    "permission": "code-quality:manage",
+    "group": "QUALITY",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "CodeQualityController",
+    "method": "DELETE",
+    "path": "/api/v1/code-quality/standards/{id}",
+    "handler": "deleteStandard",
+    "permission": "code-quality:manage",
+    "group": "QUALITY",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "CustomerController",
+    "method": "GET",
+    "path": "/api/v1/customers",
+    "handler": "list",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "CustomerController",
+    "method": "GET",
+    "path": "/api/v1/customers/{id}",
+    "handler": "get",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "CustomerController",
+    "method": "POST",
+    "path": "/api/v1/customers",
+    "handler": "create",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "CustomerController",
+    "method": "PUT",
+    "path": "/api/v1/customers/{id}",
+    "handler": "update",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "CustomerController",
+    "method": "DELETE",
+    "path": "/api/v1/customers/{id}",
+    "handler": "delete",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "CustomerController",
+    "method": "POST",
+    "path": "/api/v1/customers/{id}/freeze",
+    "handler": "freeze",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "CustomerController",
+    "method": "POST",
+    "path": "/api/v1/customers/{id}/balance/adjust",
+    "handler": "adjustBalance",
+    "permission": "customer:manage",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "DataGeneratorController",
+    "method": "GET",
+    "path": "/api/v1/data-generator/templates",
+    "handler": "getTemplateNames",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "DataGeneratorController",
+    "method": "POST",
+    "path": "/api/v1/data-generator/generate",
+    "handler": "generateData",
+    "permission": "benchmark:run",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "DatasetController",
+    "method": "GET",
+    "path": "/api/v1/datasets",
+    "handler": "listDatasets",
+    "permission": "rag:list",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "DatasetController",
+    "method": "GET",
+    "path": "/api/v1/datasets/{id}",
+    "handler": "getDataset",
+    "permission": "rag:list",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "DatasetController",
+    "method": "POST",
+    "path": "/api/v1/datasets/import",
+    "handler": "importDataset",
+    "permission": "rag:create",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "DatasetController",
+    "method": "POST",
+    "path": "/api/v1/datasets/generate",
+    "handler": "generateDataset",
+    "permission": "rag:create",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "DatasetController",
+    "method": "PUT",
+    "path": "/api/v1/datasets/{id}",
+    "handler": "updateDataset",
+    "permission": "rag:update",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "DatasetController",
+    "method": "DELETE",
+    "path": "/api/v1/datasets/{id}",
+    "handler": "deleteDataset",
+    "permission": "rag:delete",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "DatasetController",
+    "method": "POST",
+    "path": "/api/v1/datasets/batch-delete",
+    "handler": "deleteDatasets",
+    "permission": "rag:delete",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "DatasetController",
+    "method": "GET",
+    "path": "/api/v1/datasets/{id}/preview",
+    "handler": "previewDataset",
+    "permission": "rag:list",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "DatasetController",
+    "method": "GET",
+    "path": "/api/v1/datasets/formats",
+    "handler": "getSupportedFormats",
+    "permission": "rag:list",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "GET",
+    "path": "/api/v1/evaluations",
+    "handler": "listEvaluations",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "GET",
+    "path": "/api/v1/evaluations/{id}",
+    "handler": "getEvaluation",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "POST",
+    "path": "/api/v1/evaluations",
+    "handler": "startEvaluation",
+    "permission": "benchmark:run",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "POST",
+    "path": "/api/v1/evaluations/batch",
+    "handler": "startBatchEvaluation",
+    "permission": "benchmark:run",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "GET",
+    "path": "/api/v1/evaluations/{evaluationCode}/status",
+    "handler": "getStatus",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "GET",
+    "path": "/api/v1/evaluations/{id}/progress",
+    "handler": "getProgress",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "GET",
+    "path": "/api/v1/evaluations/{id}/details",
+    "handler": "getDetails",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "GET",
+    "path": "/api/v1/evaluations/{id}/results",
+    "handler": "getResults",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "POST",
+    "path": "/api/v1/evaluations/{id}/cancel",
+    "handler": "cancel",
+    "permission": "benchmark:run",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "POST",
+    "path": "/api/v1/evaluations/{id}/retry",
+    "handler": "retry",
+    "permission": "benchmark:run",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "GET",
+    "path": "/api/v1/evaluations/{id}/export",
+    "handler": "export",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "GET",
+    "path": "/api/v1/evaluations/batch/{batchCode}",
+    "handler": "getBatchEvaluations",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "GET",
+    "path": "/api/v1/evaluations/statistics",
+    "handler": "getStatistics",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "GET",
+    "path": "/api/v1/evaluations/leaderboard",
+    "handler": "getLeaderboard",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "GET",
+    "path": "/api/v1/evaluations/ranking",
+    "handler": "getDatasetRanking",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "GET",
+    "path": "/api/v1/evaluations/{id}/report",
+    "handler": "generateReport",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "POST",
+    "path": "/api/v1/evaluations/criteria",
+    "handler": "createCriteria",
+    "permission": "benchmark:manage",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "GET",
+    "path": "/api/v1/evaluations/criteria",
+    "handler": "getAllCriteria",
+    "permission": "benchmark:view",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "PUT",
+    "path": "/api/v1/evaluations/criteria/{id}",
+    "handler": "updateCriteria",
+    "permission": "benchmark:manage",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "EvaluationController",
+    "method": "DELETE",
+    "path": "/api/v1/evaluations/criteria/{id}",
+    "handler": "deleteCriteria",
+    "permission": "benchmark:manage",
+    "group": "EVAL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "HeartbeatController",
+    "method": "POST",
+    "path": "/api/v1/heartbeat/report",
+    "handler": "reportHeartbeat",
+    "permission": null,
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "HeartbeatController",
+    "method": "GET",
+    "path": "/api/v1/heartbeat/status/{agentId}",
+    "handler": "getStatus",
+    "permission": "agent:list",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "HeartbeatController",
+    "method": "GET",
+    "path": "/api/v1/heartbeat/detail/{agentId}",
+    "handler": "getHeartbeat",
+    "permission": "agent:list",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "HeartbeatController",
+    "method": "POST",
+    "path": "/api/v1/heartbeat/detect-offline",
+    "handler": "detectOfflineAgents",
+    "permission": "agent:update",
+    "group": "AGENT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "InvocationController",
+    "method": "POST",
+    "path": "/api/v1/invocations",
+    "handler": "invoke",
+    "permission": "agent:invoke",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "InvocationController",
+    "method": "GET",
+    "path": "/api/v1/invocations",
+    "handler": "list",
+    "permission": "agent:invoke",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "InvocationController",
+    "method": "POST",
+    "path": "/api/v1/invocations/{id}/retry",
+    "handler": "retry",
+    "permission": "agent:invoke",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "InvocationController",
+    "method": "GET",
+    "path": "/api/v1/invocations/{id}/download",
+    "handler": "download",
+    "permission": "agent:invoke",
+    "group": "BIZ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MemoryController",
+    "method": "GET",
+    "path": "/api/v1/memories",
+    "handler": "list",
+    "permission": "memory:list",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MemoryController",
+    "method": "GET",
+    "path": "/api/v1/memories/{id}",
+    "handler": "get",
+    "permission": "memory:read",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MemoryController",
+    "method": "GET",
+    "path": "/api/v1/memories/{id}/versions",
+    "handler": "versions",
+    "permission": "memory:read",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MemoryController",
+    "method": "PUT",
+    "path": "/api/v1/memories/{id}",
+    "handler": "update",
+    "permission": "memory:write",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MemoryController",
+    "method": "POST",
+    "path": "/api/v1/memories/{id}/forget",
+    "handler": "forget",
+    "permission": "memory:forget",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MemoryController",
+    "method": "POST",
+    "path": "/api/v1/memories/{id}/confirm",
+    "handler": "confirm",
+    "permission": "memory:write",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MemoryController",
+    "method": "GET",
+    "path": "/api/v1/memories/traces/{traceId}",
+    "handler": "trace",
+    "permission": "memory:trace",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MemoryController",
+    "method": "GET",
+    "path": "/api/v1/memories/traces",
+    "handler": "traces",
+    "permission": "memory:trace",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MemoryPolicyController",
+    "method": "GET",
+    "path": "/api/v1/memory-policies/effective",
+    "handler": "effective",
+    "permission": "memory:policy",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MemoryPolicyController",
+    "method": "PUT",
+    "path": "/api/v1/memory-policies",
+    "handler": "save",
+    "permission": "memory:policy",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MemoryProjectController",
+    "method": "GET",
+    "path": "/api/v1/memory-projects",
+    "handler": "listAccessible",
+    "permission": "memory:list",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MemoryProjectController",
+    "method": "POST",
+    "path": "/api/v1/memory-projects",
+    "handler": "create",
+    "permission": "memory:write",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MemoryProjectController",
+    "method": "POST",
+    "path": "/api/v1/memory-projects/{projectKey}/members",
+    "handler": "addMember",
+    "permission": "memory:write",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ModelController",
+    "method": "GET",
+    "path": "/api/v1/models",
+    "handler": "listModels",
+    "permission": "model:list",
+    "group": "MODEL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ModelController",
+    "method": "GET",
+    "path": "/api/v1/models/{id}",
+    "handler": "getModel",
+    "permission": "model:list",
+    "group": "MODEL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ModelController",
+    "method": "POST",
+    "path": "/api/v1/models",
+    "handler": "createModel",
+    "permission": "model:create",
+    "group": "MODEL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ModelController",
+    "method": "PUT",
+    "path": "/api/v1/models/{id}",
+    "handler": "updateModel",
+    "permission": "model:update",
+    "group": "MODEL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ModelController",
+    "method": "DELETE",
+    "path": "/api/v1/models/{id}",
+    "handler": "deleteModel",
+    "permission": "model:delete",
+    "group": "MODEL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ModelTrainingController",
+    "method": "POST",
+    "path": "/api/v1/model-training/jobs",
+    "handler": "createJob",
+    "permission": "model:update",
+    "group": "TRAIN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ModelTrainingController",
+    "method": "GET",
+    "path": "/api/v1/model-training/jobs",
+    "handler": "listJobs",
+    "permission": "model:list",
+    "group": "TRAIN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ModelTrainingController",
+    "method": "GET",
+    "path": "/api/v1/model-training/jobs/{id}",
+    "handler": "getJob",
+    "permission": "model:list",
+    "group": "TRAIN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ModelTrainingController",
+    "method": "GET",
+    "path": "/api/v1/model-training/jobs/{id}/logs",
+    "handler": "getLogs",
+    "permission": "model:list",
+    "group": "TRAIN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ModelTrainingController",
+    "method": "GET",
+    "path": "/api/v1/model-training/datasets",
+    "handler": "listDatasets",
+    "permission": "model:list",
+    "group": "TRAIN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ModelTrainingController",
+    "method": "POST",
+    "path": "/api/v1/model-training/datasets/import",
+    "handler": "importDataset",
+    "permission": "model:update",
+    "group": "TRAIN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ModelTrainingController",
+    "method": "POST",
+    "path": "/api/v1/model-training/datasets/mock",
+    "handler": "previewMockDataset",
+    "permission": "model:update",
+    "group": "TRAIN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ModelTrainingController",
+    "method": "POST",
+    "path": "/api/v1/model-training/datasets/mock/preview",
+    "handler": "previewMockDatasetV2",
+    "permission": "model:update",
+    "group": "TRAIN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ModelTrainingController",
+    "method": "POST",
+    "path": "/api/v1/model-training/datasets/save",
+    "handler": "saveDataset",
+    "permission": "model:update",
+    "group": "TRAIN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MonitorController",
+    "method": "GET",
+    "path": "/api/v1/monitor/records",
+    "handler": "listRecords",
+    "permission": "monitor:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MonitorController",
+    "method": "GET",
+    "path": "/api/v1/monitor/call-records",
+    "handler": "listCallRecords",
+    "permission": "monitor:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MonitorController",
+    "method": "GET",
+    "path": "/api/v1/monitor/traces/{traceId}",
+    "handler": "getTrace",
+    "permission": "monitor:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MonitorController",
+    "method": "GET",
+    "path": "/api/v1/monitor/recent",
+    "handler": "getRecentRecords",
+    "permission": "monitor:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MonitorController",
+    "method": "GET",
+    "path": "/api/v1/monitor/statistics",
+    "handler": "getStatistics",
+    "permission": "monitor:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MonitorController",
+    "method": "GET",
+    "path": "/api/v1/monitor/realtime",
+    "handler": "getRealtimeData",
+    "permission": "monitor:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MonitorController",
+    "method": "GET",
+    "path": "/api/v1/monitor/agent-graph",
+    "handler": "getAgentGraph",
+    "permission": "graph:manage",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MonitorController",
+    "method": "GET",
+    "path": "/api/v1/monitor/execution-chain",
+    "handler": "getExecutionChain",
+    "permission": "monitor:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "MonitorController",
+    "method": "GET",
+    "path": "/api/v1/monitor/graph/export",
+    "handler": "exportGraph",
+    "permission": "graph:manage",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PlatformAnalyticsController",
+    "method": "GET",
+    "path": "/api/v1/analytics/overview",
+    "handler": "overview",
+    "permission": "dashboard:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PlatformAnalyticsController",
+    "method": "GET",
+    "path": "/api/v1/analytics/badcases",
+    "handler": "badcases",
+    "permission": "dashboard:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PlatformAnalyticsController",
+    "method": "GET",
+    "path": "/api/v1/analytics/token-cost",
+    "handler": "tokenCost",
+    "permission": "dashboard:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PlatformAnalyticsController",
+    "method": "GET",
+    "path": "/api/v1/analytics/pipelines",
+    "handler": "pipelines",
+    "permission": "dashboard:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PlatformAnalyticsController",
+    "method": "GET",
+    "path": "/api/v1/analytics/models/value",
+    "handler": "modelValue",
+    "permission": "dashboard:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectCollaborationController",
+    "method": "GET",
+    "path": "/api/v1/project-workspaces/{projectKey}/assignments",
+    "handler": "list",
+    "permission": "project-workspace:view",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectCollaborationController",
+    "method": "GET",
+    "path": "/api/v1/project-workspaces/my-assignments",
+    "handler": "mine",
+    "permission": "project-workspace:view",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectCollaborationController",
+    "method": "POST",
+    "path": "/api/v1/project-workspaces/{projectKey}/assignments",
+    "handler": "assign",
+    "permission": "project-workspace:view",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectCollaborationController",
+    "method": "POST",
+    "path": "/api/v1/project-workspaces/{projectKey}/assignments/{id}/reassign",
+    "handler": "reassign",
+    "permission": "project-workspace:view",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectCollaborationController",
+    "method": "POST",
+    "path": "/api/v1/project-workspaces/{projectKey}/assignments/{id}/accept",
+    "handler": "accept",
+    "permission": "project-workspace:execute",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectCollaborationController",
+    "method": "POST",
+    "path": "/api/v1/project-workspaces/{projectKey}/assignments/{id}/complete",
+    "handler": "complete",
+    "permission": "project-workspace:execute",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectDiscussionController",
+    "method": "GET",
+    "path": "/api/v1/project-workspaces/{projectKey}/discussions",
+    "handler": "list",
+    "permission": "project-workspace:view",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectDiscussionController",
+    "method": "POST",
+    "path": "/api/v1/project-workspaces/{projectKey}/discussions",
+    "handler": "post",
+    "permission": "project-workspace:view",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectDiscussionController",
+    "method": "POST",
+    "path": "/api/v1/project-workspaces/{projectKey}/discussion-coordinator",
+    "handler": "coordinate",
+    "permission": "project-workspace:execute",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectPrivateAskController",
+    "method": "POST",
+    "path": "/api/v1/project-workspaces/{projectKey}/private-ask",
+    "handler": "ask",
+    "permission": "project-workspace:view",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectPrivateAskController",
+    "method": "POST",
+    "path": "/api/v1/project-workspaces/{projectKey}/private-ask/task-drafts",
+    "handler": "convertToDraft",
+    "permission": "project-workspace:execute",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectTaskDraftController",
+    "method": "GET",
+    "path": "/api/v1/project-workspaces/{projectKey}/task-drafts",
+    "handler": "list",
+    "permission": "project-workspace:view",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectTaskDraftController",
+    "method": "POST",
+    "path": "/api/v1/project-workspaces/{projectKey}/task-drafts",
+    "handler": "create",
+    "permission": "project-workspace:execute",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectTaskDraftController",
+    "method": "POST",
+    "path": "/api/v1/project-workspaces/{projectKey}/task-drafts/{id}/confirm",
+    "handler": "confirm",
+    "permission": "project-workspace:execute",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectTaskDraftController",
+    "method": "POST",
+    "path": "/api/v1/project-workspaces/{projectKey}/task-drafts/{id}/cancel",
+    "handler": "cancel",
+    "permission": "project-workspace:execute",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectWarRoomController",
+    "method": "GET",
+    "path": "/api/v1/project-workspaces",
+    "handler": "listWorkspaces",
+    "permission": "project-workspace:view",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectWarRoomController",
+    "method": "GET",
+    "path": "/api/v1/project-workspaces/{projectKey}/war-room",
+    "handler": "getWarRoom",
+    "permission": "project-workspace:view",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectWarRoomController",
+    "method": "POST",
+    "path": "/api/v1/project-workspaces/{projectKey}/team-agent-runs",
+    "handler": "createTeamAgentRun",
+    "permission": "project-workspace:execute",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "ProjectWarRoomController",
+    "method": "GET",
+    "path": "/api/v1/project-workspaces/{projectKey}/mentionable-users",
+    "handler": "listMentionableUsers",
+    "permission": "project-workspace:view",
+    "group": "COL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "GET",
+    "path": "/api/v1/prompt-engineering/prompts",
+    "handler": "listPrompts",
+    "permission": "prompt:list",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "GET",
+    "path": "/api/v1/prompt-engineering/prompts/{id}",
+    "handler": "getPrompt",
+    "permission": "prompt:list",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "POST",
+    "path": "/api/v1/prompt-engineering/prompts",
+    "handler": "createPrompt",
+    "permission": "prompt:create",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "PUT",
+    "path": "/api/v1/prompt-engineering/prompts/{id}",
+    "handler": "updatePrompt",
+    "permission": "prompt:update",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "DELETE",
+    "path": "/api/v1/prompt-engineering/prompts/{id}",
+    "handler": "deletePrompt",
+    "permission": "prompt:update",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "GET",
+    "path": "/api/v1/prompt-engineering/prompts/{id}/versions",
+    "handler": "listVersions",
+    "permission": "prompt:list",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "POST",
+    "path": "/api/v1/prompt-engineering/prompts/{id}/versions",
+    "handler": "createVersion",
+    "permission": "prompt:update",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "GET",
+    "path": "/api/v1/prompt-engineering/prompts/{id}/test-cases",
+    "handler": "listTestCases",
+    "permission": "prompt:list",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "POST",
+    "path": "/api/v1/prompt-engineering/prompts/{id}/test-cases",
+    "handler": "createTestCase",
+    "permission": "prompt:update",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "PUT",
+    "path": "/api/v1/prompt-engineering/prompts/{id}/test-cases/{caseId}",
+    "handler": "updateTestCase",
+    "permission": "prompt:update",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "DELETE",
+    "path": "/api/v1/prompt-engineering/prompts/{id}/test-cases/{caseId}",
+    "handler": "deleteTestCase",
+    "permission": "prompt:update",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "POST",
+    "path": "/api/v1/prompt-engineering/versions/{versionId}/evaluate",
+    "handler": "evaluate",
+    "permission": "prompt:evaluate",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "GET",
+    "path": "/api/v1/prompt-engineering/versions/{versionId}/eval-runs",
+    "handler": "listEvalRuns",
+    "permission": "prompt:list",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "GET",
+    "path": "/api/v1/prompt-engineering/eval-runs/{runId}/results",
+    "handler": "listEvalResults",
+    "permission": "prompt:list",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "POST",
+    "path": "/api/v1/prompt-engineering/versions/{versionId}/optimize",
+    "handler": "optimize",
+    "permission": "prompt:evaluate",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "GET",
+    "path": "/api/v1/prompt-engineering/versions/{versionId}/optimize-runs",
+    "handler": "listOptimizeRuns",
+    "permission": "prompt:list",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "PromptEngineeringController",
+    "method": "POST",
+    "path": "/api/v1/prompt-engineering/versions/{versionId}/publish",
+    "handler": "publish",
+    "permission": "prompt:publish",
+    "group": "PROMPT",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RagController",
+    "method": "POST",
+    "path": "/api/v1/rag/ingestions",
+    "handler": "ingest",
+    "permission": "rag:create",
+    "group": "RAG",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RagController",
+    "method": "GET",
+    "path": "/api/v1/rag/ingestions",
+    "handler": "list",
+    "permission": "rag:list",
+    "group": "RAG",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RagController",
+    "method": "GET",
+    "path": "/api/v1/rag/chroma/collections",
+    "handler": "listChromaCollections",
+    "permission": "rag:list",
+    "group": "RAG",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RagController",
+    "method": "GET",
+    "path": "/api/v1/rag/chroma/collections/{collectionId}/documents",
+    "handler": "listChromaDocuments",
+    "permission": "rag:list",
+    "group": "RAG",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RealtimeAsrController",
+    "method": "POST",
+    "path": "/api/v1/asr/sessions",
+    "handler": "createSession",
+    "permission": "automation:create",
+    "group": "VOICE",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RequirementController",
+    "method": "POST",
+    "path": "/api/v1/requirements/attachments",
+    "handler": "upload",
+    "permission": "automation:create",
+    "group": "REQ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RequirementController",
+    "method": "GET",
+    "path": "/api/v1/requirements/attachments",
+    "handler": "list",
+    "permission": "automation:list",
+    "group": "REQ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RequirementController",
+    "method": "PUT",
+    "path": "/api/v1/requirements/attachments/{id}/result",
+    "handler": "updateResult",
+    "permission": "automation:create",
+    "group": "REQ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RequirementController",
+    "method": "POST",
+    "path": "/api/v1/requirements/attachments/{id}/retry",
+    "handler": "retry",
+    "permission": "automation:create",
+    "group": "REQ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RequirementController",
+    "method": "DELETE",
+    "path": "/api/v1/requirements/attachments/{id}",
+    "handler": "delete",
+    "permission": "automation:create",
+    "group": "REQ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RequirementController",
+    "method": "POST",
+    "path": "/api/v1/requirements/drafts/merge",
+    "handler": "merge",
+    "permission": "automation:create",
+    "group": "REQ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RequirementController",
+    "method": "POST",
+    "path": "/api/v1/requirements/prd",
+    "handler": "createPrd",
+    "permission": "automation:create",
+    "group": "REQ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RequirementController",
+    "method": "GET",
+    "path": "/api/v1/requirements/prd/{pipelineId}",
+    "handler": "getPrd",
+    "permission": "automation:list",
+    "group": "REQ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RequirementController",
+    "method": "GET",
+    "path": "/api/v1/requirements/prd/{pipelineId}/revision",
+    "handler": "getPrdRevision",
+    "permission": "automation:list",
+    "group": "REQ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RequirementController",
+    "method": "POST",
+    "path": "/api/v1/requirements/prd/{pipelineId}/acceptance-criteria",
+    "handler": "saveAcceptanceCriteria",
+    "permission": "automation:approve",
+    "group": "REQ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "RequirementController",
+    "method": "POST",
+    "path": "/api/v1/requirements/prd/{pipelineId}/confirm",
+    "handler": "confirmPrd",
+    "permission": "automation:approve",
+    "group": "REQ",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "SkillController",
+    "method": "GET",
+    "path": "/api/v1/skills",
+    "handler": "listSkills",
+    "permission": "skill:list",
+    "group": "SKILL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "SkillController",
+    "method": "GET",
+    "path": "/api/v1/skills/enabled",
+    "handler": "listEnabledSkills",
+    "permission": "skill:list",
+    "group": "SKILL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "SkillController",
+    "method": "POST",
+    "path": "/api/v1/skills/generate",
+    "handler": "generateSkill",
+    "permission": "skill:create",
+    "group": "SKILL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "SkillController",
+    "method": "GET",
+    "path": "/api/v1/skills/{id}",
+    "handler": "getSkill",
+    "permission": "skill:list",
+    "group": "SKILL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "SkillController",
+    "method": "POST",
+    "path": "/api/v1/skills",
+    "handler": "createSkill",
+    "permission": "skill:create",
+    "group": "SKILL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "SkillController",
+    "method": "PUT",
+    "path": "/api/v1/skills/{id}",
+    "handler": "updateSkill",
+    "permission": "skill:update",
+    "group": "SKILL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "SkillController",
+    "method": "DELETE",
+    "path": "/api/v1/skills/{id}",
+    "handler": "deleteSkill",
+    "permission": "skill:delete",
+    "group": "SKILL",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "StatisticsController",
+    "method": "GET",
+    "path": "/api/v1/statistics/overview",
+    "handler": "getOverview",
+    "permission": "monitor:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "StatisticsController",
+    "method": "GET",
+    "path": "/api/v1/statistics/agent/{agentId}",
+    "handler": "getAgentStatistics",
+    "permission": "monitor:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "StatisticsController",
+    "method": "GET",
+    "path": "/api/v1/statistics/model/{modelId}",
+    "handler": "getModelStatistics",
+    "permission": "monitor:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "StatisticsController",
+    "method": "GET",
+    "path": "/api/v1/statistics/module/{moduleId}",
+    "handler": "getModuleStatistics",
+    "permission": "monitor:view",
+    "group": "OBS",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TenantManagementController",
+    "method": "GET",
+    "path": "/api/v1/tenant-admin/tenants",
+    "handler": "listTenants",
+    "permission": "tenant:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TenantManagementController",
+    "method": "POST",
+    "path": "/api/v1/tenant-admin/tenants",
+    "handler": "createTenant",
+    "permission": "tenant:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TenantManagementController",
+    "method": "PUT",
+    "path": "/api/v1/tenant-admin/tenants/{id}",
+    "handler": "updateTenant",
+    "permission": "tenant:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TenantManagementController",
+    "method": "GET",
+    "path": "/api/v1/tenant-admin/members",
+    "handler": "listMembers",
+    "permission": "member:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TenantManagementController",
+    "method": "POST",
+    "path": "/api/v1/tenant-admin/members",
+    "handler": "addMember",
+    "permission": "member:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TenantManagementController",
+    "method": "PUT",
+    "path": "/api/v1/tenant-admin/members/{userId}/roles",
+    "handler": "updateMemberRoles",
+    "permission": "member:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TenantManagementController",
+    "method": "GET",
+    "path": "/api/v1/tenant-admin/roles",
+    "handler": "listRoles",
+    "permission": "role:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TenantManagementController",
+    "method": "GET",
+    "path": "/api/v1/tenant-admin/members/{userId}/roles",
+    "handler": "listMemberRoleIds",
+    "permission": "member:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TenantManagementController",
+    "method": "GET",
+    "path": "/api/v1/tenant-admin/permissions",
+    "handler": "listPermissions",
+    "permission": "role:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TenantManagementController",
+    "method": "PUT",
+    "path": "/api/v1/tenant-admin/roles/{roleId}/permissions",
+    "handler": "updateRolePermissions",
+    "permission": "role:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TenantManagementController",
+    "method": "GET",
+    "path": "/api/v1/tenant-admin/roles/{roleId}/permissions",
+    "handler": "listRolePermissionIds",
+    "permission": "role:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TenantManagementController",
+    "method": "GET",
+    "path": "/api/v1/tenant-admin/menus",
+    "handler": "listMenus",
+    "permission": "menu:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TenantManagementController",
+    "method": "POST",
+    "path": "/api/v1/tenant-admin/menus",
+    "handler": "saveMenu",
+    "permission": "menu:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TenantManagementController",
+    "method": "PUT",
+    "path": "/api/v1/tenant-admin/menus/{id}",
+    "handler": "updateMenu",
+    "permission": "menu:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TtsConfigController",
+    "method": "GET",
+    "path": "/api/v1/tts/config",
+    "handler": "listConfigs",
+    "permission": "tts:manage",
+    "group": "VOICE",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TtsConfigController",
+    "method": "GET",
+    "path": "/api/v1/tts/config/{key}",
+    "handler": "getConfig",
+    "permission": "tts:manage",
+    "group": "VOICE",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TtsConfigController",
+    "method": "POST",
+    "path": "/api/v1/tts/config",
+    "handler": "saveConfig",
+    "permission": "tts:manage",
+    "group": "VOICE",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TtsConfigController",
+    "method": "DELETE",
+    "path": "/api/v1/tts/config/{key}",
+    "handler": "deleteConfig",
+    "permission": "tts:manage",
+    "group": "VOICE",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TtsController",
+    "method": "POST",
+    "path": "/api/tts/synthesize",
+    "handler": "synthesize",
+    "permission": "tts:invoke",
+    "group": "VOICE",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TtsController",
+    "method": "POST",
+    "path": "/api/tts/stream",
+    "handler": "stream",
+    "permission": "tts:invoke",
+    "group": "VOICE",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TtsController",
+    "method": "GET",
+    "path": "/api/tts/voices",
+    "handler": "getVoices",
+    "permission": "tts:invoke",
+    "group": "VOICE",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TtsController",
+    "method": "GET",
+    "path": "/api/tts/audio/{taskId}",
+    "handler": "getAudio",
+    "permission": "tts:invoke",
+    "group": "VOICE",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "TtsController",
+    "method": "DELETE",
+    "path": "/api/tts/audio/{taskId}",
+    "handler": "deleteAudio",
+    "permission": "tts:invoke",
+    "group": "VOICE",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "UserController",
+    "method": "GET",
+    "path": "/api/v1/users",
+    "handler": "listUsers",
+    "permission": "member:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "UserController",
+    "method": "GET",
+    "path": "/api/v1/users/{id}",
+    "handler": "getUser",
+    "permission": "member:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "UserController",
+    "method": "POST",
+    "path": "/api/v1/users",
+    "handler": "createUser",
+    "permission": "member:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "UserController",
+    "method": "PUT",
+    "path": "/api/v1/users/{id}",
+    "handler": "updateUser",
+    "permission": "member:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "UserController",
+    "method": "DELETE",
+    "path": "/api/v1/users/{id}",
+    "handler": "deleteUser",
+    "permission": "member:manage",
+    "group": "AUTH",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "UserMemoryController",
+    "method": "GET",
+    "path": "/api/v1/user-memories",
+    "handler": "listCompressed",
+    "permission": "memory:list",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "UserMemoryController",
+    "method": "GET",
+    "path": "/api/v1/user-memories/short-term",
+    "handler": "listShortTerm",
+    "permission": "memory:list",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "UserMemoryController",
+    "method": "POST",
+    "path": "/api/v1/user-memories/compress",
+    "handler": "compress",
+    "permission": "memory:write",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "UserMemoryController",
+    "method": "DELETE",
+    "path": "/api/v1/user-memories/short-term",
+    "handler": "clearShortTerm",
+    "permission": "memory:write",
+    "group": "MEM",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "GET",
+    "path": "/api/v1/workflows",
+    "handler": "listWorkflows",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "POST",
+    "path": "/api/v1/workflows",
+    "handler": "createWorkflow",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "GET",
+    "path": "/api/v1/workflows/{workflowId}",
+    "handler": "getWorkflow",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "PUT",
+    "path": "/api/v1/workflows/{workflowId}",
+    "handler": "updateWorkflow",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "DELETE",
+    "path": "/api/v1/workflows/{workflowId}",
+    "handler": "deleteWorkflow",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "POST",
+    "path": "/api/v1/workflows/{workflowId}/deploy",
+    "handler": "deployWorkflow",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "POST",
+    "path": "/api/v1/workflows/{workflowId}/versions",
+    "handler": "publishVersion",
+    "permission": "workflow:publish",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "GET",
+    "path": "/api/v1/workflows/{workflowId}/versions",
+    "handler": "listVersions",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "GET",
+    "path": "/api/v1/workflows/{workflowId}/versions/{versionId}",
+    "handler": "getVersion",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "PUT",
+    "path": "/api/v1/workflows/{workflowId}/versions/{versionId}",
+    "handler": "overwriteVersion",
+    "permission": "workflow:publish",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "POST",
+    "path": "/api/v1/workflows/{workflowId}/versions/{versionId}/deprecate",
+    "handler": "deprecateVersion",
+    "permission": "workflow:publish",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "POST",
+    "path": "/api/v1/workflows/{workflowId}/trigger",
+    "handler": "triggerWorkflow",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "POST",
+    "path": "/api/v1/workflows/{workflowId}/try-run",
+    "handler": "tryRun",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "GET",
+    "path": "/api/v1/workflows/{workflowId}/executions",
+    "handler": "listWorkflowExecutions",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "GET",
+    "path": "/api/v1/workflows/executions",
+    "handler": "listExecutions",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "GET",
+    "path": "/api/v1/workflows/executions/{executionId}",
+    "handler": "getExecution",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "GET",
+    "path": "/api/v1/workflows/executions/{executionId}/node-runs",
+    "handler": "listNodeRuns",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "POST",
+    "path": "/api/v1/workflows/executions/{executionId}/cancel",
+    "handler": "cancelExecution",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "GET",
+    "path": "/api/v1/workflows/executions/{executionId}/tool-approvals",
+    "handler": "listWaitingToolCalls",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "POST",
+    "path": "/api/v1/workflows/executions/{executionId}/tool-approvals/{toolCallId}/approve",
+    "handler": "approveToolCall",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "POST",
+    "path": "/api/v1/workflows/executions/{executionId}/tool-approvals/{toolCallId}/reject",
+    "handler": "rejectToolCall",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkflowController",
+    "method": "POST",
+    "path": "/api/v1/workflows/events/{eventType}",
+    "handler": "triggerEvent",
+    "permission": "workflow:manage",
+    "group": "WF",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  },
+  {
+    "controller": "WorkspaceController",
+    "method": "GET",
+    "path": "/api/v1/workspaces/{runId}",
+    "handler": "getWorkspace",
+    "permission": "agent:invoke",
+    "group": "RUN",
+    "acceptance": "HTTP acceptance required; inventory is not execution evidence"
+  }
+]

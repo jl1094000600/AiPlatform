@@ -254,7 +254,7 @@ public class CodeQualityService {
             rule.setRuleCode(isBlank(request.getRuleCode()) ? "RULE_" + index : request.getRuleCode().trim());
             rule.setCategory(isBlank(request.getCategory()) ? "maintainability" : request.getCategory().trim());
             rule.setSeverity(isBlank(request.getSeverity()) ? "MAJOR" : request.getSeverity().trim().toUpperCase(Locale.ROOT));
-            rule.setTitle(request.getTitle().trim());
+            rule.setTitle(isBlank(request.getTitle()) ? "" : request.getTitle().trim());
             rule.setDescription(blankToNull(request.getDescription()));
             rule.setCheckPrompt(blankToNull(request.getCheckPrompt()));
             rule.setEnabled(Boolean.FALSE.equals(request.getEnabled()) ? 0 : 1);

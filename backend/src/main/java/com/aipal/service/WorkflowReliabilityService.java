@@ -4,10 +4,13 @@ import com.aipal.entity.WorkflowExecution;
 import com.aipal.entity.WorkflowExecutionEvent;
 import com.aipal.mapper.WorkflowExecutionEventMapper;
 import com.aipal.mapper.WorkflowExecutionMapper;
+import com.aipal.security.TenantTaskRunner;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -34,6 +37,9 @@ public class WorkflowReliabilityService {
 
     private final WorkflowExecutionMapper executionMapper;
     private final WorkflowExecutionEventMapper eventMapper;
+
+    @Autowired(required = false)
+    private TenantTaskRunner tenantTaskRunner;
 
     /** Invoked exactly once for the CAS winner of a terminal transition. */
     @FunctionalInterface
@@ -159,19 +165,44 @@ public class WorkflowReliabilityService {
         return refreshed == null ? "CANCELLED" : refreshed.getStatus();
     }
 
-    public void acquireLease(String executionId, String owner, int leaseSeconds) {
-        executionMapper.update(null, new LambdaUpdateWrapper<WorkflowExecution>()
+    /**
+     * Atomically claim this worker's lease. Only a free (no owner / no lease) or expired
+     * row can be taken over; a live lease held by another worker is never overwritten.
+     * Returns true when the caller owns the lease afterwards, false when the claim lost.
+     */
+    public boolean acquireLease(String executionId, String owner, int leaseSeconds) {
+        if (executionId == null || owner == null || owner.isBlank() || leaseSeconds <= 0) {
+            return false;
+        }
+        LocalDateTime now = LocalDateTime.now();
+        int updated = executionMapper.update(null, new LambdaUpdateWrapper<WorkflowExecution>()
                 .eq(WorkflowExecution::getExecutionId, executionId)
+                .notIn(WorkflowExecution::getStatus, TERMINAL_STATUSES)
+                .and(wrapper -> wrapper.isNull(WorkflowExecution::getOwner)
+                        .or().isNull(WorkflowExecution::getLeaseUntil)
+                        .or().lt(WorkflowExecution::getLeaseUntil, now)
+                        .or().eq(WorkflowExecution::getOwner, owner))
                 .set(WorkflowExecution::getOwner, owner)
-                .set(WorkflowExecution::getLeaseUntil, LocalDateTime.now().plusSeconds(leaseSeconds)));
+                .set(WorkflowExecution::getLeaseUntil, now.plusSeconds(leaseSeconds)));
+        return updated > 0;
     }
 
-    public void heartbeat(String executionId, String owner, int leaseSeconds) {
-        executionMapper.update(null, new LambdaUpdateWrapper<WorkflowExecution>()
+    /**
+     * Renew the owner's lease while the execution runs or sits in a legal WAITING_* pause.
+     * Non-owners can never extend a lease.
+     */
+    public boolean heartbeat(String executionId, String owner, int leaseSeconds) {
+        if (executionId == null || owner == null || owner.isBlank() || leaseSeconds <= 0) {
+            return false;
+        }
+        List<String> renewable = new ArrayList<>(List.of("RUNNING"));
+        renewable.addAll(WAITING_STATUSES);
+        int updated = executionMapper.update(null, new LambdaUpdateWrapper<WorkflowExecution>()
                 .eq(WorkflowExecution::getExecutionId, executionId)
                 .eq(WorkflowExecution::getOwner, owner)
-                .eq(WorkflowExecution::getStatus, "RUNNING")
+                .in(WorkflowExecution::getStatus, renewable)
                 .set(WorkflowExecution::getLeaseUntil, LocalDateTime.now().plusSeconds(leaseSeconds)));
+        return updated > 0;
     }
 
     public void releaseLease(String executionId, String owner) {
@@ -179,6 +210,17 @@ public class WorkflowReliabilityService {
                 .eq(WorkflowExecution::getExecutionId, executionId)
                 .eq(WorkflowExecution::getOwner, owner)
                 .set(WorkflowExecution::getLeaseUntil, null));
+    }
+
+    /** Production recovery entry: sweep orphan leases in a trusted per-tenant context. */
+    @Scheduled(fixedDelayString = "${aipal.workflow.lease-recovery-delay-ms:30000}",
+            initialDelayString = "${aipal.workflow.lease-recovery-initial-delay-ms:60000}")
+    public void recoverExpiredLeasesForAllTenants() {
+        if (tenantTaskRunner == null) {
+            return;
+        }
+        tenantTaskRunner.forEachActiveTenant("workflow-lease-recovery",
+                tenant -> recoverExpiredLeases("Worker lease expired"));
     }
 
     /**

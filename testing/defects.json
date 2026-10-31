@@ -1,0 +1,572 @@
+[
+  {
+    "id": "DEF-001",
+    "priority": "P1",
+    "category": "已复现",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "讨论页默认参数被后端拒绝",
+    "source": {
+      "file": "front/src/views/ProjectWarRoom.vue",
+      "line": 1046
+    },
+    "reproduce": [
+      "打开项目作战室，加载共享讨论"
+    ],
+    "actual": "页面发送limit=100，后端MAX_LIMIT=50，加载失败",
+    "expected": "默认请求符合后端分页合同并显示消息",
+    "suggestedFix": "统一分页上限；增加页面请求到真实Controller的成功链路",
+    "testFile": "front/src/__tests__/ProjectCollaborationScenarios.test.js",
+    "tests": [
+      "COL-F01"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-002",
+    "priority": "P1",
+    "category": "已复现",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "草稿无法从页面确认执行",
+    "source": {
+      "file": "front/src/views/ProjectWarRoom.vue",
+      "line": 1164
+    },
+    "reproduce": [
+      "新建或获得DRAFT草稿，选择Agent后点击确认执行"
+    ],
+    "actual": "请求只有expectedVersion和幂等键；缺agentId，后端必填校验拒绝",
+    "expected": "用户能选择Agent，确认时携带agentId及可选处理人",
+    "suggestedFix": "增加明确的Agent选择和确认交互，按冻结DTO提交参数",
+    "testFile": "front/src/__tests__/ProjectCollaborationScenarios.test.js",
+    "tests": [
+      "COL-F02"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-003",
+    "priority": "P1",
+    "category": "已复现",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "跨项目私聊与协作内容污染",
+    "source": {
+      "file": "front/src/views/ProjectWarRoom.vue",
+      "line": 485
+    },
+    "reproduce": [
+      "A项目开始私聊或加载讨论/草稿，切换到B，再完成A的旧响应；另检查未发送输入"
+    ],
+    "actual": "协作状态未清空，旧响应覆盖B；私聊旧输入也保留，可能被错误转入B的草稿",
+    "expected": "项目切换清空私密会话、输入和协作数据，旧请求不能更新当前项目",
+    "suggestedFix": "为协作各区使用项目版本/请求代次校验；切换时清空状态与私聊组件输入",
+    "testFile": "front/src/__tests__/ProjectCollaborationScenarios.test.js",
+    "tests": [
+      "COL-F03",
+      "COL-F04",
+      "COL-F05",
+      "COL-F06",
+      "COL-F18"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-004",
+    "priority": "P2",
+    "category": "条件性健壮性缺口",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "HTTP200业务错误被显示为空成功",
+    "source": {
+      "file": "front/src/views/ProjectWarRoom.vue",
+      "line": 1040
+    },
+    "reproduce": [
+      "受控接口返回HTTP200且信封code=403、data=null"
+    ],
+    "actual": "讨论/草稿变空，协调结果被当作数据，私聊显示无回答；未显示业务错误",
+    "expected": "按业务code判断成功，保留真实失败信息",
+    "suggestedFix": "复用projectResponseData解包；此项为故障响应注入证据，不宣称当前这些接口固定返回该错误组合",
+    "testFile": "front/src/__tests__/ProjectCollaborationScenarios.test.js",
+    "tests": [
+      "COL-F08",
+      "COL-F09",
+      "COL-F10",
+      "COL-F11"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-005",
+    "priority": "P1",
+    "category": "已复现",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "讨论响应丢失后重试可能重复落库",
+    "source": {
+      "file": "front/src/views/ProjectWarRoom.vue",
+      "line": 1064
+    },
+    "reproduce": [
+      "服务器已保存讨论但响应丢失，用户原内容重试"
+    ],
+    "actual": "每次生成新的幂等键，服务器无法识别同一次发送重试",
+    "expected": "同一发送操作重试复用身份，成功或切换项目后再清理",
+    "suggestedFix": "保留待发送内容及幂等键，服务端继续验证相同键的内容一致性",
+    "testFile": "front/src/__tests__/ProjectCollaborationScenarios.test.js",
+    "tests": [
+      "COL-F14"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-006",
+    "priority": "P2",
+    "category": "界面权限缺口",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "只读用户仍能提交执行操作",
+    "source": {
+      "file": "front/src/views/ProjectWarRoom.vue",
+      "line": 1074
+    },
+    "reproduce": [
+      "以只有view权限的用户打开协作区，点击协调、创建或确认草稿"
+    ],
+    "actual": "页面没有执行权限门禁，仍提交写请求，最终依赖后端403",
+    "expected": "只读用户看不到可用的执行按钮，过期点击也在客户端阻止并解释原因",
+    "suggestedFix": "将canExecute传递到子面板并校验处理函数；后端权限不能放宽；这不是已证实的后端越权",
+    "testFile": "front/src/__tests__/ProjectCollaborationScenarios.test.js",
+    "tests": [
+      "COL-F15"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-007",
+    "priority": "P2",
+    "category": "已复现",
+    "status": "PARTIALLY_FIXED",
+    "title": "计费筛选非法输入静默成功",
+    "source": {
+      "file": "backend/src/main/java/com/aipal/service/BillingService.java",
+      "line": 126
+    },
+    "reproduce": [
+      "提交startDate晚于endDate，或source=bad-source"
+    ],
+    "actual": "反向日期返回空趋势；未知来源查询两个账本，扩大结果",
+    "expected": "非法条件返回明确客户端错误，不改变筛选含义",
+    "suggestedFix": "校验日期顺序和来源枚举，并对查询范围设明确上限",
+    "testFile": "backend/src/test/java/com/aipal/service/BillingBusinessScenariosTest.java",
+    "tests": [
+      "reversedDateRangeIsRejectedInsteadOfReturningAnEmptySuccess",
+      "unknownLedgerSourceCannotSilentlyBroadenTheQuery"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [
+        "RV-003",
+        "RV-004"
+      ],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-008",
+    "priority": "P2",
+    "category": "已复现",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "账单CSV没有转义导致串列或伪行",
+    "source": {
+      "file": "backend/src/main/java/com/aipal/service/BillingService.java",
+      "line": 105
+    },
+    "reproduce": [
+      "用户名含逗号、双引号或换行后导出账单"
+    ],
+    "actual": "直接拼接原始字段，导出后列数或记录数改变",
+    "expected": "CSV字段按标准转义，导出再解析保持原始字段与记录数",
+    "suggestedFix": "使用CSV写入器或统一正确转义；另补公式前缀的产品策略与验收",
+    "testFile": "backend/src/test/java/com/aipal/service/BillingBusinessScenariosTest.java",
+    "tests": [
+      "billExportQuotesCommasQuotesAndNewlines"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-009",
+    "priority": "P1",
+    "category": "已复现",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "Prompt样例更新删除未校验父资源",
+    "source": {
+      "file": "backend/src/main/java/com/aipal/service/PromptEngineeringService.java",
+      "line": 203
+    },
+    "reproduce": [
+      "在Prompt A的URL传入Prompt B的caseId进行更新或删除"
+    ],
+    "actual": "校验A存在后直接按caseId写B的样例，没有验证所属Prompt",
+    "expected": "父子资源不匹配时拒绝，B数据不改变",
+    "suggestedFix": "查询和更新均绑定promptId与caseId，并保留租户授权；不从该证据推断跨租户拦截器失效",
+    "testFile": "backend/src/test/java/com/aipal/service/PromptBusinessScenariosTest.java",
+    "tests": [
+      "updateCannotUseAnotherPromptsTestCaseId",
+      "deleteCannotUseAnotherPromptsTestCaseId"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-010",
+    "priority": "P3",
+    "category": "内部异常合同缺口",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "空ASR会话ID抛NPE",
+    "source": {
+      "file": "backend/src/main/java/com/aipal/service/RealtimeAsrSessionService.java",
+      "line": 48
+    },
+    "reproduce": [
+      "调用requireSession(null,token)"
+    ],
+    "actual": "ConcurrentHashMap.get(null)抛NullPointerException",
+    "expected": "非法会话输入统一受控拒绝",
+    "suggestedFix": "查询前校验sessionId；现有WebSocket入口已catch RuntimeException，因此不是已证实的未捕获外部500",
+    "testFile": "backend/src/test/java/com/aipal/service/RealtimeAsrBusinessScenariosTest.java",
+    "tests": [
+      "invalidSessionIdIsAControlledClientError"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-011",
+    "priority": "P2",
+    "category": "已复现",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "记忆策略允许保存不可解析枚举",
+    "source": {
+      "file": "backend/src/main/java/com/aipal/service/memory/MemoryPolicyService.java",
+      "line": 43
+    },
+    "reproduce": [
+      "提交未知recallMode或scopeType并保存"
+    ],
+    "actual": "策略正常写入，策略解析/回退无法保证符合用户选择",
+    "expected": "只允许支持的枚举与合法scopeKey，非法输入无写入",
+    "suggestedFix": "按RecallMode和MemoryScopeType及支持的策略范围验证，并补旧数据迁移",
+    "testFile": "backend/src/test/java/com/aipal/service/memory/MemoryPolicyBusinessScenariosTest.java",
+    "tests": [
+      "invalidRecallModeIsRejected",
+      "unknownScopeTypeCannotCreateAnUnresolvablePolicy"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-012",
+    "priority": "P1",
+    "category": "已复现",
+    "status": "PARTIALLY_FIXED",
+    "title": "工作流生产入口未接租约恢复链路",
+    "source": {
+      "file": "backend/src/main/java/com/aipal/service/WorkflowExecutionServiceImpl.java",
+      "line": 128
+    },
+    "reproduce": [
+      "从triggerWorkflow启动执行并检查执行前的租约领取，再模拟进程退出"
+    ],
+    "actual": "正常入口从未调用acquireLease；恢复扫描也未接生产定时入口，重启后存在残留RUNNING风险",
+    "expected": "执行实际领取、续租，过期扫描在可信租户上下文运行并关闭孤儿状态",
+    "suggestedFix": "接数据库CAS领取、owner/fencing、心跳与恢复调度；按可幂等边界决定失败关闭或续跑",
+    "testFile": "backend/src/test/java/com/aipal/service/WorkflowExecutionServiceImplTest.java",
+    "tests": [
+      "productionEntryAcquiresARecoveryLeaseBeforeRunning"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [
+        "RV-002",
+        "RV-005"
+      ],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-013",
+    "priority": "P1",
+    "category": "已复现",
+    "status": "PARTIALLY_FIXED",
+    "title": "有效工作流租约可被另一worker覆盖",
+    "source": {
+      "file": "backend/src/main/java/com/aipal/service/WorkflowReliabilityService.java",
+      "line": 162
+    },
+    "reproduce": [
+      "数据库中worker-a持有未过期租约，worker-b调用领取"
+    ],
+    "actual": "owner变成worker-b，无原租约和终态条件",
+    "expected": "有效owner保持不变，竞争者明确得知领取失败",
+    "suggestedFix": "领取使用原子条件更新，只允许空闲/过期可领取状态；返回领取结果并防止旧worker写入",
+    "testFile": "backend/src/test/java/com/aipal/service/WorkflowDatabaseScenariosTest.java",
+    "tests": [
+      "leaseCannotBeStolenFromALiveOwner"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [
+        "RV-001"
+      ],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-014",
+    "priority": "P1",
+    "category": "已复现",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "审批等待状态心跳不能续租",
+    "source": {
+      "file": "backend/src/main/java/com/aipal/service/WorkflowReliabilityService.java",
+      "line": 169
+    },
+    "reproduce": [
+      "WAITING_APPROVAL状态下由当前owner心跳，然后执行过期扫描"
+    ],
+    "actual": "heartbeat仅更新RUNNING，等待状态租约不变并可能被回收为FAILED",
+    "expected": "合法审批等待持续受租约保护，非owner不能续租",
+    "suggestedFix": "续租状态包含合法WAITING状态并与取消、超时和终态竞争测试一起验证",
+    "testFile": "backend/src/test/java/com/aipal/service/WorkflowDatabaseScenariosTest.java",
+    "tests": [
+      "approvalPauseContinuesRenewingItsWorkersLease"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-015",
+    "priority": "P1",
+    "category": "已复现",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "非数值Embedding被转成零向量写入",
+    "source": {
+      "file": "backend/src/main/java/com/aipal/service/RagService.java",
+      "line": 275
+    },
+    "reproduce": [
+      "Embedding响应返回字符串和null组成的vector"
+    ],
+    "actual": "asDouble把非法值转为0，导入显示SUCCESS，非法向量写入向量库",
+    "expected": "非数字、非有限值、维度不一致均失败且不写入",
+    "suggestedFix": "校验每个向量元素、维度、index和批次数量，保持失败记录与重试幂等",
+    "testFile": "backend/src/test/java/com/aipal/service/RagBusinessScenariosTest.java",
+    "tests": [
+      "nonnumericEmbeddingValuesAreRejectedInsteadOfConvertedToZero"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-016",
+    "priority": "P1",
+    "category": "已复现",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "后续策略将高风险降为中风险",
+    "source": {
+      "file": "backend/src/main/java/com/aipal/service/AiOutputGovernanceService.java",
+      "line": 282
+    },
+    "reproduce": [
+      "先命中CRITICAL，再命中MAJOR策略"
+    ],
+    "actual": "riskScore仍高但riskLevel被覆盖为MEDIUM",
+    "expected": "风险取所有命中项最高等级，与规则顺序无关",
+    "suggestedFix": "按风险等级单调合并，并同时验证风险分数和阻断状态不回退",
+    "testFile": "backend/src/test/java/com/aipal/service/GovernanceBusinessScenariosTest.java",
+    "tests": [
+      "laterMajorMatchCannotDowngradeACriticalFinding"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-017",
+    "priority": "P1",
+    "category": "已复现",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "无效阻断策略可静默失效",
+    "source": {
+      "file": "backend/src/main/java/com/aipal/service/AiOutputGovernanceService.java",
+      "line": 239
+    },
+    "reproduce": [
+      "保存错误正则或拼错detectorType的阻断策略后扫描"
+    ],
+    "actual": "创建不校验正则/枚举；匹配错误返回false，相当于规则永不命中",
+    "expected": "创建时拒绝无效策略；已存在坏策略执行时显式失败关闭",
+    "suggestedFix": "保存时编译正则并验证配置schema和枚举，执行异常形成可见阻断错误",
+    "testFile": "backend/src/test/java/com/aipal/service/GovernanceBusinessScenariosTest.java",
+    "tests": [
+      "malformedBlockingRegexIsRejectedAtPolicyCreation",
+      "unknownDetectorCannotSilentlyDisableABlockingPolicy"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-018",
+    "priority": "P2",
+    "category": "已复现",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "禁用空标题规则导致质量标准保存NPE",
+    "source": {
+      "file": "backend/src/main/java/com/aipal/service/CodeQualityService.java",
+      "line": 257
+    },
+    "reproduce": [
+      "创建质量标准并包含enabled=false且无title的规则"
+    ],
+    "actual": "校验允许禁用规则无标题，写入阶段仍调用title.trim()",
+    "expected": "按合同允许禁用空规则或明确400拒绝，不能内部NPE",
+    "suggestedFix": "对齐校验和持久化归一化，保证整个标准与规则事务原子性",
+    "testFile": "backend/src/test/java/com/aipal/service/DeliveryConfigurationScenariosTest.java",
+    "tests": [
+      "blankDisabledRuleDoesNotCrashStandardCreation"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  },
+  {
+    "id": "DEF-019",
+    "priority": "P2",
+    "category": "已复现",
+    "status": "AUTOMATED_VERIFIED",
+    "title": "负预算产生负Token账目",
+    "source": {
+      "file": "backend/src/main/java/com/aipal/service/memory/MemoryBudgetAllocator.java",
+      "line": 23
+    },
+    "reproduce": [
+      "对空候选传入-1或-100的Token预算"
+    ],
+    "actual": "remaining被归零，但tokenCount仍用原负预算计算",
+    "expected": "已使用Token非负且不超过归一化预算",
+    "suggestedFix": "使用统一归一化预算计算分配与已用量，非法候选Token同样校验",
+    "testFile": "backend/src/test/java/com/aipal/service/memory/MemoryBudgetAndTraceScenariosTest.java",
+    "tests": [
+      "invalidNegativeBudgetCannotProduceNegativeTokenAccounting"
+    ],
+    "baselineStatus": "OPEN",
+    "repairVerification": {
+      "date": "2026-10-31",
+      "originalAssertions": "PASSED",
+      "scope": "Existing automated assertions and source inspection only; full UAT is not implied",
+      "remainingFindings": [],
+      "report": "testing/REPAIR_VERIFICATION_2026-10-31.md"
+    }
+  }
+]

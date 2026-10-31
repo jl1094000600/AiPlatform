@@ -1,0 +1,7 @@
+Caused by: java.lang.IllegalStateException: Failed to initialize workflow version schema: Table 'ai_platform_uat_d505278664.ai_workflow_execution' doesn't exist
+Caused by: java.lang.IllegalStateException: Failed to initialize user memory schema: Table 'ai_platform_uat_d505278664.automation_pipeline' doesn't exist
+2026-10-31T14:22:04.206+08:00  WARN 18754 --- [ai-platform] [           main] a.c.WorkflowReliabilitySchemaInitializer : Workflow reliability schema init skipped: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'IF NOT EXISTS idx_wf_exec_event ON ai_workflow_execution_event (execution_id, id' at line 1
+2026-10-31T14:37:53.499+08:00  WARN 20402 --- [ai-platform] [           main] a.c.WorkflowReliabilitySchemaInitializer : Workflow reliability schema init skipped: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'IF NOT EXISTS idx_wf_exec_event ON ai_workflow_execution_event (execution_id, id' at line 1
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Unknown column 'owner' in 'field list'
+### Cause: java.sql.SQLSyntaxErrorException: Unknown column 'owner' in 'field list'
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'owner' in 'field list'

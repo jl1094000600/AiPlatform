@@ -1,5 +1,6 @@
 package com.aipal.service;
 
+import com.aipal.common.ErrorCode;
 import com.aipal.entity.AiOutputGovernanceRecord;
 import com.aipal.entity.AiOutputGovernancePolicyTemplate;
 import com.aipal.entity.AutomationCodeQualityRun;
@@ -26,6 +27,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -40,6 +42,7 @@ public class AiOutputGovernanceService extends ServiceImpl<AiOutputGovernanceRec
     private static final String RISK_LOW = "LOW";
     private static final String RISK_MEDIUM = "MEDIUM";
     private static final String RISK_HIGH = "HIGH";
+    private static final Set<String> DETECTOR_TYPES = Set.of("KEYWORD", "REGEX", "MISSING_TEST", "HIGH_RISK");
 
     private final ObjectMapper objectMapper;
     private final AiOutputGovernancePolicyTemplateMapper policyTemplateMapper;
@@ -185,9 +188,42 @@ public class AiOutputGovernanceService extends ServiceImpl<AiOutputGovernanceRec
         target.setTargetArtifactType(defaultText(request.getTargetArtifactType(), "CODE").toUpperCase());
         target.setDetectorType(defaultText(request.getDetectorType(), "REGEX").toUpperCase());
         target.setConfigJson(validateJson(defaultText(request.getConfigJson(), "{}")));
+        validatePolicyConfig(target.getDetectorType(), target.getConfigJson());
         target.setBlockOnMatch(request.getBlockOnMatch() == null ? 1 : request.getBlockOnMatch());
         target.setStatus(request.getStatus() == null ? 1 : request.getStatus());
         return target;
+    }
+
+    private void validatePolicyConfig(String detectorType, String configJson) {
+        if (!DETECTOR_TYPES.contains(detectorType)) {
+            throw new IllegalArgumentException(ErrorCode.POLICY_DETECTOR_UNKNOWN.getMessage(detectorType));
+        }
+        Map<String, Object> config = readJsonMap(configJson);
+        switch (detectorType) {
+            case "REGEX" -> compilePattern(config);
+            case "KEYWORD" -> {
+                if (!(config.get("keywords") instanceof List<?> list) || list.isEmpty()) {
+                    throw new IllegalArgumentException(
+                            ErrorCode.POLICY_CONFIG_INVALID.getMessage("KEYWORD policy requires a non-empty keywords list"));
+                }
+            }
+            default -> {
+                // MISSING_TEST / HIGH_RISK accept optional config only
+            }
+        }
+    }
+
+    private void compilePattern(Map<String, Object> config) {
+        Object pattern = config.get("pattern");
+        if (pattern == null || !hasText(String.valueOf(pattern))) {
+            throw new IllegalArgumentException(
+                    ErrorCode.POLICY_CONFIG_INVALID.getMessage("REGEX policy requires a non-empty pattern"));
+        }
+        try {
+            Pattern.compile(String.valueOf(pattern));
+        } catch (Exception e) {
+            throw new IllegalArgumentException(ErrorCode.POLICY_REGEX_INVALID.getMessage(pattern));
+        }
     }
 
     private void applyPolicyTemplates(AiOutputGovernanceRecord record, Map<String, Object> metadata) {
@@ -201,7 +237,18 @@ public class AiOutputGovernanceService extends ServiceImpl<AiOutputGovernanceRec
             if (!policyApplies(policy, record.getArtifactType())) {
                 continue;
             }
-            boolean matched = matchesPolicy(policy, record, searchableText, sampledText);
+            boolean matched;
+            try {
+                matched = matchesPolicy(policy, record, searchableText, sampledText);
+            } catch (RuntimeException evaluationError) {
+                // Fail closed: a broken stored policy must not silently disable blocking.
+                Map<String, Object> errorMatch = policyMatch(policy);
+                errorMatch.put("error", evaluationError.getMessage());
+                matches.add(errorMatch);
+                applyPolicyRisk(record, policy);
+                record.setGovernanceStatus(STATUS_BLOCKED);
+                continue;
+            }
             if (!matched) {
                 continue;
             }
@@ -232,26 +279,29 @@ public class AiOutputGovernanceService extends ServiceImpl<AiOutputGovernanceRec
             case "KEYWORD" -> containsKeyword(searchableText, config);
             case "MISSING_TEST" -> "CODE".equals(record.getArtifactType()) && !hasTestArtifact(record.getArtifactPath(), config);
             case "HIGH_RISK" -> isHighRisk(record, config);
-            default -> matchesRegex(searchableText, config);
+            case "REGEX" -> matchesRegex(searchableText, config);
+            default -> throw new IllegalStateException(ErrorCode.POLICY_DETECTOR_UNKNOWN.getMessage(detector));
         };
     }
 
     private boolean matchesRegex(String text, Map<String, Object> config) {
         Object pattern = config.get("pattern");
-        if (pattern == null) {
-            return false;
+        if (pattern == null || !hasText(String.valueOf(pattern))) {
+            throw new IllegalStateException(
+                    ErrorCode.POLICY_CONFIG_INVALID.getMessage("REGEX policy requires a non-empty pattern"));
         }
         try {
             return Pattern.compile(String.valueOf(pattern)).matcher(text).find();
         } catch (Exception e) {
-            return false;
+            throw new IllegalStateException(ErrorCode.POLICY_REGEX_INVALID.getMessage(pattern));
         }
     }
 
     private boolean containsKeyword(String text, Map<String, Object> config) {
         Object keywords = config.get("keywords");
-        if (!(keywords instanceof List<?> list)) {
-            return false;
+        if (!(keywords instanceof List<?> list) || list.isEmpty()) {
+            throw new IllegalStateException(
+                    ErrorCode.POLICY_CONFIG_INVALID.getMessage("KEYWORD policy requires a non-empty keywords list"));
         }
         return list.stream().map(String::valueOf).anyMatch(text::contains);
     }
@@ -282,15 +332,33 @@ public class AiOutputGovernanceService extends ServiceImpl<AiOutputGovernanceRec
     private void applyPolicyRisk(AiOutputGovernanceRecord record, AiOutputGovernancePolicyTemplate policy) {
         String severity = defaultText(policy.getSeverity(), "MAJOR").toUpperCase();
         if ("BLOCKER".equals(severity) || "CRITICAL".equals(severity)) {
-            record.setRiskLevel(RISK_HIGH);
-            record.setRiskScore(Math.max(nullToZero(record.getRiskScore()), 90));
+            raiseRisk(record, RISK_HIGH, 90);
         } else if ("MAJOR".equals(severity)) {
-            record.setRiskLevel(RISK_MEDIUM);
-            record.setRiskScore(Math.max(nullToZero(record.getRiskScore()), 60));
+            raiseRisk(record, RISK_MEDIUM, 60);
         }
         if (policy.getBlockOnMatch() != null && policy.getBlockOnMatch() == 1) {
             record.setGovernanceStatus(STATUS_BLOCKED);
         }
+    }
+
+    private void raiseRisk(AiOutputGovernanceRecord record, String level, int score) {
+        if (riskRank(level) > riskRank(record.getRiskLevel())) {
+            record.setRiskLevel(level);
+        }
+        record.setRiskScore(Math.max(nullToZero(record.getRiskScore()), score));
+    }
+
+    private int riskRank(String level) {
+        if (RISK_HIGH.equals(level)) {
+            return 3;
+        }
+        if (RISK_MEDIUM.equals(level)) {
+            return 2;
+        }
+        if (RISK_LOW.equals(level)) {
+            return 1;
+        }
+        return 0;
     }
 
     private Map<String, Object> policyMatch(AiOutputGovernancePolicyTemplate policy) {

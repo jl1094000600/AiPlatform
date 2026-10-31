@@ -4,7 +4,7 @@
       <strong>任务草稿</strong>
       <div>
         <el-button size="small" :loading="loading" @click="$emit('refresh')">刷新</el-button>
-        <el-button size="small" type="primary" @click="openCreate">新建草稿</el-button>
+        <el-button v-if="canExecute" size="small" type="primary" @click="openCreate">新建草稿</el-button>
       </div>
     </div>
     <p class="hint">草稿需显式确认后才会创建 Run；确认携带 expectedVersion，冲突可解释。</p>
@@ -22,8 +22,8 @@
       <el-table-column label="操作" min-width="180">
         <template #default="{ row }">
           <div class="row-actions">
-            <el-button v-if="row.status === 'DRAFT' || row.status === 'PENDING'" size="small" type="primary" :disabled="busy" @click="confirm(row)">确认执行</el-button>
-            <el-button v-if="row.status !== 'CANCELLED' && row.status !== 'CONFIRMED'" size="small" :disabled="busy" @click="cancel(row)">取消</el-button>
+            <el-button v-if="canExecute && (row.status === 'DRAFT' || row.status === 'PENDING')" size="small" type="primary" :disabled="busy" @click="confirm(row)">确认执行</el-button>
+            <el-button v-if="canExecute && row.status !== 'CANCELLED' && row.status !== 'CONFIRMED'" size="small" :disabled="busy" @click="cancel(row)">取消</el-button>
             <span v-if="row.confirmedRunId">Run #{{ row.confirmedRunId }}</span>
           </div>
         </template>
@@ -55,7 +55,8 @@ const props = defineProps({
   drafts: { type: Array, default: () => [] },
   loading: Boolean,
   busy: Boolean,
-  error: { type: String, default: '' }
+  error: { type: String, default: '' },
+  canExecute: { type: Boolean, default: true }
 })
 const emit = defineEmits(['refresh', 'create', 'confirm', 'cancel'])
 const createVisible = ref(false)

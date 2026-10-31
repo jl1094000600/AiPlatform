@@ -241,6 +241,22 @@ class WorkflowExecutionServiceImplTest {
         );
     }
 
+    @Test
+    void productionEntryAcquiresARecoveryLeaseBeforeRunning() throws Exception {
+        AtomicReference<WorkflowExecution> stored = new AtomicReference<>();
+        service = createService(workflow(simpleDefinition()), stored, mock(AgentRegistry.class));
+        WorkflowReliabilityService reliability = mock(WorkflowReliabilityService.class);
+        when(reliability.finishCas(any(), any(), any(), any())).thenReturn(true);
+        org.springframework.test.util.ReflectionTestUtils.setField(service, "workflowReliabilityService", reliability);
+
+        service.triggerWorkflow(1L, "MANUAL", Map.of());
+        awaitStatus(stored, "COMPLETED", 2000);
+
+        // DEF-012: a recovery method alone does not protect runs which never acquire a lease.
+        verify(reliability).acquireLease(org.mockito.ArgumentMatchers.anyString(),
+                org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyInt());
+    }
+
     private String simpleDefinition() {
         return """
                 {"nodes":[{"id":"1","type":"START"},{"id":"2","type":"END"}],

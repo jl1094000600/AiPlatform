@@ -31,6 +31,7 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Objects;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
@@ -205,7 +206,7 @@ public class PromptEngineeringService {
             throw new IllegalArgumentException("request is required");
         }
         requirePrompt(promptId);
-        PromptEngineeringTestCase testCase = requireTestCase(caseId);
+        PromptEngineeringTestCase testCase = requireTestCaseOfPrompt(promptId, caseId);
         validateJson(request.getInputJson(), "inputJson");
         testCase.setCaseName(required(request.getCaseName(), "caseName"));
         testCase.setInputJson(defaultText(request.getInputJson(), "{}"));
@@ -219,6 +220,7 @@ public class PromptEngineeringService {
 
     public boolean deleteTestCase(Long promptId, Long caseId) {
         requirePrompt(promptId);
+        requireTestCaseOfPrompt(promptId, caseId);
         return testCaseMapper.deleteById(caseId) > 0;
     }
 
@@ -496,6 +498,15 @@ public class PromptEngineeringService {
     private PromptEngineeringTestCase requireTestCase(Long id) {
         PromptEngineeringTestCase testCase = testCaseMapper.selectById(id);
         if (testCase == null) throw new IllegalArgumentException("Test case does not exist: " + id);
+        return testCase;
+    }
+
+    /** DEF-009: a test case may only be mutated through its owning prompt. */
+    private PromptEngineeringTestCase requireTestCaseOfPrompt(Long promptId, Long caseId) {
+        PromptEngineeringTestCase testCase = requireTestCase(caseId);
+        if (!Objects.equals(testCase.getPromptId(), promptId)) {
+            throw new IllegalArgumentException("Test case does not belong to prompt: " + caseId);
+        }
         return testCase;
     }
 

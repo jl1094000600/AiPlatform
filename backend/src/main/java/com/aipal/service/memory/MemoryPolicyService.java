@@ -43,10 +43,14 @@ public class MemoryPolicyService {
     public AiMemoryPolicy save(AiMemoryPolicy policy) {
         Long tenantId = TenantContext.tenantId();
         policy.setTenantId(tenantId);
-        policy.setScopeType(defaultValue(policy.getScopeType(), MemoryScopeType.TENANT.name()));
+        // DEF-011: only supported enum values may be persisted; unknown values
+        // would otherwise become unresolvable at policy lookup time.
+        policy.setScopeType(requireEnumValue(policy.getScopeType(), MemoryScopeType.class,
+                MemoryScopeType.TENANT.name(), "scopeType"));
         policy.setScopeKey(defaultValue(policy.getScopeKey(), tenantScopeKey(tenantId)));
         policy.setEnabled(policy.getEnabled() == null ? 1 : policy.getEnabled());
-        policy.setRecallMode(defaultValue(policy.getRecallMode(), RecallMode.AUDIT.name()));
+        policy.setRecallMode(requireEnumValue(policy.getRecallMode(), RecallMode.class,
+                RecallMode.AUDIT.name(), "recallMode"));
         policy.setRetentionDays(defaultPositive(policy.getRetentionDays(), 180));
         policy.setSessionTokenBudget(defaultNonNegative(policy.getSessionTokenBudget(), 800));
         policy.setWorkingTokenBudget(defaultNonNegative(policy.getWorkingTokenBudget(), 300));
@@ -64,6 +68,15 @@ public class MemoryPolicyService {
             policyMapper.updateById(policy);
         }
         return policy;
+    }
+
+    private static <E extends Enum<E>> String requireEnumValue(String value, Class<E> type,
+                                                              String fallback, String field) {
+        String candidate = value == null || value.isBlank() ? fallback : value.trim();
+        for (E constant : type.getEnumConstants()) {
+            if (constant.name().equals(candidate)) return constant.name();
+        }
+        throw new IllegalArgumentException("Unsupported " + field + ": " + candidate);
     }
 
     private AiMemoryPolicy defaultPolicy(Long tenantId) {

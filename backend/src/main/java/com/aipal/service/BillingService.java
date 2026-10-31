@@ -11,11 +11,14 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import com.aipal.common.ErrorCode;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -23,6 +26,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -32,6 +36,8 @@ public class BillingService {
     private static final BigDecimal TOKEN_UNIT_COST = new BigDecimal("0.00001");
     private static final String SOURCE_AGENT = "AGENT";
     private static final String SOURCE_PIPELINE = "PIPELINE";
+    private static final Set<String> LEDGER_SOURCES = Set.of(SOURCE_AGENT, SOURCE_PIPELINE, "ALL");
+    private static final int MAX_QUERY_RANGE_DAYS = 366;
 
     private final MonCallRecordMapper callRecordMapper;
     private final AutomationGenerationJobMapper generationJobMapper;
@@ -107,25 +113,52 @@ public class BillingService {
         List<BillingEntry> entries = queryEntries(startDate, endDate, agentId, bizModuleId, userId, username, source);
         StringBuilder csv = new StringBuilder("source,userId,username,traceId,agentId,bizModuleId,pipelineId,jobType,totalTokens,cost,status,createTime\n");
         for (BillingEntry entry : entries) {
-            csv.append(nullToEmpty(entry.source())).append(',')
-                    .append(nullToEmpty(entry.userId())).append(',')
-                    .append(nullToEmpty(entry.username())).append(',')
-                    .append(nullToEmpty(entry.traceId())).append(',')
-                    .append(nullToEmpty(entry.agentId())).append(',')
-                    .append(nullToEmpty(entry.bizModuleId())).append(',')
-                    .append(nullToEmpty(entry.pipelineId())).append(',')
-                    .append(nullToEmpty(entry.jobType())).append(',')
+            csv.append(csvField(entry.source())).append(',')
+                    .append(csvField(entry.userId())).append(',')
+                    .append(csvField(entry.username())).append(',')
+                    .append(csvField(entry.traceId())).append(',')
+                    .append(csvField(entry.agentId())).append(',')
+                    .append(csvField(entry.bizModuleId())).append(',')
+                    .append(csvField(entry.pipelineId())).append(',')
+                    .append(csvField(entry.jobType())).append(',')
                     .append(entry.tokens()).append(',')
                     .append(calculateCost(entry.tokens())).append(',')
-                    .append(nullToEmpty(entry.status())).append(',')
-                    .append(nullToEmpty(entry.createTime())).append('\n');
+                    .append(csvField(entry.status())).append(',')
+                    .append(csvField(entry.createTime())).append('\n');
         }
         return csv.toString().getBytes(StandardCharsets.UTF_8);
     }
 
+    private String csvField(Object value) {
+        String text = value == null ? "" : String.valueOf(value);
+        if (text.indexOf(',') >= 0 || text.indexOf('"') >= 0 || text.indexOf('\n') >= 0 || text.indexOf('\r') >= 0) {
+            return '"' + text.replace("\"", "\"\"") + '"';
+        }
+        return text;
+    }
+
+    private void validateFilters(LocalDate startDate, LocalDate endDate, String source) {
+        if (source != null && !source.isBlank() && !LEDGER_SOURCES.contains(source.trim().toUpperCase(Locale.ROOT))) {
+            throw new IllegalArgumentException(ErrorCode.BILLING_SOURCE_INVALID.getMessage(source));
+        }
+        if (startDate != null && endDate != null) {
+            if (startDate.isAfter(endDate)) {
+                throw new IllegalArgumentException(ErrorCode.BILLING_DATE_RANGE_INVALID.getMessage());
+            }
+            if (ChronoUnit.DAYS.between(startDate, endDate) > MAX_QUERY_RANGE_DAYS) {
+                throw new IllegalArgumentException(ErrorCode.BILLING_QUERY_RANGE_EXCEEDED.getMessage(MAX_QUERY_RANGE_DAYS));
+            }
+        }
+        LocalDate bound = startDate != null ? startDate : endDate;
+        if (bound != null && bound.isBefore(LocalDate.now().minusDays(MAX_QUERY_RANGE_DAYS))) {
+            throw new IllegalArgumentException(ErrorCode.BILLING_QUERY_RANGE_EXCEEDED.getMessage(MAX_QUERY_RANGE_DAYS));
+        }
+    }
+
     private List<BillingEntry> queryEntries(LocalDate startDate, LocalDate endDate, Long agentId, Long bizModuleId,
                                             Long userId, String username, String source) {
-        String normalizedSource = source == null ? "" : source.toUpperCase(Locale.ROOT);
+        validateFilters(startDate, endDate, source);
+        String normalizedSource = source == null ? "" : source.trim().toUpperCase(Locale.ROOT);
         List<BillingEntry> entries = new ArrayList<>();
         if (!SOURCE_PIPELINE.equals(normalizedSource)) {
             entries.addAll(queryRecords(startDate, endDate, agentId, bizModuleId, userId, username)

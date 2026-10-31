@@ -65,6 +65,7 @@ public class WorkflowExecutionServiceImpl implements WorkflowExecutionService {
     private static final String STATUS_DRY_COMPLETED = "DRY_COMPLETED";
     private static final String STATUS_DRY_FAILED = "DRY_FAILED";
     private static final String STATUS_DRY_CANCELLED = "DRY_CANCELLED";
+    private static final int LEASE_SECONDS = 30;
 
     private final WorkflowExecutionMapper executionMapper;
     private final WorkflowMapper workflowMapper;
@@ -77,6 +78,7 @@ public class WorkflowExecutionServiceImpl implements WorkflowExecutionService {
     private final MemoryOrchestrator memoryOrchestrator;
     private final WorkflowNodeRunMapper nodeRunMapper;
     private final WorkflowVariableResolver workflowVariableResolver = new WorkflowVariableResolver();
+    private final String workerId = "wf-worker-" + IdUtil.fastSimpleUUID();
 
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     private WorkflowReliabilityService workflowReliabilityService;
@@ -96,6 +98,7 @@ public class WorkflowExecutionServiceImpl implements WorkflowExecutionService {
     });
     private final Map<String, Future<?>> runningTasks = new ConcurrentHashMap<>();
     private final Map<String, ScheduledFuture<?>> timeoutTasks = new ConcurrentHashMap<>();
+    private final Map<String, ScheduledFuture<?>> heartbeatTasks = new ConcurrentHashMap<>();
 
     @Override
     @Transactional
@@ -130,6 +133,7 @@ public class WorkflowExecutionServiceImpl implements WorkflowExecutionService {
         WorkflowDefinition definition = loadBoundDefinition(execution);
         TenantContext.Context tenantContext = TenantContext.get();
         assertConcurrencyBudget(executionId);
+        claimRecoveryLease(executionId);
 
         FutureTask<Void> future = new FutureTask<>(() -> {
             runWithTenantContext(tenantContext, () -> executeWorkflow(execution, definition, false, null));
@@ -150,6 +154,7 @@ public class WorkflowExecutionServiceImpl implements WorkflowExecutionService {
                 TimeUnit.SECONDS
         );
         timeoutTasks.put(executionId, timeoutFuture);
+        scheduleLeaseHeartbeat(executionId, tenantContext);
         workflowExecutor.execute(future);
     }
 
@@ -199,6 +204,7 @@ public class WorkflowExecutionServiceImpl implements WorkflowExecutionService {
         Future<?> future = runningTasks.remove(executionId);
         if (future != null) future.cancel(true);
         cancelTimeout(executionId);
+        cancelHeartbeat(executionId);
         abortToolApprovals(executionId, "Execution cancelled");
         releaseExecutionLease(executionId);
     }
@@ -472,6 +478,7 @@ public class WorkflowExecutionServiceImpl implements WorkflowExecutionService {
             if (!dryRun) {
                 runningTasks.remove(execution.getExecutionId());
                 cancelTimeout(execution.getExecutionId());
+                cancelHeartbeat(execution.getExecutionId());
             }
         }
     }
@@ -765,6 +772,7 @@ public class WorkflowExecutionServiceImpl implements WorkflowExecutionService {
         Future<?> future = runningTasks.remove(executionId);
         if (future != null) future.cancel(true);
         timeoutTasks.remove(executionId);
+        cancelHeartbeat(executionId);
         abortToolApprovals(executionId, "Execution timeout");
         releaseExecutionLease(executionId);
     }
@@ -800,6 +808,7 @@ public class WorkflowExecutionServiceImpl implements WorkflowExecutionService {
     private void cleanupExecutionResources(String executionId) {
         runningTasks.remove(executionId);
         cancelTimeout(executionId);
+        cancelHeartbeat(executionId);
         releaseExecutionLease(executionId);
     }
 
@@ -1016,6 +1025,38 @@ public class WorkflowExecutionServiceImpl implements WorkflowExecutionService {
         if (timeout != null) timeout.cancel(false);
     }
 
+    private void claimRecoveryLease(String executionId) {
+        if (workflowReliabilityService == null) {
+            return;
+        }
+        boolean acquired = workflowReliabilityService.acquireLease(executionId, workerId, LEASE_SECONDS);
+        if (!acquired) {
+            log.warn("Workflow execution {} lease not acquired by {} before start", executionId, workerId);
+        }
+    }
+
+    private void scheduleLeaseHeartbeat(String executionId, TenantContext.Context tenantContext) {
+        if (workflowReliabilityService == null) {
+            return;
+        }
+        long intervalMs = TimeUnit.SECONDS.toMillis(Math.max(LEASE_SECONDS / 3, 1));
+        ScheduledFuture<?> heartbeat = timeoutScheduler.scheduleAtFixedRate(
+                () -> runWithTenantContext(tenantContext, () -> {
+                    try {
+                        workflowReliabilityService.heartbeat(executionId, workerId, LEASE_SECONDS);
+                    } catch (RuntimeException e) {
+                        log.warn("Workflow lease heartbeat failed for {}: {}", executionId, e.getMessage());
+                    }
+                }),
+                intervalMs, intervalMs, TimeUnit.MILLISECONDS);
+        heartbeatTasks.put(executionId, heartbeat);
+    }
+
+    private void cancelHeartbeat(String executionId) {
+        ScheduledFuture<?> heartbeat = heartbeatTasks.remove(executionId);
+        if (heartbeat != null) heartbeat.cancel(false);
+    }
+
     @jakarta.annotation.PostConstruct
     void bindReliabilityHooks() {
         if (workflowReliabilityService != null) {
@@ -1027,6 +1068,7 @@ public class WorkflowExecutionServiceImpl implements WorkflowExecutionService {
     @PreDestroy
     public void shutdown() {
         runningTasks.values().forEach(task -> task.cancel(true));
+        heartbeatTasks.values().forEach(task -> task.cancel(false));
         workflowExecutor.shutdownNow();
         timeoutScheduler.shutdownNow();
     }
