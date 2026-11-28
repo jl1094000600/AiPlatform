@@ -292,7 +292,7 @@
           <div class="workflow-properties">
             <div class="property-item">
               <label>编排编码</label>
-              <el-input v-model="currentWorkflow.workflowCode" size="small" :disabled="isEditing" />
+              <el-input v-model="currentWorkflow.workflowCode" size="small" :disabled="true" />
             </div>
             <div class="property-item">
               <label>描述</label>
@@ -337,9 +337,9 @@
           <h4 class="panel-title" style="margin-top: 20px;">执行历史</h4>
           <div class="execution-list">
             <div v-if="executions.length === 0" class="no-data">暂无执行记录</div>
-            <div v-for="exec in executions" :key="exec.id" class="execution-item">
+            <div v-for="(exec, index) in executions" :key="exec.id" class="execution-item">
               <div class="execution-header">
-                <span class="execution-id mono">#{{ exec.id }}</span>
+                <span class="execution-id mono">#{{ executionDisplayNo(index) }}</span>
                 <span class="execution-status" :class="exec.status?.toLowerCase()">{{ exec.status }}</span>
               </div>
               <div class="execution-time mono">
@@ -433,6 +433,9 @@ const selectedEdge = ref(null)
 const connectionSourceId = ref(null)
 const agents = ref([])
 const executions = ref([])
+// History rows come newest-first; the panel numbers them per workflow (oldest run = #1),
+// not by the global execution id, so each workflow's history starts at #1.
+const executionDisplayNo = (index) => executions.value.length - index
 const workflowVersions = ref([])
 const viewingVersion = ref(null)
 const editorLocked = ref(false)
@@ -852,8 +855,7 @@ const saveWorkflow = async () => {
     return
   }
   if (!currentWorkflow.value.workflowCode) {
-    ElMessage.warning('请输入编排编码')
-    return
+    currentWorkflow.value.workflowCode = `WF_${Date.now()}`
   }
   const refErrors = collectReferenceErrors()
   if (refErrors.length) {

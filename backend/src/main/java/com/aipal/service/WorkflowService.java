@@ -41,6 +41,7 @@ public class WorkflowService {
         definitionService.parseAndValidate(request.getWorkflowDefinition());
         Workflow workflow = new Workflow();
         apply(workflow, request);
+        workflow.setWorkflowCode(request.getWorkflowCode());
         workflow.setStatus(0);
         workflow.setTenantId(TenantContext.tenantId());
         Long ownerId = TenantContext.userId();
@@ -92,7 +93,7 @@ public class WorkflowService {
     }
 
     private void apply(Workflow workflow, WorkflowRequest request) {
-        workflow.setWorkflowCode(request.getWorkflowCode());
+        // workflowCode is set only at creation; the system-generated code must never change afterwards.
         workflow.setWorkflowName(request.getWorkflowName());
         workflow.setDescription(request.getDescription());
         workflow.setProjectKey(request.getProjectKey());

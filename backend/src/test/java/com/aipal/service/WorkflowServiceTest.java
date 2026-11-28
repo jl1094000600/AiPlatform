@@ -109,6 +109,23 @@ class WorkflowServiceTest {
         verify(mapper).insert(created);
     }
 
+    @Test
+    void workflowCodeIsFixedAtCreationAndNeverRewrittenOnUpdate() {
+        Workflow created = service.create(request(simpleDefinition()));
+        assertEquals("poc", created.getWorkflowCode());
+
+        Workflow existing = workflow(simpleDefinition(), 0);
+        existing.setWorkflowCode("WF_original");
+        when(mapper.selectById(1L)).thenReturn(existing);
+        when(mapper.updateById(any(Workflow.class))).thenReturn(1);
+
+        WorkflowRequest tamper = request(simpleDefinition());
+        tamper.setWorkflowCode("WF_tampered");
+        service.update(1L, tamper);
+
+        assertEquals("WF_original", existing.getWorkflowCode());
+    }
+
     private WorkflowRequest request(String definition) {
         WorkflowRequest request = new WorkflowRequest();
         request.setWorkflowCode("poc");
