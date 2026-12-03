@@ -64,11 +64,11 @@ watch(() => props.projectKey, key => { if (!key) activeTab.value = 'mine' })
 </script>
 
 <style scoped>
-.assignment-panel { padding: 16px; border: 1px solid var(--glass-border); border-radius: 8px; background: var(--glass-bg); margin-bottom: 16px; }
-.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.assignment-panel { padding: 18px 20px; border: 1px solid var(--border-color); border-radius: var(--radius-panel); background: var(--bg-card); box-shadow: var(--shadow-panel); margin-bottom: var(--space-4); }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
 .hint, .project-name { color: var(--text-muted); font-size: 12px; line-height: 1.5; }
-.hint { margin: 0 0 12px; }
-.project-name { margin-top: 4px; }
-.row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.hint { margin: 0 0 var(--space-3); }
+.project-name { margin-top: var(--space-1); }
+.row-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 .row-actions :deep(.el-button + .el-button) { margin-left: 0; }
 </style>

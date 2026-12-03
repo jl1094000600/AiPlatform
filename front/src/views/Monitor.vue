@@ -1,5 +1,5 @@
 <template>
-  <div class="page-container">
+  <div class="app-page page-container">
     <!-- Header -->
     <div class="page-header">
       <div class="header-left">
@@ -25,11 +25,7 @@
     <div class="stats-grid stagger-children">
       <div class="stat-card glass-card">
         <div class="stat-icon total">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" fill="none"/>
-            <path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="2"/>
-            <path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="2"/>
-          </svg>
+          <DataAnalysis class="ui-state-icon" aria-hidden="true" />
         </div>
         <div class="stat-info">
           <span class="stat-value mono">{{ stats.totalCalls }}</span>
@@ -38,10 +34,7 @@
       </div>
       <div class="stat-card glass-card">
         <div class="stat-icon success">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
-            <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2"/>
-          </svg>
+          <CircleCheck class="ui-state-icon" aria-hidden="true" />
         </div>
         <div class="stat-info">
           <span class="stat-value mono">{{ stats.successRate }}%</span>
@@ -50,10 +43,7 @@
       </div>
       <div class="stat-card glass-card">
         <div class="stat-icon avg-time">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
-            <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2"/>
-          </svg>
+          <Timer class="ui-state-icon" aria-hidden="true" />
         </div>
         <div class="stat-info">
           <span class="stat-value mono">{{ stats.avgDuration }}ms</span>
@@ -214,18 +204,18 @@ onMounted(loadRecords)
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 
 .header-left {
   display: flex;
   align-items: baseline;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .page-title {
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .total-count {
@@ -235,7 +225,7 @@ onMounted(loadRecords)
 
 .header-actions {
   display: flex;
-  gap: 12px;
+  gap: var(--space-3);
   align-items: center;
 }
 
@@ -246,8 +236,8 @@ onMounted(loadRecords)
 .query-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
 }
 
 .btn-icon {
@@ -259,59 +249,61 @@ onMounted(loadRecords)
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-bottom: 24px;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
 }
 
 .stat-card {
-  padding: 20px 24px;
+  padding: var(--space-6) var(--space-6);
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
   animation: fadeInUp 0.5s ease forwards;
   opacity: 0;
 }
 
 .stat-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .stat-icon.total {
-  background: rgba(0, 240, 255, 0.15);
+  background: rgba(0, 113, 227, 0.1);
   color: var(--accent-cyan);
 }
 
 .stat-icon.success {
-  background: rgba(16, 185, 129, 0.15);
+  background: #eaf8ee;
   color: var(--accent-green);
 }
 
 .stat-icon.avg-time {
-  background: rgba(139, 92, 246, 0.15);
+  background: rgba(88, 86, 214, 0.1);
   color: var(--accent-purple);
 }
 
 .stat-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .stat-value {
   font-size: 28px;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
-  line-height: 1;
+  line-height: 1.1;
 }
 
 .stat-label {
-  font-size: 13px;
-  color: var(--text-secondary);
+  font-size: 12.5px;
+  color: var(--text-muted);
 }
 
 /* Table */
@@ -330,7 +322,7 @@ onMounted(loadRecords)
 
 .duration-cell {
   font-size: 13px;
-  padding: 4px 8px;
+  padding: var(--space-1) var(--space-2);
   border-radius: 4px;
 }
 
@@ -351,7 +343,7 @@ onMounted(loadRecords)
 
 .status-code {
   font-size: 12px;
-  padding: 3px 8px;
+  padding: var(--space-1) var(--space-2);
   border-radius: 4px;
 }
 
@@ -372,8 +364,8 @@ onMounted(loadRecords)
 
 .result-badge {
   display: inline-block;
-  padding: 4px 10px;
-  border-radius: 12px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 8px;
   font-size: 12px;
   font-weight: 500;
 }
@@ -396,7 +388,7 @@ onMounted(loadRecords)
 .pagination-wrapper {
   display: flex;
   justify-content: center;
-  padding: 24px 0 16px;
+  padding: var(--space-6) 0 var(--space-4);
   border-top: 1px solid var(--border-color);
 }
 </style>

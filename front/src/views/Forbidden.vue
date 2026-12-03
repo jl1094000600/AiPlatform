@@ -1,5 +1,5 @@
 <template>
-  <div class="forbidden-page">
+  <div class="app-page forbidden-page">
     <div class="forbidden-box">
       <h1>403</h1>
       <h2>暂无访问权限</h2>
@@ -18,22 +18,34 @@
 
 .forbidden-box {
   text-align: center;
-  color: #111827;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-dialog);
+  box-shadow: var(--shadow-panel);
+  padding: 48px 56px;
+  max-width: 460px;
 }
 
 .forbidden-box h1 {
   margin: 0;
-  font-size: 88px;
+  font-size: 76px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
   line-height: 1;
-  color: #2563eb;
+  color: var(--accent-cyan);
 }
 
 .forbidden-box h2 {
-  margin: 18px 0 8px;
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: 20px;
+  letter-spacing: -0.02em;
 }
 
 .forbidden-box p {
-  margin: 0 0 24px;
-  color: #64748b;
+  margin: 0 0 var(--space-6);
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.6;
 }
 </style>

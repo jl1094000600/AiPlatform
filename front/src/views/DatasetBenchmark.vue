@@ -1,5 +1,5 @@
 <template>
-  <div class="page-container benchmark-page">
+  <div class="app-page page-container benchmark-page">
     <!-- Header -->
     <div class="page-header">
       <div class="header-left">
@@ -23,7 +23,7 @@
           :class="{ active: activeTab === index }"
           @click="activeTab = index"
         >
-          <span class="tab-icon">{{ tab.icon }}</span>
+          <span class="tab-icon" aria-hidden="true"><component :is="tab.icon" /></span>
           <span class="tab-name">{{ tab.name }}</span>
         </button>
       </div>
@@ -107,12 +107,7 @@
           <template #empty>
             <div class="empty-history">
               <div class="empty-icon">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                  <line x1="16" y1="2" x2="16" y2="6"/>
-                  <line x1="8" y1="2" x2="8" y2="6"/>
-                  <line x1="3" y1="10" x2="21" y2="10"/>
-                </svg>
+                <Calendar class="ui-state-icon" aria-hidden="true" />
               </div>
               <div class="empty-text">暂无测评记录</div>
               <div class="empty-hint">开始一个新的测评任务来查看结果</div>
@@ -122,10 +117,7 @@
       </div>
       <div v-else class="history-error">
         <div class="error-icon">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M15 9l-6 6M9 9l6 6"/>
-          </svg>
+          <CircleClose class="ui-state-icon" aria-hidden="true" />
         </div>
         <div class="error-text">{{ historyError }}</div>
         <el-button type="primary" size="small" @click="loadHistory">重试</el-button>
@@ -152,11 +144,11 @@ const evaluationIds = ref([])
 const criteriaCode = ref('')
 
 const tabs = [
-  { id: 'import', name: '数据集导入', icon: '📁' },
-  { id: 'generator', name: '模拟数据生成', icon: '⚙️' },
-  { id: 'standard', name: '测评标准', icon: '📐' },
-  { id: 'agent', name: 'Agent选择', icon: '🤖' },
-  { id: 'result', name: '结果可视化', icon: '📊' }
+  { id: 'import', name: '数据集导入', icon: 'FolderOpened' },
+  { id: 'generator', name: '模拟数据生成', icon: 'Setting' },
+  { id: 'standard', name: '测评标准', icon: 'SetUp' },
+  { id: 'agent', name: 'Agent选择', icon: 'Cpu' },
+  { id: 'result', name: '结果可视化', icon: 'DataAnalysis' }
 ]
 
 const showHistoryDialog = ref(false)
@@ -261,37 +253,49 @@ onMounted(() => {
 }
 
 .tab-nav {
-  display: flex;
+  display: inline-flex;
   gap: 4px;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border-color);
+  padding: 6px;
+  margin: 16px 24px 0;
+  background: var(--bg-segmented);
+  border-radius: 11px;
+  border-bottom: none;
+  width: fit-content;
+  max-width: calc(100% - 48px);
 }
 
 .tab-btn {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px;
+  padding: 0 16px;
   border: none;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
-  border-radius: 10px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  height: 34px;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .tab-btn:hover {
-  background: rgba(0, 212, 255, 0.1);
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 .tab-btn.active {
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(155, 89, 255, 0.2));
-  color: var(--neon-cyan);
-  border: 1px solid rgba(0, 212, 255, 0.3);
+  background: #ffffff;
+  color: var(--text-primary);
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+.tab-btn.active .tab-icon {
+  color: var(--accent-cyan);
 }
 
 .tab-icon {
@@ -302,58 +306,62 @@ onMounted(() => {
   white-space: nowrap;
 }
 
+.tab-nav { overflow-x: auto; min-width: 0; }
+.benchmark-tabs { min-width: 0; }
+
 .tab-content {
   flex: 1;
-  padding: 24px;
+  padding: var(--space-6);
   overflow-y: auto;
 }
 
 .history-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  border: 1px solid var(--border-color);
-  background: transparent;
-  color: var(--text-secondary);
-  border-radius: 10px;
+  gap: var(--space-2);
+  padding: 0 16px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-primary);
+  border-radius: var(--radius-control);
 }
 
 .history-btn:hover {
-  border-color: var(--neon-cyan);
-  color: var(--neon-cyan);
+  background: var(--bg-secondary);
+  border-color: #b8b8bf;
+  color: var(--accent-cyan);
 }
 
 .status-badge {
   display: inline-block;
-  padding: 4px 12px;
-  border-radius: 20px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
   font-weight: 500;
 }
 
 .status-badge.success {
-  background: rgba(0, 255, 136, 0.15);
-  color: var(--neon-green);
+  background: #eaf8ee;
+  color: var(--accent-green);
 }
 
 .status-badge.running {
-  background: rgba(59, 130, 246, 0.15);
-  color: #3b82f6;
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--accent-cyan);
 }
 
 .status-badge.failed {
-  background: rgba(239, 68, 68, 0.15);
-  color: var(--neon-pink);
+  background: #ffecee;
+  color: var(--accent-red);
 }
 
 .status-badge.pending {
-  background: rgba(156, 163, 175, 0.15);
-  color: #9ca3af;
+  background: var(--bg-secondary);
+  color: var(--text-muted);
 }
 
 .score-value {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--neon-cyan);
 }
 
@@ -368,13 +376,13 @@ onMounted(() => {
 
 .empty-history .empty-icon {
   color: var(--text-muted);
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 .empty-history .empty-text {
   font-size: 16px;
   color: var(--text-secondary);
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .empty-history .empty-hint {
@@ -389,12 +397,12 @@ onMounted(() => {
 
 .history-error .error-icon {
   color: var(--neon-pink);
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 .history-error .error-text {
   font-size: 14px;
   color: var(--text-muted);
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 </style>

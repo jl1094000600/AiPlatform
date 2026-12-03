@@ -1,5 +1,5 @@
 <template>
-  <div class="quality-page">
+  <div class="app-page quality-page">
     <div class="page-head">
       <div>
         <h2>代码质量标准</h2>
@@ -377,22 +377,22 @@ onMounted(loadStandards)
 
 <style scoped>
 .quality-page { color: var(--text-primary); }
-.page-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
-.page-head h2 { font-size: 24px; margin-bottom: 6px; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-6); }
+.page-head h2 { font-size: 24px; margin-bottom: var(--space-2); }
 .page-head p { color: var(--text-muted); }
-.head-actions { display: flex; gap: 10px; align-items: center; }
-.panel { background: #fff; border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; }
-.template-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 8px; background: #f8fafc; margin-bottom: 14px; }
-.template-row span { color: var(--text-muted); font-size: 13px; font-weight: 700; margin-right: 4px; }
-.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.gate-panel { border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 14px; background: #fbfdff; }
-.gate-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.gate-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.rule-head { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; }
-.rule-list { display: flex; flex-direction: column; gap: 12px; }
-.rule-item { border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-.rule-row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; align-items: center; }
-.empty { color: var(--text-muted); text-align: center; padding: 18px; border: 1px dashed var(--border-color); border-radius: 8px; }
+.head-actions { display: flex; gap: var(--space-3); align-items: center; }
+.panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-panel); padding: 20px; box-shadow: var(--shadow-panel); }
+.template-row { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; padding: 12px 14px; border: 1px solid var(--border-color); border-radius: var(--radius-control); background: var(--bg-secondary); margin-bottom: var(--space-4); }
+.template-row span { color: var(--text-muted); font-size: 13px; font-weight: 600; margin-right: var(--space-1); }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.gate-panel { border: 1px solid var(--border-color); border-radius: var(--radius-control); padding: 14px 16px; margin-bottom: var(--space-4); background: var(--bg-secondary); }
+.gate-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3); }
+.gate-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.rule-head { display: flex; justify-content: space-between; align-items: center; margin: var(--space-3) 0; }
+.rule-list { display: flex; flex-direction: column; gap: var(--space-3); }
+.rule-item { border: 1px solid var(--border-color); border-radius: var(--radius-control); background: var(--bg-secondary); padding: 14px 16px; display: flex; flex-direction: column; gap: var(--space-3); }
+.rule-row { display: grid; grid-template-columns: 1fr auto auto auto; gap: var(--space-3); align-items: center; }
+.empty { color: var(--text-muted); text-align: center; padding: var(--space-4); border: 1px dashed var(--border-strong); border-radius: var(--radius-control); }
 @media (max-width: 900px) {
   .form-grid, .rule-row, .gate-grid { grid-template-columns: 1fr; }
 }

@@ -72,10 +72,11 @@ defineExpose({ pushAnswer, thread, clear })
 
 <style scoped>
 .private-ask-panel {
-  border: 1px solid var(--el-border-color);
-  border-radius: 10px;
-  padding: 12px 14px;
-  background: var(--el-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-panel);
+  padding: 16px 18px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-panel);
 }
 .panel-head {
   display: flex;
@@ -85,27 +86,27 @@ defineExpose({ pushAnswer, thread, clear })
 .hint {
   color: var(--el-text-color-secondary);
   font-size: 12px;
-  margin: 6px 0 8px;
+  margin: var(--space-2) 0 var(--space-2);
 }
 .thread {
   max-height: 260px;
   overflow: auto;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 .turn {
-  padding: 8px 0;
+  padding: var(--space-2) 0;
   border-bottom: 1px dashed var(--el-border-color-lighter);
 }
 .turn.user strong {
   color: var(--el-color-primary);
 }
 .turn p {
-  margin: 4px 0 0;
+  margin: var(--space-1) 0 0;
   white-space: pre-wrap;
 }
 .composer {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   align-items: flex-end;
   flex-wrap: wrap;
 }

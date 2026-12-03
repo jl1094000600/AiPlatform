@@ -1,5 +1,5 @@
 <template>
-  <div class="rag-page">
+  <div class="app-page rag-page">
     <div class="page-header">
       <div>
         <h2>{{ t('rag.title') }}</h2>
@@ -343,12 +343,12 @@ onMounted(loadPageData)
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 
 .page-header h2 {
   font-size: 24px;
-  margin-bottom: 6px;
+  margin-bottom: var(--space-2);
 }
 
 .page-header p,
@@ -359,29 +359,30 @@ onMounted(loadPageData)
 .rag-grid {
   display: grid;
   grid-template-columns: minmax(420px, 0.9fr) minmax(520px, 1.1fr);
-  gap: 16px;
+  gap: var(--space-4);
   align-items: start;
 }
 
 .ingest-panel,
 .history-panel,
 .chroma-panel {
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 18px;
+  border-radius: var(--radius-panel);
+  padding: 20px;
+  box-shadow: var(--shadow-panel);
 }
 
 .chroma-panel {
-  margin-top: 16px;
+  margin-top: var(--space-4);
 }
 
 .section-head {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-4);
   align-items: flex-start;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 .section-head h3 {
@@ -396,13 +397,13 @@ onMounted(loadPageData)
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: var(--space-4);
 }
 
 .number-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .number-grid :deep(.el-input-number) {
@@ -429,7 +430,7 @@ onMounted(loadPageData)
 .empty-state {
   border: 1px dashed var(--border-color);
   border-radius: 8px;
-  padding: 48px 24px;
+  padding: 48px var(--space-6);
   color: var(--text-muted);
   text-align: center;
 }
@@ -438,7 +439,7 @@ onMounted(loadPageData)
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
   color: var(--text-muted);
   font-size: 13px;
 }
@@ -446,21 +447,21 @@ onMounted(loadPageData)
 .document-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .document-item {
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 12px;
-  background: #f8fafc;
+  border-radius: var(--radius-control);
+  padding: 12px 14px;
+  background: var(--bg-secondary);
 }
 
 .document-head {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 .document-head strong {
@@ -471,10 +472,10 @@ onMounted(loadPageData)
 
 .document-meta {
   display: flex;
-  gap: 12px;
+  gap: var(--space-3);
   color: var(--text-muted);
   font-size: 12px;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .document-item pre {

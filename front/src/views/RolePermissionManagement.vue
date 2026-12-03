@@ -1,5 +1,5 @@
 <template>
-  <div class="admin-page">
+  <div class="app-page admin-page">
     <header class="page-head">
       <div>
         <h2>角色权限</h2>
@@ -70,10 +70,10 @@ onMounted(loadAll)
 </script>
 
 <style scoped>
-.admin-page { display: flex; flex-direction: column; gap: 16px; }
-.page-head h2 { margin: 0; }
-.page-head p { margin: 6px 0 0; color: #64748b; }
-.split { display: grid; grid-template-columns: 360px 1fr; gap: 16px; }
+.admin-page { display: flex; flex-direction: column; gap: var(--space-4); }
+.page-head h2 { margin: 0; font-size: 24px; letter-spacing: -0.022em; }
+.page-head p { margin: 4px 0 0; color: var(--text-muted); font-size: 14px; }
+.split { display: grid; grid-template-columns: 360px 1fr; gap: var(--space-4); }
 .card-head { display: flex; justify-content: space-between; align-items: center; }
-.permission-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; }
+.permission-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-4); }
 </style>

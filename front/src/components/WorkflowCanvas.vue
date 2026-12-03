@@ -22,7 +22,7 @@
           <!-- START only sources, END only accepts; both handles would let users
                draw END-&gt;START edges that the definition validator rejects. -->
           <Handle v-if="props.data.type !== 'START'" type="target" :position="Position.Top" />
-          <div class="wf-node-icon">{{ iconOf(props.data.type) }}</div>
+          <div class="wf-node-icon" aria-hidden="true"><component :is="iconOf(props.data.type)" /></div>
           <div class="wf-node-label">{{ props.data.label }}</div>
           <div class="wf-node-type">{{ props.data.type }}</div>
           <Handle v-if="props.data.type !== 'END'" type="source" :position="Position.Bottom" />
@@ -80,7 +80,7 @@ const flowEdges = computed({
   }
 })
 
-const iconOf = (type) => ({ START: '▶', AGENT: '⚙', CONDITION: '✖', PARALLEL: '◎', END: '■' }[type] || '●')
+const iconOf = (type) => ({ START: 'VideoPlay', AGENT: 'Cpu', CONDITION: 'Switch', PARALLEL: 'Connection', END: 'CircleCheck' }[type] || 'QuestionFilled')
 
 const onNodeClick = ({ node }) => {
   const source = props.nodes.find(item => String(item.id) === String(node.id))
@@ -162,51 +162,102 @@ const onDrop = (event) => {
   width: 100%;
   height: 100%;
   min-height: 420px;
-  border-radius: 8px;
+  border-radius: var(--radius-panel);
   overflow: hidden;
-  background: rgba(10, 16, 40, 0.55);
+  background-color: var(--bg-base);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 .wf-node {
-  min-width: 120px;
-  padding: 10px 12px 8px;
-  border-radius: 8px;
-  border: 1px solid rgba(0, 240, 255, 0.35);
-  background: rgba(18, 28, 64, 0.92);
-  color: #e8f4ff;
+  min-width: 132px;
+  padding: 12px 14px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  color: var(--text-primary);
   font-size: 12px;
   text-align: center;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  box-shadow: var(--shadow-panel);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.wf-node:hover {
+  box-shadow: var(--shadow-panel-hover);
 }
 
 .wf-node.selected {
-  border-color: #00f0ff;
-  box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.35);
+  border-color: var(--accent-cyan);
+  box-shadow: var(--focus-ring), var(--shadow-panel);
 }
 
-.wf-node.start { border-color: rgba(80, 250, 160, 0.55); }
-.wf-node.end { border-color: rgba(255, 120, 160, 0.55); }
-.wf-node.condition { border-color: rgba(255, 200, 80, 0.55); }
+.wf-node.start {
+  border-color: rgba(36, 138, 61, 0.35);
+}
 
-.wf-node-icon { font-size: 16px; line-height: 1.2; }
-.wf-node-label { font-weight: 600; margin: 4px 0 2px; word-break: break-all; }
-.wf-node-type { color: rgba(180, 210, 255, 0.7); font-size: 10px; letter-spacing: 0.04em; }
+.wf-node.end {
+  border-color: rgba(215, 0, 21, 0.35);
+}
+
+.wf-node.condition {
+  border-color: rgba(255, 149, 0, 0.45);
+}
+
+.wf-node-icon {
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--accent-cyan);
+}
+
+.wf-node.start .wf-node-icon { color: var(--accent-green); }
+.wf-node.end .wf-node-icon { color: var(--accent-red); }
+.wf-node.condition .wf-node-icon { color: var(--accent-orange); }
+
+.wf-node-label {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 4px 0 2px;
+  word-break: break-all;
+}
+
+.wf-node-type {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
 
 :deep(.vue-flow__handle) {
-  width: 8px;
-  height: 8px;
-  background: #00f0ff;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  width: 9px;
+  height: 9px;
+  background: var(--accent-cyan);
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
 }
 
 :deep(.vue-flow__edge-path) {
-  stroke: #00f0ff;
-  stroke-width: 1.5;
+  stroke: var(--accent-cyan);
+  stroke-width: 1.75;
+}
+
+:deep(.vue-flow__controls) {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-panel);
 }
 
 :deep(.vue-flow__controls-button) {
-  background: rgba(18, 28, 64, 0.9);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  fill: #cfe8ff;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--border-color);
+  fill: var(--text-secondary);
+}
+
+:deep(.vue-flow__controls-button:hover) {
+  background: var(--bg-secondary);
+  fill: var(--text-primary);
 }
 </style>

@@ -1,5 +1,5 @@
 <template>
-  <div class="page-container">
+  <div class="app-page page-container">
     <!-- Header -->
     <div class="page-header">
       <div class="header-left">
@@ -103,7 +103,7 @@
               draggable="true"
               @dragstart="onDragStart($event, nodeType)"
             >
-              <span class="node-icon">{{ nodeType.icon }}</span>
+              <span class="node-icon" aria-hidden="true"><component :is="nodeType.icon" /></span>
               <span class="node-label">{{ nodeType.label }}</span>
             </div>
           </div>
@@ -491,7 +491,7 @@ let nodeIdCounter = 1
 
 const getNodeIcon = (type) => {
   const node = nodeTypes.find(n => n.type === type)
-  return node ? node.icon : '\u2B55'
+  return node ? node.icon : 'QuestionFilled'
 }
 
 const getTriggerText = (type) => {
@@ -1211,18 +1211,18 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 
 .header-left {
   display: flex;
   align-items: baseline;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .page-title {
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .total-count {
@@ -1232,15 +1232,15 @@ onMounted(() => {
 
 .header-actions {
   display: flex;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .create-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
-  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  background: var(--accent-cyan);
   border: none;
 }
 
@@ -1251,19 +1251,19 @@ onMounted(() => {
 
 /* Workflow List */
 .workflow-list {
-  padding: 20px;
+  padding: var(--space-6);
 }
 
 .workflow-table {
   --el-table-bg-color: transparent;
   --el-table-tr-bg-color: transparent;
-  --el-table-header-bg-color: rgba(26, 31, 78, 0.5);
+  --el-table-header-bg-color: var(--bg-secondary);
 }
 
 .workflow-name-cell {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .workflow-name {
@@ -1277,95 +1277,98 @@ onMounted(() => {
 
 .trigger-badge {
   display: inline-block;
-  padding: 4px 10px;
-  border-radius: 12px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
   font-size: 11px;
   font-weight: 500;
 }
 
 .trigger-badge.manual {
-  background: rgba(0, 240, 255, 0.15);
+  background: rgba(0, 113, 227, 0.1);
   color: var(--accent-cyan);
 }
 
 .trigger-badge.schedule {
-  background: rgba(245, 158, 11, 0.15);
-  color: var(--accent-amber);
+  background: #fff4e5;
+  color: #b25000;
 }
 
 .trigger-badge.event {
-  background: rgba(124, 58, 237, 0.15);
+  background: rgba(88, 86, 214, 0.1);
   color: var(--accent-purple);
 }
 
 .status-badge {
   display: inline-block;
-  padding: 4px 10px;
-  border-radius: 12px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
+  font-weight: 500;
 }
 
 .status-badge.enabled {
-  background: rgba(16, 185, 129, 0.15);
+  background: #eaf8ee;
   color: var(--accent-green);
 }
 
 .status-badge.disabled {
-  background: rgba(156, 163, 175, 0.15);
-  color: #9ca3af;
+  background: var(--bg-secondary);
+  color: var(--text-muted);
 }
 
 .action-buttons {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   justify-content: center;
 }
 
 /* Editor Dialog */
 .workflow-support-warning {
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .editor-container {
   display: flex;
-  gap: 16px;
+  gap: var(--space-4);
   height: 75vh;
 }
 
 /* Node Palette */
 .node-palette {
-  width: 180px;
-  padding: 16px;
+  width: 188px;
+  padding: var(--space-4);
   overflow-y: auto;
 }
 
 .palette-title {
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--text-muted);
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .palette-nodes {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .palette-node {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 10px 12px;
-  background: rgba(26, 31, 78, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
   cursor: grab;
-  transition: all 0.2s;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .palette-node:hover {
-  background: rgba(0, 240, 255, 0.1);
-  border-color: var(--accent-cyan);
+  background: #ffffff;
+  border-color: rgba(0, 113, 227, 0.3);
+  box-shadow: var(--shadow-panel);
 }
 
 .palette-node:active {
@@ -1377,32 +1380,34 @@ onMounted(() => {
 }
 
 .node-label {
-  font-size: 12px;
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
 /* Node Properties */
 .node-properties {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .property-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-2);
 }
 
 .property-item label {
-  font-size: 11px;
-  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .no-selection {
   color: var(--text-muted);
   font-size: 12px;
   text-align: center;
-  padding: 20px 0;
+  padding: var(--space-6) 0;
 }
 
 /* Workflow Canvas */
@@ -1410,9 +1415,9 @@ onMounted(() => {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: rgba(10, 14, 39, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  background: var(--bg-base);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-panel);
   overflow: hidden;
 }
 
@@ -1420,9 +1425,11 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 16px;
-  background: rgba(26, 31, 78, 0.6);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 16px;
+  background: var(--glass-header-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .workflow-name-input {
@@ -1431,7 +1438,7 @@ onMounted(() => {
 
 .canvas-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .canvas-content {
@@ -1452,11 +1459,11 @@ onMounted(() => {
   position: absolute;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
-  background: rgba(26, 31, 78, 0.9);
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  border-radius: 10px;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
   cursor: move;
   transition: all 0.2s;
   min-width: 120px;
@@ -1464,18 +1471,18 @@ onMounted(() => {
 
 .workflow-node:hover {
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  box-shadow: var(--focus-ring);
 }
 
 .workflow-node.selected {
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+  box-shadow: var(--focus-ring);
 }
 
 .workflow-node.start,
 .workflow-node.end {
   border-radius: 50%;
-  padding: 12px 20px;
+  padding: var(--space-3) var(--space-6);
 }
 
 .workflow-node.start {
@@ -1509,7 +1516,7 @@ onMounted(() => {
 
 .workflow-node .node-type-badge {
   font-size: 10px;
-  padding: 2px 6px;
+  padding: var(--space-1) var(--space-2);
   background: rgba(0, 0, 0, 0.3);
   border-radius: 4px;
   color: var(--text-muted);
@@ -1540,27 +1547,27 @@ onMounted(() => {
 /* Properties Panel */
 .properties-panel {
   width: 220px;
-  padding: 16px;
+  padding: var(--space-4);
   overflow-y: auto;
 }
 
 .panel-title {
   font-size: 13px;
   color: var(--text-muted);
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .workflow-properties {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 /* Execution List */
 .execution-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
   max-height: 300px;
   overflow-y: auto;
 }
@@ -1569,51 +1576,53 @@ onMounted(() => {
   color: var(--text-muted);
   font-size: 12px;
   text-align: center;
-  padding: 20px 0;
+  padding: var(--space-6) 0;
 }
 
 .execution-item {
-  padding: 10px;
-  background: rgba(26, 31, 78, 0.6);
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 12px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-color);
 }
 
 .execution-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 4px;
+  margin-bottom: var(--space-1);
 }
 
 .execution-id {
   font-size: 12px;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
 .execution-status {
   font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 4px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
 }
 
 .execution-status.pending {
-  background: rgba(245, 158, 11, 0.15);
-  color: var(--accent-amber);
+  background: #fff4e5;
+  color: #b25000;
 }
 
 .execution-status.running {
-  background: rgba(0, 240, 255, 0.15);
+  background: rgba(0, 113, 227, 0.1);
   color: var(--accent-cyan);
 }
 
 .execution-status.completed {
-  background: rgba(16, 185, 129, 0.15);
+  background: #eaf8ee;
   color: var(--accent-green);
 }
 
 .execution-status.failed {
-  background: rgba(239, 68, 68, 0.15);
+  background: #ffecee;
   color: var(--accent-red);
 }
 
@@ -1626,17 +1635,17 @@ onMounted(() => {
 .binding-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-3);
 }
 
 .binding-row {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px;
-  background: rgba(26, 31, 78, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  gap: var(--space-2);
+  padding: 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
 }
 
 .binding-key {
@@ -1644,7 +1653,7 @@ onMounted(() => {
 }
 
 .binding-value :deep(textarea) {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono);
   font-size: 11px;
 }
 
@@ -1657,13 +1666,13 @@ onMounted(() => {
 .binding-errors {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-top: 8px;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
 }
 
 .binding-error {
   font-size: 11px;
-  color: var(--accent-red, #f87171);
+  color: var(--accent-red);
   line-height: 1.4;
 }
 
@@ -1671,23 +1680,23 @@ onMounted(() => {
 .variables-panel {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-3);
 }
 
 .variable-row {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px;
-  background: rgba(26, 31, 78, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  gap: var(--space-2);
+  padding: 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
 }
 
 .variable-row-inline {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .variable-type {
@@ -1696,7 +1705,7 @@ onMounted(() => {
 
 /* Version detail */
 .version-tag {
-  margin-left: 8px;
+  margin-left: var(--space-2);
 }
 
 .canvas-title {
@@ -1707,8 +1716,8 @@ onMounted(() => {
 .version-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
   font-size: 12px;
   color: var(--text-muted);
 }
@@ -1719,15 +1728,16 @@ onMounted(() => {
 
 .json-block {
   margin: 0;
-  padding: 12px;
+  padding: 14px;
   max-height: 320px;
   overflow: auto;
-  background: rgba(10, 16, 40, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
   color: var(--text-primary);
-  font-size: 11px;
-  line-height: 1.5;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.55;
   white-space: pre-wrap;
   word-break: break-all;
 }
@@ -1735,14 +1745,14 @@ onMounted(() => {
 .version-detail-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
-  margin-top: 16px;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
 }
 
 .canvas-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
   align-items: center;
 }
 </style>

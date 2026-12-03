@@ -1,5 +1,5 @@
 <template>
-  <div class="run-console">
+  <div class="app-page run-console">
     <section class="page-header">
       <div>
         <h2>运行控制台</h2>
@@ -246,29 +246,29 @@ onMounted(loadRuns)
 
 <style scoped>
 .run-console { color: var(--text-primary); }
-.page-header { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; margin-bottom: 18px; }
-.page-header h2 { margin: 0 0 8px; font-size: 24px; }
-.page-header p { margin: 0; color: var(--text-muted); }
-.panel { border: 1px solid var(--glass-border); border-radius: 10px; background: var(--glass-bg); }
-.filters { display: flex; align-items: center; gap: 12px; padding: 12px 16px; margin-bottom: 16px; }
+.page-header { display: flex; justify-content: space-between; gap: var(--space-6); align-items: flex-start; margin-bottom: var(--space-4); }
+.page-header h2 { margin: 0 0 var(--space-1); font-size: 24px; letter-spacing: -0.022em; }
+.page-header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+.panel { border: 1px solid var(--border-color); border-radius: var(--radius-panel); background: var(--bg-card); box-shadow: var(--shadow-panel); }
+.filters { display: flex; align-items: center; gap: var(--space-3); padding: 12px 16px; margin-bottom: var(--space-4); }
 .filters .el-select { width: 180px; }
-.run-count { margin-left: auto; color: var(--text-muted); font-size: 13px; }
-.workspace { display: grid; grid-template-columns: minmax(430px, .95fr) minmax(520px, 1.35fr); gap: 16px; align-items: start; }
+.run-count { margin-left: auto; color: var(--text-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.workspace { display: grid; grid-template-columns: minmax(430px, .95fr) minmax(520px, 1.35fr); gap: var(--space-4); align-items: start; }
 .run-list { overflow: hidden; }
-.pager { padding: 12px; display: flex; justify-content: flex-end; }
-.detail { padding: 18px; min-height: 520px; }
-.detail-tabs { margin-top: 6px; }
-.detail-title { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
-.eyebrow { color: var(--accent-cyan); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
-.detail-title h3 { margin: 5px 0; font-size: 20px; }
+.pager { padding: var(--space-3); display: flex; justify-content: flex-end; }
+.detail { padding: 20px; min-height: 520px; }
+.detail-tabs { margin-top: var(--space-2); }
+.detail-title { display: flex; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); }
+.eyebrow { color: var(--accent-cyan); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.detail-title h3 { margin: var(--space-1) 0; font-size: 20px; letter-spacing: -0.02em; }
 .detail-title p { color: var(--text-muted); margin: 0; font-size: 13px; }
-.actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
-.metrics div { padding: 12px; border-radius: 8px; background: rgba(148, 163, 184, .08); display: flex; flex-direction: column; gap: 6px; }
+.actions { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-4) 0; }
+.metrics div { padding: 12px 14px; border-radius: var(--radius-control); background: var(--bg-secondary); display: flex; flex-direction: column; gap: 4px; }
 .metrics span { font-size: 12px; color: var(--text-muted); }
-.metrics strong { font-size: 13px; word-break: break-word; }
-h4 { margin: 12px 0 8px; font-size: 14px; }
-:deep(.el-collapse-item__header) { font-weight: 700; }
+.metrics strong { font-size: 13.5px; font-variant-numeric: tabular-nums; word-break: break-word; }
+h4 { margin: var(--space-3) 0 var(--space-2); font-size: 14px; }
+:deep(.el-collapse-item__header) { font-weight: 600; }
 @media (max-width: 1200px) { .workspace { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .page-header, .detail-title { flex-direction: column; } .metrics { grid-template-columns: repeat(2, 1fr); } .run-count { display: none; } }
 </style>

@@ -16,7 +16,7 @@
           :class="{ active: selectedPreset?.id === preset.id }"
           @click="selectPreset(preset)"
         >
-          <div class="preset-icon">{{ preset.icon }}</div>
+          <div class="preset-icon" aria-hidden="true"><component :is="preset.icon" /></div>
           <div class="preset-info">
             <span class="preset-name">{{ preset.name }}</span>
             <span class="preset-desc">{{ preset.description }}</span>
@@ -189,7 +189,7 @@ const presetStandards = [
   {
     id: 1,
     name: '通用AI能力评测',
-    icon: '🤖',
+    icon: 'Cpu',
     description: '涵盖准确性、响应速度、稳定性等基础指标',
     standards: [
       { name: '准确性', category: '准确性', weight: 35, threshold: '>= 85%' },
@@ -201,7 +201,7 @@ const presetStandards = [
   {
     id: 2,
     name: '对话系统评测',
-    icon: '💬',
+    icon: 'ChatDotRound',
     description: '专注对话理解、生成质量、上下文连贯性',
     standards: [
       { name: '意图识别准确率', category: '准确性', weight: 30, threshold: '>= 90%' },
@@ -213,7 +213,7 @@ const presetStandards = [
   {
     id: 3,
     name: '代码生成评测',
-    icon: '👨‍💻',
+    icon: 'Monitor',
     description: '评估代码正确性、可读性、执行效率',
     standards: [
       { name: '代码正确性', category: '准确性', weight: 40, threshold: '>= 90%' },
@@ -366,14 +366,14 @@ const handleProceed = async () => {
 }
 
 .section-header {
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 
 .section-title {
   font-size: 18px;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .section-desc {
@@ -384,55 +384,59 @@ const handleProceed = async () => {
 .sub-title {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .add-btn {
-  padding: 4px 12px;
+  padding: var(--space-1) var(--space-3);
   font-size: 12px;
 }
 
 .preset-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .preset-card {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px;
-  background: var(--glass-bg);
+  gap: var(--space-4);
+  padding: 16px 18px;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-normal), transform var(--transition-fast);
 }
 
 .preset-card:hover {
-  border-color: var(--neon-cyan);
-  background: rgba(0, 212, 255, 0.05);
+  border-color: rgba(0, 113, 227, 0.3);
+  box-shadow: var(--shadow-panel-hover);
+  transform: translateY(-1px);
 }
 
 .preset-card.active {
-  border-color: var(--neon-cyan);
-  background: rgba(0, 212, 255, 0.1);
+  border-color: var(--accent-cyan);
+  background: rgba(0, 113, 227, 0.05);
+  box-shadow: var(--focus-ring), var(--shadow-panel);
 }
 
 .preset-icon {
   font-size: 28px;
+  color: var(--accent-cyan);
 }
 
 .preset-info {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .preset-name {
@@ -450,19 +454,20 @@ const handleProceed = async () => {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--neon-cyan);
-  color: #000;
+  background: var(--accent-cyan);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .custom-section {
-  margin-top: 32px;
+  margin-top: var(--space-8);
 }
 
 .standards-table {
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
   overflow: hidden;
 }
 
@@ -473,18 +478,19 @@ const handleProceed = async () => {
 
 .category-tag {
   display: inline-block;
-  padding: 4px 10px;
-  background: rgba(139, 92, 246, 0.15);
-  border: 1px solid rgba(139, 92, 246, 0.3);
-  border-radius: 6px;
+  padding: 2px 10px;
+  background: rgba(88, 86, 214, 0.1);
+  border: none;
+  border-radius: var(--radius-pill);
   font-size: 12px;
-  color: var(--neon-purple);
+  font-weight: 500;
+  color: var(--accent-purple);
 }
 
 .weight-config {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .weight-unit {
@@ -495,11 +501,13 @@ const handleProceed = async () => {
 .weight-summary {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 16px;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
   padding: 12px 16px;
-  background: var(--glass-bg);
-  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-panel);
 }
 
 .summary-label {
@@ -509,41 +517,42 @@ const handleProceed = async () => {
 
 .summary-value {
   font-size: 18px;
-  font-weight: 700;
-  color: var(--neon-cyan);
+  font-weight: 600;
+  color: var(--accent-cyan);
 }
 
 .summary-value.error {
-  color: var(--neon-pink);
+  color: var(--accent-red);
 }
 
 .weight-warning {
   font-size: 12px;
-  color: var(--neon-pink);
+  color: var(--accent-red);
 }
 
 .rules-section {
-  margin-top: 32px;
+  margin-top: var(--space-8);
 }
 
 .rules-editor {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .rule-item {
-  padding: 16px;
-  background: var(--glass-bg);
+  padding: 16px 18px;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
 }
 
 .rule-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
 }
 
 .rule-title {
@@ -553,13 +562,13 @@ const handleProceed = async () => {
 }
 
 .rule-content {
-  padding-left: 12px;
+  padding-left: var(--space-3);
 }
 
 .rule-config {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .config-label {
@@ -569,40 +578,44 @@ const handleProceed = async () => {
 }
 
 .standard-form {
-  padding: 8px 0;
+  padding: var(--space-2) 0;
 }
 
 .editor-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  margin-top: 32px;
-  padding-top: 24px;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
   border-top: 1px solid var(--border-color);
 }
 
 .back-btn,
 .reset-btn {
-  padding: 12px 24px;
+  padding: var(--space-3) var(--space-6);
   border: 1px solid var(--border-color);
   background: transparent;
   color: var(--text-secondary);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .proceed-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 32px;
-  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-8);
+  background: var(--accent-cyan);
   border: none;
-  color: #000;
+  color: #ffffff;
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .proceed-btn:disabled {
   opacity: 0.5;
+}
+@media (max-width: 768px) {
+  .preset-grid { grid-template-columns: minmax(0, 1fr); }
+  .preset-card, .preset-info { min-width: 0; }
 }
 </style>

@@ -211,29 +211,30 @@ onMounted(load)
 </script>
 
 <style scoped>
-.tool-calls-panel { display: flex; flex-direction: column; gap: 12px; }
-.panel-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tool-calls-panel { display: flex; flex-direction: column; gap: var(--space-3); }
+.panel-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .hint { color: var(--text-muted); font-size: 12px; }
 .mock-alert { margin: 0; }
-.ask-block h4 { margin: 4px 0 8px; font-size: 14px; }
+.ask-block h4 { margin: var(--space-1) 0 var(--space-2); font-size: 14px; }
 .ask-card {
-  border: 1px solid var(--glass-border);
-  border-left: 3px solid var(--accent-orange);
-  border-radius: 8px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
-  background: rgba(217, 119, 6, .06);
+  border: 1px solid rgba(255, 149, 0, 0.25);
+  border-left: 3px solid var(--accent-amber);
+  border-radius: var(--radius-control);
+  padding: 12px 16px;
+  margin-bottom: var(--space-3);
+  background: #fff9f0;
 }
 .ask-card.timed-out {
+  border-color: rgba(215, 0, 21, 0.2);
   border-left-color: var(--accent-red);
-  background: rgba(220, 38, 38, .06);
+  background: #ffecee;
 }
-.ask-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.ask-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); }
 .ask-id { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
 .ask-time { margin-left: auto; font-size: 12px; color: var(--text-muted); }
-.ask-question { margin: 0 0 10px; line-height: 1.6; color: var(--text-primary); }
+.ask-question { margin: 0 0 var(--space-3); line-height: 1.6; color: var(--text-primary); }
 .ask-result { margin: 0; font-size: 12px; color: var(--text-muted); }
-.ask-actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.ask-actions { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-end; }
 .ask-actions .el-input { width: 100%; }
 .tool-table { width: 100%; }
 </style>

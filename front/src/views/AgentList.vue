@@ -1,5 +1,5 @@
 <template>
-  <div class="agent-page">
+  <div class="app-page agent-page">
     <div class="page-header">
       <div>
         <h2>Agent 管理</h2>
@@ -226,12 +226,12 @@ onMounted(loadAgents)
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 
 .page-header h2 {
   font-size: 24px;
-  margin-bottom: 6px;
+  margin-bottom: var(--space-2);
 }
 
 .page-header p {
@@ -244,16 +244,17 @@ onMounted(loadAgents)
 }
 
 .panel {
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 16px;
+  border-radius: var(--radius-panel);
+  padding: 20px;
+  box-shadow: var(--shadow-panel);
 }
 
 .name-cell {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .name-cell span {
@@ -264,13 +265,13 @@ onMounted(loadAgents)
 .pagination-wrapper {
   display: flex;
   justify-content: center;
-  padding-top: 16px;
+  padding-top: var(--space-4);
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: var(--space-4);
 }
 
 @media (max-width: 820px) {

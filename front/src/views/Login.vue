@@ -105,38 +105,28 @@ const drawBrandBackground = (time = 0) => {
   const scale = Math.min(window.devicePixelRatio || 1, 2)
   const width = canvas.width / scale
   const height = canvas.height / scale
-  const phase = time / 1000
+  const phase = time / 6000
   context.setTransform(scale, 0, 0, scale, 0, 0)
   context.clearRect(0, 0, width, height)
-  context.fillStyle = '#071b36'
+  context.fillStyle = '#f5f5f7'
   context.fillRect(0, 0, width, height)
 
-  const streamCount = 42
-  for (let index = 0; index < streamCount; index += 1) {
-    const seed = (index * 53) % 97
-    const x = width * (0.12 + ((index * 29) % 84) / 100)
-    const speed = 0.1 + (seed % 7) * 0.018
-    const offset = (phase * speed + seed * 0.037) % 1
-    const y = height * (0.44 + offset * 0.48)
-    const trail = 14 + (seed % 5) * 7
+  const orbs = [
+    { x: 0.28 + Math.sin(phase) * 0.08, y: 0.26 + Math.cos(phase * 0.8) * 0.06, r: 0.56, color: 'rgba(0, 113, 227, 0.18)' },
+    { x: 0.76 + Math.cos(phase * 0.9) * 0.07, y: 0.68 + Math.sin(phase * 0.7) * 0.08, r: 0.62, color: 'rgba(90, 200, 250, 0.22)' },
+    { x: 0.34 + Math.cos(phase * 0.6) * 0.06, y: 0.78 + Math.sin(phase * 1.1) * 0.05, r: 0.48, color: 'rgba(88, 86, 214, 0.13)' }
+  ]
 
-    context.fillStyle = `rgba(37, 99, 235, ${0.12 + (seed % 4) * 0.04})`
-    context.fillRect(x, y - trail, 1, trail)
-    context.fillStyle = `rgba(96, 165, 250, ${0.5 + (seed % 3) * 0.12})`
-    context.fillRect(x - 1, y - 1, 3, 3)
-  }
-
-  const signalCount = 14
-  for (let index = 0; index < signalCount; index += 1) {
-    const seed = (index * 31) % 71
-    const x = width * (0.28 + index * 0.047)
-    const travel = (phase * (0.055 + (seed % 4) * 0.012) + seed * 0.02) % 1
-    const y = height * (0.56 + travel * 0.34)
-    context.fillStyle = 'rgba(59, 130, 246, 0.16)'
-    context.fillRect(x, y - 22, 1, 22)
-    context.fillStyle = '#3b82f6'
-    context.fillRect(x - 2, y - 2, 4, 4)
-  }
+  orbs.forEach(orb => {
+    const cx = width * orb.x
+    const cy = height * orb.y
+    const radius = Math.max(width, height) * orb.r
+    const grad = context.createRadialGradient(cx, cy, 0, cx, cy, radius)
+    grad.addColorStop(0, orb.color)
+    grad.addColorStop(1, 'rgba(245, 245, 247, 0)')
+    context.fillStyle = grad
+    context.fillRect(0, 0, width, height)
+  })
 
   if (!prefersReducedMotion) {
     animationFrame = window.requestAnimationFrame(drawBrandBackground)
@@ -184,7 +174,7 @@ const handleLogin = async () => {
 <style scoped>
 .login-page {
   display: grid;
-  grid-template-columns: clamp(520px, 42.7vw, 720px) minmax(0, 1fr);
+  grid-template-columns: clamp(500px, 43vw, 720px) minmax(0, 1fr);
   min-height: 100vh;
   background: #ffffff;
 }
@@ -193,7 +183,8 @@ const handleLogin = async () => {
   min-height: 100vh;
   position: relative;
   overflow: hidden;
-  background-color: #071b36;
+  background-color: var(--bg-base);
+  border-right: 1px solid var(--border-color);
 }
 
 .brand-canvas {
@@ -210,9 +201,9 @@ const handleLogin = async () => {
   min-height: 100vh;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(64px, 8vw, 132px) clamp(56px, 5.7vw, 96px);
+  padding: clamp(64px, 8vw, 132px) clamp(64px, 5.7vw, 96px);
   padding-bottom: clamp(180px, 24vh, 300px);
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .brand-hero {
@@ -221,10 +212,11 @@ const handleLogin = async () => {
 
 .brand-title {
   margin: 0;
-  color: #ffffff;
-  font-size: clamp(52px, 5vw, 78px);
-  font-weight: 750;
-  line-height: 1.08;
+  color: var(--text-primary);
+  font-size: clamp(48px, 4.8vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
 }
 
 .login-panel-right {
@@ -232,13 +224,13 @@ const handleLogin = async () => {
   align-items: center;
   justify-content: center;
   min-width: 0;
-  padding: 56px 48px;
+  padding: 64px 48px;
   background: #ffffff;
 }
 
 .login-container {
-  width: min(100%, 512px);
-  padding: 0 22px;
+  width: min(100%, 440px);
+  padding: 0 var(--space-6);
   animation: form-enter 320ms var(--ease-out) both;
 }
 
@@ -246,84 +238,90 @@ const handleLogin = async () => {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 46px;
-  color: #111827;
-  font-size: 24px;
-  font-weight: 700;
+  margin-bottom: var(--space-8);
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 
 .brand-mark {
-  color: #2563eb;
+  color: var(--accent-cyan);
+  width: 24px;
+  height: 24px;
 }
 
 .login-header {
-  margin-bottom: 46px;
+  margin-bottom: var(--space-8);
 }
 
 .login-title {
   margin: 0;
-  color: #111827;
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1.2;
+  color: var(--text-primary);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.18;
 }
 
 .login-subtitle {
-  margin: 14px 0 0;
-  color: #64748b;
-  font-size: 16px;
-  line-height: 1.6;
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .login-form {
   display: grid;
-  gap: 28px;
+  gap: 20px;
 }
 
 .form-item {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .form-label {
-  color: #1f2937;
-  font-size: 15px;
+  color: var(--text-secondary);
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
 }
 
 .custom-input :deep(.el-input__wrapper) {
-  min-height: 58px;
-  padding: 0 16px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background: #ffffff;
-  box-shadow: none;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: #fafafc;
+  box-shadow: none !important;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
 .custom-input :deep(.el-input__wrapper:hover) {
-  border-color: #93c5fd;
+  border-color: #b8b8bf;
+  background: #ffffff;
 }
 
 .custom-input :deep(.el-input__wrapper.is-focus) {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  border-color: var(--accent-cyan) !important;
+  background: #ffffff;
+  box-shadow: var(--focus-ring) !important;
 }
 
 .custom-input :deep(.el-input__inner) {
-  color: #111827;
-  font-size: 16px;
+  color: var(--text-primary);
+  font-size: 15px;
 }
 
 .custom-input :deep(.el-input__inner::placeholder) {
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .custom-input :deep(.el-input__prefix-inner),
 .custom-input :deep(.el-input__suffix-inner) {
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .form-options {
@@ -334,45 +332,46 @@ const handleLogin = async () => {
 }
 
 .form-options :deep(.el-checkbox__label) {
-  color: #475569;
-  font-size: 14px;
+  color: var(--text-secondary);
+  font-size: 13.5px;
 }
 
 .form-options :deep(.el-checkbox__inner) {
-  width: 18px;
-  height: 18px;
-  border-color: #cbd5e1;
-  border-radius: 4px;
+  width: 16px;
+  height: 16px;
+  border-color: var(--border-strong);
+  border-radius: 5px;
 }
 
 .form-options :deep(.el-checkbox__input.is-checked .el-checkbox__inner) {
-  border-color: #2563eb;
-  background: #2563eb;
+  border-color: var(--accent-cyan);
+  background: var(--accent-cyan);
 }
 
 .login-btn {
   width: 100%;
-  height: 56px;
-  margin-top: 8px;
-  border-radius: 8px;
-  background: #2563eb;
-  border-color: #2563eb;
-  box-shadow: none;
+  height: 44px;
+  margin-top: 4px;
+  border-radius: 12px;
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 2px 8px rgba(0, 113, 227, 0.22);
   color: #ffffff;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .login-btn:hover:not(.is-loading),
 .login-btn:focus-visible:not(.is-loading) {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+  background: var(--accent-blue-hover);
+  border-color: var(--accent-blue-hover);
+  box-shadow: 0 6px 18px rgba(0, 113, 227, 0.28);
 }
 
 .login-btn:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.22);
-  outline-offset: 3px;
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 @keyframes form-enter {
@@ -398,7 +397,7 @@ const handleLogin = async () => {
   }
 
   .login-panel-right {
-    padding: 48px 32px;
+    padding: 48px var(--space-8);
   }
 
   .login-container {
@@ -422,7 +421,7 @@ const handleLogin = async () => {
 
   .login-panel-right {
     min-height: 100vh;
-    padding: 40px 24px;
+    padding: 40px var(--space-6);
   }
 
   .login-container {
@@ -432,16 +431,16 @@ const handleLogin = async () => {
 
 @media (max-width: 480px) {
   .login-panel-right {
-    padding: 32px 20px;
+    padding: var(--space-8) var(--space-6);
   }
 
   .brand-lockup {
-    margin-bottom: 34px;
+    margin-bottom: var(--space-8);
     font-size: 21px;
   }
 
   .login-header {
-    margin-bottom: 36px;
+    margin-bottom: 40px;
   }
 
   .login-title {
@@ -449,7 +448,7 @@ const handleLogin = async () => {
   }
 
   .login-form {
-    gap: 24px;
+    gap: var(--space-6);
   }
 }
 

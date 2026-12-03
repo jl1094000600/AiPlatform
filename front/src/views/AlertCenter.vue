@@ -1,5 +1,5 @@
 <template>
-  <div class="ops-page">
+  <div class="app-page ops-page">
     <div class="ops-header">
       <div>
         <h2>告警与应急响应</h2>
@@ -125,16 +125,16 @@ onMounted(loadAll)
 </script>
 
 <style scoped>
-.ops-page { padding: 24px; color: var(--text-primary); }
-.ops-header, .actions { display: flex; align-items: center; gap: 12px; }
-.ops-header { justify-content: space-between; margin-bottom: 18px; }
-.ops-header h2 { font-size: 26px; margin-bottom: 6px; }
+.ops-page { color: var(--text-primary); }
+.ops-header, .actions { display: flex; align-items: center; gap: var(--space-3); }
+.ops-header { justify-content: space-between; margin-bottom: var(--space-4); }
+.ops-header h2 { font-size: 26px; margin-bottom: var(--space-2); }
 .muted { color: var(--text-muted); }
-.ops-grid.two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; }
-.ops-panel { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 8px; padding: 18px; }
-.panel-title { font-weight: 700; margin-bottom: 14px; }
-.rule-list { display: flex; flex-direction: column; gap: 12px; }
-.rule-card { display: grid; gap: 6px; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; }
+.ops-grid.two { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-4); }
+.ops-panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-panel); padding: 20px; box-shadow: var(--shadow-panel); }
+.panel-title { font-weight: 600; letter-spacing: -0.015em; margin-bottom: var(--space-4); }
+.rule-list { display: flex; flex-direction: column; gap: 10px; }
+.rule-card { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--border-color); border-radius: var(--radius-control); background: var(--bg-secondary); }
 .rule-card span, .rule-card small { color: var(--text-secondary); }
-.inline-fields { display: flex; gap: 12px; }
+.inline-fields { display: flex; gap: var(--space-3); }
 </style>

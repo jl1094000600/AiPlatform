@@ -1,5 +1,5 @@
 <template>
-  <div class="training-page">
+  <div class="app-page training-page">
     <div class="page-head">
       <div>
         <h2>{{ t('training.title') }}</h2>
@@ -512,45 +512,45 @@ onUnmounted(stopPolling)
 
 <style scoped>
 .training-page { color: var(--text-primary); }
-.page-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
-.page-head h2 { font-size: 28px; margin-bottom: 6px; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-4); }
+.page-head h2 { font-size: 28px; margin-bottom: var(--space-2); }
 .page-head p { color: var(--text-muted); }
 .training-tabs { min-width: 0; }
-.btn-icon { width: 16px; height: 16px; margin-right: 6px; }
-.training-layout { display: grid; grid-template-columns: minmax(360px, 0.85fr) minmax(520px, 1.15fr); gap: 16px; }
-.bottom-layout { margin-top: 16px; grid-template-columns: minmax(520px, 1.2fr) minmax(360px, 0.8fr); }
-.dataset-layout { display: grid; grid-template-columns: minmax(620px, 1.3fr) minmax(360px, 0.7fr); gap: 16px; }
-.panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; }
-.panel-title { font-weight: 700; margin-bottom: 14px; }
-.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.btn-icon { width: 16px; height: 16px; margin-right: var(--space-2); }
+.training-layout { display: grid; grid-template-columns: minmax(360px, 0.85fr) minmax(520px, 1.15fr); gap: var(--space-4); }
+.bottom-layout { margin-top: var(--space-4); grid-template-columns: minmax(520px, 1.2fr) minmax(360px, 0.8fr); }
+.dataset-layout { display: grid; grid-template-columns: minmax(620px, 1.3fr) minmax(360px, 0.7fr); gap: var(--space-4); }
+.panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-panel); padding: 20px; box-shadow: var(--shadow-panel); }
+.panel-title { font-weight: 600; margin-bottom: var(--space-4); }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
 .panel-head .panel-title { margin-bottom: 0; }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.switch-row { display: flex; gap: 18px; margin-bottom: 16px; }
-.action-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.dataset-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.switch-row { display: flex; gap: var(--space-4); margin-bottom: var(--space-4); }
+.action-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.dataset-option { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-width: 0; }
 .dataset-option span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dataset-option small { color: var(--text-muted); flex-shrink: 0; }
-.tool-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; min-width: 0; }
+.tool-row { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); min-width: 0; }
 .file-input { display: none; }
 .file-name { color: var(--text-muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tool-submit { margin-top: 12px; }
-.tool-divider { height: 1px; background: var(--border-color); margin: 18px 0; }
-.preview-block { margin-top: 16px; }
-.preview-head { margin-bottom: 10px; }
-.preview-head .panel-title { margin-bottom: 4px; }
+.tool-submit { margin-top: var(--space-3); }
+.tool-divider { height: 1px; background: var(--border-color); margin: var(--space-4) 0; }
+.preview-block { margin-top: var(--space-4); }
+.preview-head { margin-bottom: var(--space-3); }
+.preview-head .panel-title { margin-bottom: var(--space-1); }
 .preview-meta { color: var(--text-muted); font-size: 12px; }
-.preview-editor { margin-top: 10px; }
-.logs-panel pre { min-height: 280px; max-height: 420px; overflow: auto; padding: 12px; border-radius: 8px; background: #0f172a; color: #e5e7eb; white-space: pre-wrap; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; }
-.metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.metric-item { border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; min-width: 0; }
-.metric-item span { display: block; color: var(--text-muted); font-size: 12px; margin-bottom: 6px; word-break: break-word; }
+.preview-editor { margin-top: var(--space-3); }
+.logs-panel pre { min-height: 280px; max-height: 420px; overflow: auto; padding: 14px 16px; border-radius: var(--radius-control); background: #1d1d1f; color: #f5f5f7; white-space: pre-wrap; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; }
+.metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.metric-item { border: 1px solid var(--border-color); border-radius: var(--radius-control); background: var(--bg-secondary); padding: 12px 14px; min-width: 0; }
+.metric-item span { display: block; color: var(--text-muted); font-size: 12px; margin-bottom: var(--space-2); word-break: break-word; }
 .metric-item strong { font-size: 18px; word-break: break-word; }
-.empty-metrics { color: var(--text-muted); padding: 24px 0; }
+.empty-metrics { color: var(--text-muted); padding: var(--space-6) 0; }
 @media (max-width: 1100px) {
   .training-layout, .bottom-layout, .dataset-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .page-head { flex-direction: column; gap: 12px; }
+  .page-head { flex-direction: column; gap: var(--space-3); }
   .form-grid, .metric-grid { grid-template-columns: 1fr; }
 }
 </style>

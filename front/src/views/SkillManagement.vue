@@ -1,5 +1,5 @@
 <template>
-  <div class="skill-page">
+  <div class="app-page skill-page">
     <div class="page-header">
       <div>
         <h2>Skill 管理</h2>
@@ -381,12 +381,12 @@ onMounted(loadSkills)
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 
 .page-header h2 {
   font-size: 24px;
-  margin-bottom: 6px;
+  margin-bottom: var(--space-2);
 }
 
 .page-header p {
@@ -396,7 +396,7 @@ onMounted(loadSkills)
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-3);
 }
 
 .btn-icon {
@@ -405,71 +405,72 @@ onMounted(loadSkills)
 }
 
 .panel {
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 16px;
+  border-radius: var(--radius-panel);
+  padding: 20px;
+  box-shadow: var(--shadow-panel);
 }
 
 .pagination-wrapper {
   display: flex;
   justify-content: center;
-  margin-top: 18px;
+  margin-top: var(--space-4);
 }
 
 .skill-form {
-  padding-top: 4px;
+  padding-top: var(--space-1);
 }
 
 .ai-generate-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--space-4);
 }
 
 .function-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 10px 0 12px;
+  margin: var(--space-3) 0 var(--space-3);
 }
 
 .function-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
   max-height: 430px;
   overflow: auto;
-  padding-right: 4px;
+  padding-right: var(--space-1);
 }
 
 .function-item {
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 12px;
+  border-radius: var(--radius-control);
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  background: #f8fafc;
+  gap: var(--space-3);
+  background: var(--bg-secondary);
 }
 
 .function-title {
   display: grid;
   grid-template-columns: 1fr 120px 44px;
-  gap: 10px;
+  gap: var(--space-3);
   align-items: center;
 }
 
 .empty-functions {
   border: 1px dashed var(--border-color);
   border-radius: 8px;
-  padding: 24px;
+  padding: var(--space-6);
   color: var(--text-muted);
   text-align: center;
 }

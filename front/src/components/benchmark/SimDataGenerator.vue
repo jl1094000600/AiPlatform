@@ -16,7 +16,7 @@
           :class="{ active: selectedTemplate?.id === template.id }"
           @click="selectTemplate(template)"
         >
-          <div class="template-icon">{{ template.icon }}</div>
+          <div class="template-icon" aria-hidden="true"><component :is="template.icon" /></div>
           <div class="template-info">
             <span class="template-name">{{ template.name }}</span>
             <span class="template-desc">{{ template.description }}</span>
@@ -151,11 +151,11 @@ const emit = defineEmits(['back', 'next'])
 const props = defineProps({ datasetId: [String, Number] })
 
 const templates = [
-  { id: 1, name: '用户信息', icon: '👤', description: '生成用户基本信息，包含姓名、邮箱、手机等' },
-  { id: 2, name: '订单记录', icon: '📦', description: '生成电商订单数据，包含订单号、商品、金额等' },
-  { id: 3, name: '日志数据', icon: '📋', description: '生成系统日志，包含时间、级别、内容等' },
-  { id: 4, name: '评论数据', icon: '💬', description: '生成用户评论，包含评分、内容、时间等' },
-  { id: 5, name: '自定义', icon: '⚙️', description: '从空白模板开始自定义字段规则' }
+  { id: 1, name: '用户信息', icon: 'User', description: '生成用户基本信息，包含姓名、邮箱、手机等' },
+  { id: 2, name: '订单记录', icon: 'Box', description: '生成电商订单数据，包含订单号、商品、金额等' },
+  { id: 3, name: '日志数据', icon: 'Tickets', description: '生成系统日志，包含时间、级别、内容等' },
+  { id: 4, name: '评论数据', icon: 'ChatDotRound', description: '生成用户评论，包含评分、内容、时间等' },
+  { id: 5, name: '自定义', icon: 'Setting', description: '从空白模板开始自定义字段规则' }
 ]
 
 const selectedTemplate = ref(null)
@@ -307,14 +307,14 @@ const handleProceed = () => {
 }
 
 .section-header {
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 
 .section-title {
   font-size: 18px;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .section-desc {
@@ -326,50 +326,54 @@ const handleProceed = () => {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .template-section {
-  margin-bottom: 32px;
+  margin-bottom: var(--space-8);
 }
 
 .template-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .template-card {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px;
-  background: var(--glass-bg);
+  gap: var(--space-4);
+  padding: 16px 18px;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-normal), transform var(--transition-fast);
 }
 
 .template-card:hover {
-  border-color: var(--neon-cyan);
-  background: rgba(0, 212, 255, 0.05);
+  border-color: rgba(0, 113, 227, 0.3);
+  box-shadow: var(--shadow-panel-hover);
+  transform: translateY(-1px);
 }
 
 .template-card.active {
-  border-color: var(--neon-cyan);
-  background: rgba(0, 212, 255, 0.1);
+  border-color: var(--accent-cyan);
+  background: rgba(0, 113, 227, 0.05);
+  box-shadow: var(--focus-ring), var(--shadow-panel);
 }
 
 .template-icon {
   font-size: 28px;
+  color: var(--accent-cyan);
 }
 
 .template-info {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .template-name {
@@ -387,35 +391,36 @@ const handleProceed = () => {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--neon-cyan);
-  color: #000;
+  background: var(--accent-cyan);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .rules-section {
-  margin-bottom: 32px;
+  margin-bottom: var(--space-8);
 }
 
 .rules-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .rule-item {
-  padding: 16px;
-  background: var(--glass-bg);
+  padding: 16px 18px;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
 }
 
 .rule-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
 }
 
 .field-name-input {
@@ -427,14 +432,14 @@ const handleProceed = () => {
 }
 
 .rule-config {
-  padding-left: 12px;
+  padding-left: var(--space-3);
 }
 
 .rule-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 .rule-label {
@@ -449,7 +454,7 @@ const handleProceed = () => {
 }
 
 .add-rule-btn {
-  margin-top: 12px;
+  margin-top: var(--space-3);
   border: 1px dashed var(--border-color);
   background: transparent;
   color: var(--text-secondary);
@@ -461,13 +466,13 @@ const handleProceed = () => {
 }
 
 .generation-section {
-  margin-bottom: 32px;
+  margin-bottom: var(--space-8);
 }
 
 .count-setting {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .count-unit {
@@ -478,27 +483,27 @@ const handleProceed = () => {
 .generator-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  padding-top: 24px;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
   border-top: 1px solid var(--border-color);
 }
 
 .back-btn,
 .reset-btn {
-  padding: 12px 24px;
-  border: 1px solid var(--border-color);
-  background: transparent;
-  color: var(--text-secondary);
-  border-radius: 10px;
+  padding: 0 20px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-primary);
+  border-radius: var(--radius-control);
 }
 
 .generate-btn {
-  padding: 12px 24px;
-  background: var(--neon-primary);
+  padding: 0 22px;
+  background: var(--accent-cyan);
   border: none;
-  color: #000;
+  color: #ffffff;
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 
 .generate-btn:disabled {
@@ -508,16 +513,19 @@ const handleProceed = () => {
 .proceed-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 32px;
-  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  gap: var(--space-2);
+  padding: 0 24px;
+  background: var(--accent-cyan);
   border: none;
-  color: #000;
+  color: #ffffff;
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 
 .proceed-btn:disabled {
   opacity: 0.5;
+}
+@media (max-width: 768px) {
+  .template-grid { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

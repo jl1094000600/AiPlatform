@@ -1,5 +1,5 @@
 <template>
-  <div class="deploy-page">
+  <div class="app-page deploy-page">
     <div class="page-head">
       <div>
         <h2>部署配置</h2>
@@ -225,12 +225,12 @@ onMounted(loadProfiles)
 
 <style scoped>
 .deploy-page { color: var(--text-primary); }
-.page-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
-.page-head h2 { font-size: 24px; margin-bottom: 6px; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-6); }
+.page-head h2 { font-size: 24px; margin-bottom: var(--space-2); }
 .page-head p { color: var(--text-muted); }
-.head-actions { display: flex; gap: 10px; }
-.panel { background: #ffffff; border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; }
-.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.head-actions { display: flex; gap: var(--space-3); }
+.panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-panel); padding: 20px; box-shadow: var(--shadow-panel); }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 :deep(.el-input-number) { width: 100%; }
 @media (max-width: 900px) {
   .page-head, .form-grid { grid-template-columns: 1fr; flex-direction: column; }

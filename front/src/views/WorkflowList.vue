@@ -1,5 +1,5 @@
 <template>
-  <div class="page-container">
+  <div class="app-page page-container">
     <!-- Header -->
     <div class="page-header">
       <div class="header-left">
@@ -212,18 +212,18 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 
 .header-left {
   display: flex;
   align-items: baseline;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .page-title {
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .total-count {
@@ -233,14 +233,14 @@ onMounted(() => {
 
 .header-actions {
   display: flex;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .refresh-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
 }
 
 .btn-icon {
@@ -250,13 +250,13 @@ onMounted(() => {
 
 /* Execution List */
 .execution-list {
-  padding: 20px;
+  padding: var(--space-6);
 }
 
 .execution-table {
   --el-table-bg-color: transparent;
   --el-table-tr-bg-color: transparent;
-  --el-table-header-bg-color: rgba(26, 31, 78, 0.5);
+  --el-table-header-bg-color: var(--bg-secondary);
 }
 
 .execution-id {
@@ -269,84 +269,85 @@ onMounted(() => {
 
 .trigger-badge {
   display: inline-block;
-  padding: 4px 10px;
-  border-radius: 12px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
   font-size: 11px;
   font-weight: 500;
 }
 
 .trigger-badge.manual {
-  background: rgba(0, 240, 255, 0.15);
+  background: rgba(0, 113, 227, 0.1);
   color: var(--accent-cyan);
 }
 
 .trigger-badge.schedule {
-  background: rgba(245, 158, 11, 0.15);
-  color: var(--accent-amber);
+  background: #fff4e5;
+  color: #b25000;
 }
 
 .trigger-badge.event {
-  background: rgba(124, 58, 237, 0.15);
+  background: rgba(88, 86, 214, 0.1);
   color: var(--accent-purple);
 }
 
 .status-badge {
   display: inline-block;
-  padding: 4px 10px;
-  border-radius: 12px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
+  font-weight: 500;
 }
 
 .status-badge.pending {
-  background: rgba(245, 158, 11, 0.15);
-  color: var(--accent-amber);
+  background: #fff4e5;
+  color: #b25000;
 }
 
 .status-badge.running {
-  background: rgba(0, 240, 255, 0.15);
+  background: rgba(0, 113, 227, 0.1);
   color: var(--accent-cyan);
 }
 
 .status-badge.completed {
-  background: rgba(16, 185, 129, 0.15);
+  background: #eaf8ee;
   color: var(--accent-green);
 }
 
 .status-badge.failed {
-  background: rgba(239, 68, 68, 0.15);
+  background: #ffecee;
   color: var(--accent-red);
 }
 
 .status-badge.cancelled {
-  background: rgba(156, 163, 175, 0.15);
-  color: #9ca3af;
+  background: var(--bg-secondary);
+  color: var(--text-muted);
 }
 
 /* Detail Dialog */
 .detail-content {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space-6);
 }
 
 .detail-section h4 {
   font-size: 13px;
   color: var(--text-muted);
-  margin-bottom: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .detail-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .detail-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-2);
 }
 
 .detail-item label {
@@ -355,22 +356,23 @@ onMounted(() => {
 }
 
 .json-preview {
-  background: rgba(10, 14, 39, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  padding: 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
+  padding: 12px 14px;
+  font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--accent-cyan);
+  color: var(--text-primary);
   overflow-x: auto;
   max-height: 200px;
   overflow-y: auto;
 }
 
 .error-message {
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  border-radius: 8px;
-  padding: 12px;
+  background: #ffecee;
+  border: 1px solid rgba(215, 0, 21, 0.18);
+  border-radius: var(--radius-control);
+  padding: 12px 14px;
   font-size: 12px;
   color: var(--accent-red);
 }

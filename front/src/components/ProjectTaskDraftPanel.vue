@@ -94,25 +94,26 @@ function cancel(row) {
 
 <style scoped>
 .task-draft-panel {
-  border: 1px solid var(--el-border-color);
-  border-radius: 10px;
-  padding: 12px 14px;
-  background: var(--el-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-panel);
+  padding: 16px 18px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-panel);
 }
 .panel-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  margin-bottom: var(--space-2);
 }
 .hint {
   color: var(--el-text-color-secondary);
   font-size: 12px;
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
 }
 .row-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   align-items: center;
 }
 </style>

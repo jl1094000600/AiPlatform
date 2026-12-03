@@ -1,5 +1,5 @@
 <template>
-  <div class="governance-page">
+  <div class="app-page governance-page">
     <section class="page-hero">
       <div>
         <p class="eyebrow">AI Output Governance</p>
@@ -455,82 +455,87 @@ onMounted(() => {
 .governance-page {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  color: #111827;
+  gap: var(--space-4);
+  color: var(--text-primary);
 }
 
 .page-hero {
   display: flex;
   justify-content: space-between;
-  gap: 24px;
-  padding: 24px;
-  border: 1px solid #dde5f1;
-  border-radius: 8px;
-  background:
-    linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(20, 184, 166, 0.08)),
-    #ffffff;
+  gap: var(--space-6);
+  padding: 24px 26px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-panel);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-panel);
 }
 
 .eyebrow {
-  margin: 0 0 8px;
-  color: #2563eb;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0;
+  margin: 0 0 6px;
+  color: var(--accent-cyan);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .page-hero h1 {
   margin: 0;
-  font-size: 30px;
+  font-size: 28px;
+  letter-spacing: -0.025em;
   line-height: 1.2;
 }
 
 .subtitle {
   max-width: 680px;
   margin: 10px 0 0;
-  color: #64748b;
-  line-height: 1.7;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.65;
 }
 
 .hero-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(92px, 1fr));
-  gap: 10px;
+  gap: var(--space-3);
   min-width: 340px;
 }
 
 .metric-card {
-  padding: 16px;
-  border: 1px solid #dbeafe;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.82);
+  padding: 16px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
 }
 
 .metric-card span {
   display: block;
-  color: #64748b;
-  font-size: 13px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
 .metric-card strong {
   display: block;
-  margin-top: 8px;
-  font-size: 28px;
+  margin-top: 6px;
+  font-size: 26px;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
 }
 
 .toolbar,
 .records-panel {
-  padding: 16px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background: #ffffff;
+  padding: 18px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-panel);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-panel);
 }
 
 .toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .filter-input {
@@ -544,45 +549,46 @@ onMounted(() => {
 .pagination-row {
   display: flex;
   justify-content: flex-end;
-  padding-top: 16px;
+  padding-top: var(--space-4);
 }
 
 .section-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
 }
 
 .section-header h2 {
   margin: 0;
   font-size: 20px;
+  letter-spacing: -0.02em;
 }
 
 .section-header p {
   margin: 6px 0 0;
-  color: #64748b;
+  color: var(--text-muted);
   line-height: 1.6;
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .detail-stack {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .detail-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .detail-header h2 {
@@ -591,50 +597,51 @@ onMounted(() => {
 }
 
 .risk-bar {
-  height: 8px;
+  height: 7px;
   overflow: hidden;
-  border-radius: 999px;
-  background: #e5e7eb;
+  border-radius: var(--radius-pill);
+  background: var(--bg-segmented);
 }
 
 .risk-bar span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444);
+  background: var(--accent-cyan);
 }
 
 .detail-list {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
   margin: 0;
 }
 
 .detail-list div {
-  padding: 12px;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
 }
 
 .detail-list dt {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
 .detail-list dd {
   margin: 6px 0 0;
-  color: #111827;
+  color: var(--text-primary);
   line-height: 1.6;
   word-break: break-word;
 }
 
 .path-text {
-  font-family: Consolas, Monaco, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
 }
 
 .json-block h3 {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
   font-size: 15px;
 }
 
@@ -642,12 +649,13 @@ onMounted(() => {
   max-height: 260px;
   overflow: auto;
   margin: 0;
-  padding: 12px;
-  border-radius: 8px;
-  background: #0f172a;
-  color: #dbeafe;
+  padding: 14px;
+  border-radius: var(--radius-control);
+  background: #1d1d1f;
+  color: #f5f5f7;
+  font-family: var(--font-mono);
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 @media (max-width: 900px) {

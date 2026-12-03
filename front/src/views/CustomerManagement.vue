@@ -1,5 +1,5 @@
 <template>
-  <div class="ops-page">
+  <div class="app-page ops-page">
     <div class="ops-header">
       <div>
         <h2>客户账户管理</h2>
@@ -114,12 +114,12 @@ onMounted(loadCustomers)
 </script>
 
 <style scoped>
-.ops-page { padding: 24px; color: var(--text-primary); }
-.ops-header, .filter-row { display: flex; align-items: center; gap: 12px; }
-.ops-header { justify-content: space-between; margin-bottom: 18px; }
-.ops-header h2 { font-size: 26px; margin-bottom: 6px; }
+.ops-page { color: var(--text-primary); }
+.ops-header, .filter-row { display: flex; align-items: center; gap: var(--space-3); }
+.ops-header { justify-content: space-between; margin-bottom: var(--space-4); }
+.ops-header h2 { font-size: 26px; margin-bottom: var(--space-2); }
 .muted { color: var(--text-muted); }
-.filter-row { margin-bottom: 18px; }
+.filter-row { margin-bottom: var(--space-4); }
 .filter-row .el-input { width: 240px; }
-.ops-panel { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 8px; padding: 18px; }
+.ops-panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-panel); padding: 20px; box-shadow: var(--shadow-panel); }
 </style>

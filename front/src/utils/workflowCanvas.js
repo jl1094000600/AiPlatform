@@ -1,8 +1,8 @@
 export const WORKFLOW_NODE_TYPES = Object.freeze([
-  { type: 'START', label: '开始', icon: '▶' },
-  { type: 'AGENT', label: 'Agent节点', icon: '⚙' },
-  { type: 'CONDITION', label: '条件分支', icon: '✖' },
-  { type: 'END', label: '结束', icon: '■' }
+  { type: 'START', label: '开始', icon: 'VideoPlay' },
+  { type: 'AGENT', label: 'Agent节点', icon: 'Cpu' },
+  { type: 'CONDITION', label: '条件分支', icon: 'Switch' },
+  { type: 'END', label: '结束', icon: 'CircleCheck' }
 ])
 
 export const WORKFLOW_SCHEMA_VERSION = 1

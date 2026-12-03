@@ -1,5 +1,5 @@
 <template>
-  <div class="admin-page">
+  <div class="app-page admin-page">
     <header class="page-head">
       <div>
         <h2>租户管理</h2>
@@ -102,7 +102,7 @@ onMounted(loadTenants)
 .admin-page {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .page-head {
@@ -113,10 +113,13 @@ onMounted(loadTenants)
 
 .page-head h2 {
   margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.022em;
 }
 
 .page-head p {
-  margin: 6px 0 0;
-  color: #64748b;
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
 }
 </style>

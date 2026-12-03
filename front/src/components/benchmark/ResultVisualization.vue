@@ -8,28 +8,28 @@
     <!-- Summary Cards -->
     <div class="summary-cards">
       <div class="summary-card">
-        <div class="card-icon">📊</div>
+        <div class="card-icon" aria-hidden="true"><DataAnalysis /></div>
         <div class="card-info">
           <span class="card-label">总分</span>
           <span class="card-value mono">{{ summary.totalScore || '-' }}</span>
         </div>
       </div>
       <div class="summary-card">
-        <div class="card-icon">✅</div>
+        <div class="card-icon" aria-hidden="true"><CircleCheck /></div>
         <div class="card-info">
           <span class="card-label">通过率</span>
           <span class="card-value mono">{{ summary.passRate || '-' }}%</span>
         </div>
       </div>
       <div class="summary-card">
-        <div class="card-icon">⏱️</div>
+        <div class="card-icon" aria-hidden="true"><Timer /></div>
         <div class="card-info">
           <span class="card-label">平均耗时</span>
           <span class="card-value mono">{{ summary.avgDuration || '-' }}ms</span>
         </div>
       </div>
       <div class="summary-card">
-        <div class="card-icon">🎯</div>
+        <div class="card-icon" aria-hidden="true"><Aim /></div>
         <div class="card-info">
           <span class="card-label">Agent数量</span>
           <span class="card-value mono">{{ summary.agentCount || 0 }}</span>
@@ -115,7 +115,7 @@
 <script setup>
 import { ref, onMounted, nextTick } from 'vue'
 import { ElMessage } from 'element-plus'
-import { Download } from '@element-plus/icons-vue'
+import { Download, DataAnalysis, CircleCheck, Timer, Aim } from '@element-plus/icons-vue'
 import * as echarts from 'echarts'
 import api from '../../api'
 import { hasPermission } from '../../utils/permissions'
@@ -202,6 +202,8 @@ const loadResults = async () => {
   }
 }
 
+const appleSeriesPalette = ['#0071e3', '#34c759', '#5856d6', '#ff9500', '#5ac8fa', '#ff2d55']
+
 const renderBarChart = (data) => {
   if (!barChartRef.value) return
 
@@ -211,9 +213,10 @@ const renderBarChart = (data) => {
     backgroundColor: 'transparent',
     tooltip: {
       trigger: 'axis',
-      backgroundColor: 'rgba(10, 10, 15, 0.9)',
-      borderColor: 'rgba(0, 212, 255, 0.3)',
-      textStyle: { color: '#fff' }
+      backgroundColor: 'rgba(255, 255, 255, 0.94)',
+      borderColor: 'rgba(0, 0, 0, 0.08)',
+      textStyle: { color: '#1d1d1f' },
+      extraCssText: 'backdrop-filter: saturate(180%) blur(20px); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);'
     },
     grid: {
       left: '3%',
@@ -224,14 +227,14 @@ const renderBarChart = (data) => {
     xAxis: {
       type: 'category',
       data: data.map(d => d.agentName),
-      axisLine: { lineStyle: { color: 'rgba(255,255,255,0.2)' } },
-      axisLabel: { color: 'rgba(255,255,255,0.7)' }
+      axisLine: { lineStyle: { color: 'rgba(0, 0, 0, 0.08)' } },
+      axisLabel: { color: '#86868b' }
     },
     yAxis: {
       type: 'value',
-      axisLine: { lineStyle: { color: 'rgba(255,255,255,0.2)' } },
-      axisLabel: { color: 'rgba(255,255,255,0.7)' },
-      splitLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } }
+      axisLine: { lineStyle: { color: 'rgba(0, 0, 0, 0.08)' } },
+      axisLabel: { color: '#86868b' },
+      splitLine: { lineStyle: { color: 'rgba(0, 0, 0, 0.05)' } }
     },
     series: [
       {
@@ -239,13 +242,10 @@ const renderBarChart = (data) => {
         type: 'bar',
         data: data.map(d => d.score),
         itemStyle: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: '#00d4ff' },
-            { offset: 1, color: '#9b59ff' }
-          ]),
-          borderRadius: [6, 6, 0, 0]
+          color: '#0071e3',
+          borderRadius: [8, 8, 0, 0]
         },
-        barWidth: '50%'
+        barWidth: '44%'
       }
     ]
   }
@@ -266,42 +266,46 @@ const renderRadarChart = (data) => {
   const option = {
     backgroundColor: 'transparent',
     tooltip: {
-      backgroundColor: 'rgba(10, 10, 15, 0.9)',
-      borderColor: 'rgba(0, 212, 255, 0.3)',
-      textStyle: { color: '#fff' }
+      backgroundColor: 'rgba(255, 255, 255, 0.94)',
+      borderColor: 'rgba(0, 0, 0, 0.08)',
+      textStyle: { color: '#1d1d1f' },
+      extraCssText: 'backdrop-filter: saturate(180%) blur(20px); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);'
     },
     radar: {
       indicator: indicators,
       shape: 'polygon',
       splitNumber: 5,
       axisName: {
-        color: 'rgba(255,255,255,0.7)'
+        color: '#515154'
       },
       splitLine: {
-        lineStyle: { color: 'rgba(0, 212, 255, 0.2)' }
+        lineStyle: { color: 'rgba(0, 0, 0, 0.07)' }
       },
       splitArea: {
-        areaStyle: { color: ['rgba(0, 212, 255, 0.05)', 'transparent'] }
+        areaStyle: { color: ['rgba(0, 113, 227, 0.03)', 'transparent'] }
       },
-      axisLine: { lineStyle: { color: 'rgba(0, 212, 255, 0.2)' } }
+      axisLine: { lineStyle: { color: 'rgba(0, 0, 0, 0.08)' } }
     },
     series: [
       {
         type: 'radar',
-        data: (data.values || []).map((v, i) => ({
-          value: v,
-          name: data.agents?.[i] || `Agent ${i + 1}`,
-          areaStyle: {
-            color: 'rgba(0, 212, 255, 0.15)'
-          },
-          lineStyle: {
-            color: '#00d4ff',
-            width: 2
-          },
-          itemStyle: {
-            color: '#00d4ff'
+        data: (data.values || []).map((v, i) => {
+          const color = appleSeriesPalette[i % appleSeriesPalette.length]
+          return {
+            value: v,
+            name: data.agents?.[i] || `Agent ${i + 1}`,
+            areaStyle: {
+              color: i === 0 ? 'rgba(0, 113, 227, 0.14)' : 'rgba(52, 199, 89, 0.12)'
+            },
+            lineStyle: {
+              color,
+              width: 2
+            },
+            itemStyle: {
+              color
+            }
           }
-        }))
+        })
       }
     ]
   }
@@ -318,13 +322,14 @@ const renderTrendChart = (data) => {
     backgroundColor: 'transparent',
     tooltip: {
       trigger: 'axis',
-      backgroundColor: 'rgba(10, 10, 15, 0.9)',
-      borderColor: 'rgba(0, 212, 255, 0.3)',
-      textStyle: { color: '#fff' }
+      backgroundColor: 'rgba(255, 255, 255, 0.94)',
+      borderColor: 'rgba(0, 0, 0, 0.08)',
+      textStyle: { color: '#1d1d1f' },
+      extraCssText: 'backdrop-filter: saturate(180%) blur(20px); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);'
     },
     legend: {
       data: data.legend || ['分数'],
-      textStyle: { color: 'rgba(255,255,255,0.7)' }
+      textStyle: { color: '#515154' }
     },
     grid: {
       left: '3%',
@@ -335,26 +340,23 @@ const renderTrendChart = (data) => {
     xAxis: {
       type: 'category',
       data: data.xAxis || [],
-      axisLine: { lineStyle: { color: 'rgba(255,255,255,0.2)' } },
-      axisLabel: { color: 'rgba(255,255,255,0.7)' }
+      axisLine: { lineStyle: { color: 'rgba(0, 0, 0, 0.08)' } },
+      axisLabel: { color: '#86868b' }
     },
     yAxis: {
       type: 'value',
-      axisLine: { lineStyle: { color: 'rgba(255,255,255,0.2)' } },
-      axisLabel: { color: 'rgba(255,255,255,0.7)' },
-      splitLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } }
+      axisLine: { lineStyle: { color: 'rgba(0, 0, 0, 0.08)' } },
+      axisLabel: { color: '#86868b' },
+      splitLine: { lineStyle: { color: 'rgba(0, 0, 0, 0.05)' } }
     },
-    series: (data.series || [{ name: '分数', type: 'line', data: [], smooth: true }]).map(s => ({
+    series: (data.series || [{ name: '分数', type: 'line', data: [], smooth: true }]).map((s, idx) => ({
       ...s,
       smooth: true,
       itemStyle: {
-        color: s.color || '#00d4ff'
+        color: s.color || appleSeriesPalette[idx % appleSeriesPalette.length]
       },
       areaStyle: {
-        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: 'rgba(0, 212, 255, 0.3)' },
-          { offset: 1, color: 'rgba(0, 212, 255, 0.05)' }
-        ])
+        color: 'rgba(0, 113, 227, 0.1)'
       }
     }))
   }
@@ -416,14 +418,14 @@ onMounted(() => {
 }
 
 .section-header {
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 
 .section-title {
   font-size: 18px;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .section-desc {
@@ -435,34 +437,36 @@ onMounted(() => {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .summary-cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 32px;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
 }
 
 .summary-card {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 20px;
-  background: var(--glass-bg);
+  gap: var(--space-4);
+  padding: 20px 22px;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
 }
 
 .card-icon {
-  font-size: 32px;
+  font-size: 30px;
+  color: var(--accent-cyan);
 }
 
 .card-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .card-label {
@@ -472,22 +476,25 @@ onMounted(() => {
 
 .card-value {
   font-size: 24px;
-  font-weight: 700;
-  color: var(--neon-cyan);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
 }
 
 .charts-section {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
 }
 
 .chart-card {
-  padding: 20px;
-  background: var(--glass-bg);
+  padding: 20px 22px;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
 }
 
 .chart-card.full-width {
@@ -497,8 +504,9 @@ onMounted(() => {
 .chart-title {
   font-size: 14px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 .chart-container {
@@ -506,17 +514,18 @@ onMounted(() => {
 }
 
 .detail-section {
-  margin-top: 24px;
+  margin-top: var(--space-6);
 }
 
 .detail-table {
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
 }
 
 .agent-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1);
 }
 
 .agent-name {
@@ -534,87 +543,87 @@ onMounted(() => {
 }
 
 .metric-value.excellent {
-  color: var(--neon-green);
+  color: var(--accent-green);
 }
 
 .metric-value.good {
-  color: var(--neon-cyan);
+  color: var(--accent-cyan);
 }
 
 .metric-value.fair {
-  color: var(--neon-orange);
+  color: var(--accent-orange);
 }
 
 .metric-value.poor {
-  color: var(--neon-pink);
+  color: var(--accent-red);
 }
 
 .total-score {
   font-size: 16px;
-  font-weight: 700;
-  color: var(--neon-cyan);
+  font-weight: 600;
+  color: var(--accent-cyan);
 }
 
 .rank-badge {
   display: inline-block;
-  width: 36px;
-  height: 36px;
-  line-height: 36px;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
   text-align: center;
   border-radius: 50%;
-  font-weight: 700;
-  font-size: 14px;
+  font-weight: 600;
+  font-size: 13px;
 }
 
 .rank-badge.gold {
-  background: linear-gradient(135deg, #ffd700, #ffaa00);
-  color: #000;
+  background: #fff4e5;
+  color: #b25000;
 }
 
 .rank-badge.silver {
-  background: linear-gradient(135deg, #c0c0c0, #a0a0a0);
-  color: #000;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
 }
 
 .rank-badge.bronze {
-  background: linear-gradient(135deg, #cd7f32, #b06020);
-  color: #fff;
+  background: #fbeee6;
+  color: #8f4419;
 }
 
 .visualization-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  margin-top: 32px;
-  padding-top: 24px;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
   border-top: 1px solid var(--border-color);
 }
 
 .back-btn {
-  padding: 12px 24px;
-  border: 1px solid var(--border-color);
-  background: transparent;
-  color: var(--text-secondary);
-  border-radius: 10px;
+  padding: 0 20px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-primary);
+  border-radius: var(--radius-control);
 }
 
 .export-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  border: 1px solid var(--neon-cyan);
-  background: transparent;
-  color: var(--neon-cyan);
-  border-radius: 10px;
+  gap: var(--space-2);
+  padding: 0 20px;
+  border: 1px solid rgba(0, 113, 227, 0.25);
+  background: rgba(0, 113, 227, 0.08);
+  color: var(--accent-cyan);
+  border-radius: var(--radius-control);
 }
 
 .new-btn {
-  padding: 12px 32px;
-  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  padding: 0 24px;
+  background: var(--accent-cyan);
   border: none;
-  color: #000;
+  color: #ffffff;
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 </style>

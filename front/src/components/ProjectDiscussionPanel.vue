@@ -76,29 +76,30 @@ function onCoordinate() {
 
 <style scoped>
 .discussion-panel {
-  border: 1px solid var(--el-border-color);
-  border-radius: 10px;
-  padding: 12px 14px;
-  background: var(--el-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-panel);
+  padding: 16px 18px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-panel);
 }
 .panel-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  margin-bottom: var(--space-2);
 }
 .hint {
   color: var(--el-text-color-secondary);
   font-size: 12px;
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
 }
 .messages {
   max-height: 280px;
   overflow: auto;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 .msg {
-  padding: 8px 0;
+  padding: var(--space-2) 0;
   border-bottom: 1px solid var(--el-border-color-lighter);
 }
 .msg header {
@@ -108,15 +109,15 @@ function onCoordinate() {
   color: var(--el-text-color-secondary);
 }
 .msg p {
-  margin: 4px 0 0;
+  margin: var(--space-1) 0 0;
   white-space: pre-wrap;
 }
 .composer {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   align-items: flex-end;
 }
 .coord {
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 </style>

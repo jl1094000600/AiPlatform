@@ -1,5 +1,5 @@
 <template>
-  <div class="badcase-page">
+  <div class="app-page badcase-page">
     <section class="metrics-grid">
       <div class="metric-card">
         <span>Total Badcases</span>
@@ -188,47 +188,52 @@ onMounted(async () => {
 .badcase-page {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .metric-card {
-  min-height: 86px;
-  padding: 16px;
+  min-height: 92px;
+  padding: 16px 18px;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  background: #ffffff;
+  border-radius: var(--radius-panel);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-panel);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
 .metric-card span {
-  font-size: 13px;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--text-muted);
 }
 
 .metric-card strong {
-  font-size: 28px;
+  font-size: 26px;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
 }
 
 .toolbar {
   display: grid;
   grid-template-columns: minmax(220px, 1fr) 150px 150px 150px 96px;
-  gap: 10px;
+  gap: var(--space-3);
   align-items: center;
 }
 
 .badcase-table {
   width: 100%;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
   overflow: hidden;
 }
 
@@ -240,33 +245,33 @@ onMounted(async () => {
 .detail-stack {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-4);
 }
 
 .detail-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
 .detail-head strong {
   font-size: 18px;
-  margin-right: 4px;
+  margin-right: var(--space-1);
 }
 
 .detail-block {
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  background: #ffffff;
-  padding: 12px;
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+  padding: 12px 14px;
 }
 
 .detail-block label {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
   text-transform: uppercase;
 }
@@ -282,20 +287,21 @@ onMounted(async () => {
   overflow: auto;
   white-space: pre-wrap;
   word-break: break-word;
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
   line-height: 1.6;
-  color: #111827;
+  color: var(--text-primary);
 }
 
 .detail-block.danger {
-  border-color: #fecaca;
-  background: #fff7f7;
+  border-color: rgba(215, 0, 21, 0.2);
+  background: #ffecee;
 }
 
 .detail-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
   color: var(--text-muted);
   font-size: 12px;
 }

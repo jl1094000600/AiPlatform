@@ -1,5 +1,5 @@
 <template>
-  <div class="model-page">
+  <div class="app-page model-page">
     <div class="page-header">
       <div>
         <h2>{{ t('model.title') }}</h2>
@@ -329,12 +329,12 @@ onMounted(loadModels)
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 
 .page-header h2 {
   font-size: 24px;
-  margin-bottom: 6px;
+  margin-bottom: var(--space-2);
 }
 
 .page-header p {
@@ -349,23 +349,30 @@ onMounted(loadModels)
 .model-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .model-card {
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 18px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-4);
+  transition: box-shadow var(--transition-normal), transform var(--transition-fast);
+}
+
+.model-card:hover {
+  box-shadow: var(--shadow-panel-hover);
+  transform: translateY(-1px);
 }
 
 .card-head {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .card-tags {
@@ -373,12 +380,12 @@ onMounted(loadModels)
   align-items: flex-start;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-2);
 }
 
 .card-head h3 {
   font-size: 18px;
-  margin-bottom: 4px;
+  margin-bottom: var(--space-1);
 }
 
 .card-head span {
@@ -389,20 +396,20 @@ onMounted(loadModels)
 .meta-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: var(--space-3);
 }
 
 .meta-grid div {
-  background: #f8fafc;
-  border-radius: 8px;
-  padding: 10px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-control);
+  padding: 10px 12px;
 }
 
 .meta-grid span {
   display: block;
   color: var(--text-muted);
   font-size: 12px;
-  margin-bottom: 4px;
+  margin-bottom: var(--space-1);
 }
 
 .meta-grid strong {
@@ -420,7 +427,7 @@ onMounted(loadModels)
 
 .model-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   margin-top: auto;
 }
 
@@ -428,33 +435,33 @@ onMounted(loadModels)
   background: #ffffff;
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  padding: 64px 24px;
+  padding: 64px var(--space-6);
   text-align: center;
 }
 
 .empty-state p {
   color: var(--text-muted);
-  margin-bottom: 14px;
+  margin-bottom: var(--space-4);
 }
 
 .pagination-wrapper {
   display: flex;
   justify-content: center;
-  margin-top: 24px;
+  margin-top: var(--space-6);
 }
 
 .doc-note {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 .model-form {
-  padding-top: 4px;
+  padding-top: var(--space-1);
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: var(--space-4);
 }
 
 @media (max-width: 820px) {

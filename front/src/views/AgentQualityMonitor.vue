@@ -1,5 +1,5 @@
 <template>
-  <div class="quality-page">
+  <div class="app-page quality-page">
     <div class="quality-header">
       <div>
         <h2>{{ t('quality.title') }}</h2>
@@ -246,23 +246,23 @@ onMounted(loadAll)
 
 <style scoped>
 .quality-page { color: var(--text-primary); }
-.quality-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.quality-header h2 { font-size: 24px; margin-bottom: 6px; }
-.muted { color: var(--text-muted); }
-.metric-row { display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap: 14px; margin-bottom: 16px; }
-.metric-card, .quality-panel { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 8px; padding: 16px; }
-.metric-card { display: flex; flex-direction: column; gap: 8px; }
-.metric-card span { color: var(--text-muted); }
-.metric-card strong { font-size: 26px; color: var(--accent-cyan); }
-.agent-cell { display: flex; flex-direction: column; gap: 3px; }
+.quality-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6); }
+.quality-header h2 { font-size: 24px; letter-spacing: -0.022em; margin-bottom: 4px; }
+.muted { color: var(--text-muted); font-size: 14px; }
+.metric-row { display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-4); }
+.metric-card, .quality-panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-panel); padding: 18px 20px; box-shadow: var(--shadow-panel); }
+.metric-card { display: flex; flex-direction: column; gap: 6px; }
+.metric-card span { color: var(--text-muted); font-size: 12.5px; font-weight: 500; }
+.metric-card strong { font-size: 26px; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.agent-cell { display: flex; flex-direction: column; gap: 2px; }
 .agent-cell span { color: var(--text-muted); font-size: 12px; }
-.trend-panel { margin-top: 16px; }
-.panel-title { font-weight: 700; margin-bottom: 12px; }
+.trend-panel { margin-top: var(--space-4); }
+.panel-title { font-weight: 600; letter-spacing: -0.015em; margin-bottom: var(--space-3); }
 .trend-list { display: flex; flex-direction: column; gap: 10px; }
-.trend-row { display: grid; grid-template-columns: 120px 1fr 100px; gap: 12px; align-items: center; color: var(--text-secondary); }
-.trend-bar { height: 10px; background: #eef2f7; border-radius: 8px; overflow: hidden; }
-.trend-bar i { display: block; height: 100%; background: #2563eb; }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.trend-row { display: grid; grid-template-columns: 120px 1fr 100px; gap: var(--space-3); align-items: center; color: var(--text-secondary); font-size: 13px; }
+.trend-bar { height: 7px; background: var(--bg-secondary); border-radius: var(--radius-pill); overflow: hidden; }
+.trend-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent-cyan); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 @media (max-width: 1100px) {
   .metric-row { grid-template-columns: repeat(2, 1fr); }
 }

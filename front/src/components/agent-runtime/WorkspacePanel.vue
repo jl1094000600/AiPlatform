@@ -159,17 +159,17 @@ onMounted(load)
 </script>
 
 <style scoped>
-.workspace-panel { display: flex; flex-direction: column; gap: 12px; }
-.panel-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.status-line { display: flex; align-items: center; gap: 10px; }
+.workspace-panel { display: flex; flex-direction: column; gap: var(--space-3); }
+.panel-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.status-line { display: flex; align-items: center; gap: var(--space-3); }
 .hint { color: var(--text-muted); font-size: 12px; }
 .workdir {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: rgba(148, 163, 184, .08);
+  gap: var(--space-3);
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
   font-size: 13px;
 }
 .workdir span { color: var(--text-muted); flex-shrink: 0; }
@@ -182,18 +182,18 @@ onMounted(load)
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 .block-head h4 { margin: 0; font-size: 14px; }
 .file-path { font-family: var(--font-mono); font-size: 12px; }
 .logs-scroll {
   max-height: 220px;
   overflow: auto;
-  border: 1px solid var(--glass-border);
-  border-radius: 8px;
-  background: rgba(15, 23, 42, .04);
-  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+  padding: 12px 14px;
 }
 .logs-scroll pre {
   margin: 0;

@@ -339,14 +339,14 @@ onMounted(() => {
 }
 
 .section-header {
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 
 .section-title {
   font-size: 18px;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .section-desc {
@@ -358,21 +358,22 @@ onMounted(() => {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .agent-section {
-  margin-bottom: 32px;
+  margin-bottom: var(--space-8);
 }
 
 .agent-table {
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
 }
 
 .agent-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1);
 }
 
 .agent-name {
@@ -387,20 +388,21 @@ onMounted(() => {
 
 .category-tag {
   display: inline-block;
-  padding: 4px 10px;
-  background: rgba(139, 92, 246, 0.15);
-  border: 1px solid rgba(139, 92, 246, 0.3);
-  border-radius: 6px;
+  padding: 2px 10px;
+  background: rgba(88, 86, 214, 0.1);
+  border: none;
+  border-radius: var(--radius-pill);
   font-size: 12px;
-  color: var(--neon-purple);
+  font-weight: 500;
+  color: var(--accent-purple);
 }
 
 .status-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
-  border-radius: 20px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
   font-weight: 500;
 }
@@ -412,43 +414,43 @@ onMounted(() => {
 }
 
 .status-badge.online {
-  background: rgba(0, 255, 136, 0.15);
-  color: var(--neon-green);
+  background: #eaf8ee;
+  color: var(--accent-green);
 }
 .status-badge.online .status-dot {
-  background: var(--neon-green);
+  background: #34c759;
 }
 
 .status-badge.offline {
-  background: rgba(255, 170, 0, 0.15);
-  color: var(--neon-orange);
+  background: #fff4e5;
+  color: #b25000;
 }
 .status-badge.offline .status-dot {
-  background: var(--neon-orange);
+  background: #ff9500;
 }
 
 .status-badge.draft {
-  background: rgba(155, 89, 255, 0.15);
-  color: var(--neon-purple);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
 }
 .status-badge.draft .status-dot {
-  background: var(--neon-purple);
+  background: var(--text-muted);
 }
 
 .config-section {
-  margin-bottom: 32px;
+  margin-bottom: var(--space-8);
 }
 
 .config-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: var(--space-6);
 }
 
 .config-item {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .config-label {
@@ -463,26 +465,27 @@ onMounted(() => {
 }
 
 .progress-section {
-  margin-bottom: 32px;
+  margin-bottom: var(--space-8);
 }
 
 .progress-info {
-  padding: 20px;
-  background: var(--glass-bg);
+  padding: 20px 24px;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
 }
 
 .progress-stats {
   display: flex;
-  gap: 32px;
-  margin-bottom: 16px;
+  gap: var(--space-8);
+  margin-bottom: var(--space-4);
 }
 
 .stat-item {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .stat-label {
@@ -492,7 +495,7 @@ onMounted(() => {
 
 .stat-value {
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -503,7 +506,7 @@ onMounted(() => {
 .progress-detail {
   display: flex;
   justify-content: space-between;
-  margin-top: 12px;
+  margin-top: var(--space-3);
   font-size: 12px;
   color: var(--text-muted);
 }
@@ -511,26 +514,26 @@ onMounted(() => {
 .selector-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  padding-top: 24px;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
   border-top: 1px solid var(--border-color);
 }
 
 .back-btn {
-  padding: 12px 24px;
+  padding: var(--space-3) var(--space-6);
   border: 1px solid var(--border-color);
   background: transparent;
   color: var(--text-secondary);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .start-btn {
-  padding: 12px 32px;
-  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+  padding: var(--space-3) var(--space-8);
+  background: var(--accent-cyan);
   border: none;
-  color: #000;
+  color: #ffffff;
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .start-btn:disabled {
@@ -540,13 +543,13 @@ onMounted(() => {
 .proceed-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 32px;
-  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-8);
+  background: var(--accent-cyan);
   border: none;
-  color: #000;
+  color: #ffffff;
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .proceed-btn:disabled {

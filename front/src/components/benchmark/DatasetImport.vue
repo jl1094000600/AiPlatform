@@ -14,11 +14,7 @@
       @drop.prevent="handleDrop"
     >
       <div class="upload-icon">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-          <polyline points="17 8 12 3 7 8" />
-          <line x1="12" y1="3" x2="12" y2="15" />
-        </svg>
+        <Upload class="ui-state-icon" aria-hidden="true" />
       </div>
       <p class="upload-text">将文件拖拽到此处，或<span class="upload-link" @click="triggerFileInput">点击上传</span></p>
       <p class="upload-hint">{{ canUpload ? '支持 .csv, .json, .jsonl, .xls, .xlsx, .txt, .xml 文件' : '当前账号无基准测试执行权限' }}</p>
@@ -38,7 +34,7 @@
       <div class="file-items">
         <div v-for="(file, index) in uploadedFiles" :key="index" class="file-item">
           <div class="file-icon">
-            <span>{{ getFileIcon(file.name) }}</span>
+            <component :is="getFileIcon(file.name)" aria-hidden="true" />
           </div>
           <div class="file-info">
             <span class="file-name">{{ file.name }}</span>
@@ -222,15 +218,15 @@ const formatFileSize = (bytes) => {
 const getFileIcon = (filename) => {
   const ext = filename.split('.').pop().toLowerCase()
   const icons = {
-    csv: '📄',
-    json: '📋',
-    jsonl: '📋',
-    xls: '📊',
-    xlsx: '📊',
-    txt: '📝',
-    xml: '📰'
+    csv: 'Document',
+    json: 'Tickets',
+    jsonl: 'Tickets',
+    xls: 'DataAnalysis',
+    xlsx: 'DataAnalysis',
+    txt: 'EditPen',
+    xml: 'Document'
   }
-  return icons[ext] || '📁'
+  return icons[ext] || 'FolderOpened'
 }
 
 const resetImport = () => {
@@ -262,14 +258,14 @@ const handleProceed = () => {
 }
 
 .section-header {
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 
 .section-title {
   font-size: 18px;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .section-desc {
@@ -278,19 +274,21 @@ const handleProceed = () => {
 }
 
 .upload-area {
-  border: 2px dashed var(--border-color);
-  border-radius: 16px;
-  padding: 48px 24px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-panel);
+  padding: 48px var(--space-6);
   text-align: center;
-  background: var(--glass-bg);
-  transition: all 0.3s ease;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-panel);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-normal);
   cursor: pointer;
 }
 
 .upload-area:hover,
 .upload-area.drag-over {
-  border-color: var(--neon-cyan);
-  background: rgba(0, 212, 255, 0.05);
+  border-color: var(--accent-cyan);
+  background: rgba(0, 113, 227, 0.04);
+  box-shadow: var(--shadow-panel-hover);
 }
 
 .upload-area.disabled {
@@ -299,19 +297,24 @@ const handleProceed = () => {
 }
 
 .upload-icon {
-  color: var(--text-muted);
-  margin-bottom: 16px;
+  color: var(--accent-cyan);
+  margin-bottom: var(--space-4);
 }
 
 .upload-text {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--text-secondary);
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .upload-link {
-  color: var(--neon-cyan);
+  color: var(--accent-cyan);
+  font-weight: 500;
   cursor: pointer;
+  text-decoration: none;
+}
+
+.upload-link:hover {
   text-decoration: underline;
 }
 
@@ -321,34 +324,36 @@ const handleProceed = () => {
 }
 
 .file-list {
-  margin-top: 24px;
+  margin-top: var(--space-6);
 }
 
 .list-title {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .file-items {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .file-item {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   padding: 12px 16px;
-  background: var(--glass-bg);
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-panel);
 }
 
 .file-icon {
   font-size: 24px;
+  color: var(--accent-cyan);
 }
 
 .file-info {
@@ -377,29 +382,30 @@ const handleProceed = () => {
 .status-tag {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 12px;
-  border-radius: 20px;
+  gap: var(--space-1);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
+  font-weight: 500;
 }
 
 .status-tag.success {
-  background: rgba(0, 255, 136, 0.15);
-  color: var(--neon-green);
+  background: #eaf8ee;
+  color: var(--accent-green);
 }
 
 .status-tag.error {
-  background: rgba(239, 68, 68, 0.15);
-  color: var(--neon-pink);
+  background: #ffecee;
+  color: var(--accent-red);
 }
 
 .status-tag.loading {
-  background: rgba(59, 130, 246, 0.15);
-  color: #3b82f6;
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--accent-cyan);
 }
 
 .file-remove {
-  padding: 8px;
+  padding: var(--space-2);
   border: none;
   background: transparent;
   color: var(--text-muted);
@@ -408,19 +414,19 @@ const handleProceed = () => {
 }
 
 .file-remove:hover {
-  background: rgba(239, 68, 68, 0.1);
-  color: var(--neon-pink);
+  background: #ffecee;
+  color: var(--accent-red);
 }
 
 .data-preview {
-  margin-top: 24px;
+  margin-top: var(--space-6);
 }
 
 .preview-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .preview-count {
@@ -429,36 +435,36 @@ const handleProceed = () => {
 }
 
 .preview-table {
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .import-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  margin-top: 32px;
-  padding-top: 24px;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
   border-top: 1px solid var(--border-color);
 }
 
 .reset-btn {
-  padding: 12px 24px;
+  padding: var(--space-3) var(--space-6);
   border: 1px solid var(--border-color);
   background: transparent;
   color: var(--text-secondary);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .proceed-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 32px;
-  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-8);
+  background: var(--accent-cyan);
   border: none;
-  color: #000;
+  color: #ffffff;
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .proceed-btn:disabled {

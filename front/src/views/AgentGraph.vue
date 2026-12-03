@@ -1,5 +1,5 @@
 <template>
-  <div class="page-container">
+  <div class="app-page page-container">
     <!-- Header -->
     <div class="page-header">
       <div class="header-left">
@@ -64,10 +64,7 @@
       <!-- Empty State -->
       <div v-if="!graphLoading && graphData.nodes.length === 0" class="empty-state">
         <div class="empty-icon">
-          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M8 12h8M12 8v4"/>
-          </svg>
+          <Connection class="ui-state-icon" aria-hidden="true" />
         </div>
         <div class="empty-title">暂无Agent数据</div>
         <div class="empty-desc">当前没有在线的Agent节点，请检查Agent服务状态</div>
@@ -82,10 +79,7 @@
       <!-- Error State -->
       <div v-if="graphError" class="error-state">
         <div class="error-icon">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M15 9l-6 6M9 9l6 6"/>
-          </svg>
+          <CircleClose class="ui-state-icon" aria-hidden="true" />
         </div>
         <div class="error-title">加载失败</div>
         <div class="error-desc">{{ graphError }}</div>
@@ -198,9 +192,9 @@ const nodeCount = computed(() => {
 const edgeCount = computed(() => graphData.value.edges.length)
 
 const statusColors = {
-  online: '#00ff88',
-  offline: '#9ca3af',
-  error: '#ff6b9d'
+  online: '#34c759',
+  offline: '#8e8e93',
+  error: '#ff3b30'
 }
 
 const getStatusText = (status) => {
@@ -442,19 +436,9 @@ const updateChart = () => {
     name: node.name,
     symbolSize: 70,
     itemStyle: {
-      color: {
-        type: 'radial',
-        x: 0.5,
-        y: 0.5,
-        r: 0.6,
-        colorStops: [
-          { offset: 0, color: getNodeColor(node.status) },
-          { offset: 0.8, color: getNodeColor(node.status) },
-          { offset: 1, color: 'rgba(0,0,0,0.3)' }
-        ]
-      },
+      color: getNodeColor(node.status),
       shadowColor: getNodeColor(node.status),
-      shadowBlur: 20
+      shadowBlur: 0
     },
     status: node.status,
     instanceId: node.instanceId,
@@ -476,24 +460,8 @@ const updateChart = () => {
       lineStyle: {
         width: lineWidth,
         type: isConfigured ? 'solid' : 'dashed',
-        color: isActive
-          ? { type: 'linear', x: 0, y: 0, x2: 1, y2: 0, colorStops: [
-              { offset: 0, color: '#00ff88' },
-              { offset: 0.5, color: '#00f0ff' },
-              { offset: 1, color: '#00ff88' }
-            ] }
-          : isConfigured
-          ? { type: 'linear', x: 0, y: 0, x2: 1, y2: 0, colorStops: [
-              { offset: 0, color: '#10b981' },
-              { offset: 0.5, color: '#22d3ee' },
-              { offset: 1, color: '#10b981' }
-            ] }
-          : { type: 'linear', x: 0, y: 0, x2: 1, y2: 0, colorStops: [
-              { offset: 0, color: '#8b5cf6' },
-              { offset: 0.5, color: '#00f0ff' },
-              { offset: 1, color: '#ff00aa' }
-            ] },
-        opacity: 0.7,
+        color: isActive ? '#248a3d' : isConfigured ? '#0071e3' : '#aeb0b8',
+        opacity: 0.78,
         curveness: 0.2
       },
       edgeId: edge.edgeId,
@@ -512,23 +480,23 @@ const updateChart = () => {
     backgroundColor: 'transparent',
     tooltip: {
       trigger: 'item',
-      backgroundColor: 'rgba(17, 17, 17, 0.95)',
-      borderColor: 'rgba(0, 240, 255, 0.3)',
+      backgroundColor: 'rgba(255, 255, 255, 0.92)',
+      borderColor: 'rgba(0, 0, 0, 0.08)',
       borderWidth: 1,
-      textStyle: { color: '#fff' },
-      extraCssText: 'backdrop-filter: blur(10px); border-radius: 12px;',
+      textStyle: { color: '#1d1d1f' },
+      extraCssText: 'backdrop-filter: saturate(180%) blur(20px); border-radius: 12px; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);',
       formatter: (params) => {
         if (params.dataType === 'node') {
-          return `<div style="padding: 8px 0;">
-            <strong style="color: #00f0ff; font-size: 14px;">${params.data.name}</strong><br/>
-            <span style="color: #888; font-size: 11px;">状态: ${getStatusText(params.data.status)}</span><br/>
-            <span style="color: #888; font-size: 11px;">ID: #${params.data.id}</span>
+          return `<div style="padding: 6px 2px;">
+            <strong style="color: #0071e3; font-size: 13px;">${params.data.name}</strong><br/>
+            <span style="color: #515154; font-size: 11px;">状态: ${getStatusText(params.data.status)}</span><br/>
+            <span style="color: #86868b; font-size: 11px;">ID: #${params.data.id}</span>
           </div>`
         }
         if (params.dataType === 'edge') {
-          return `<div style="padding: 8px 0;">
-            <span style="color: #8b5cf6;">调用统计</span><br/>
-            <span style="color: #00f0ff; font-size: 14px;">${params.data.callCount || 0}</span> 次调用
+          return `<div style="padding: 6px 2px;">
+            <span style="color: #5856d6; font-weight: 600;">调用统计</span><br/>
+            <span style="color: #0071e3; font-size: 14px; font-weight: 600;">${params.data.callCount || 0}</span> 次调用
           </div>`
         }
         return ''
@@ -554,19 +522,20 @@ const updateChart = () => {
         show: true,
         position: 'bottom',
         formatter: '{b}',
-        color: '#e5e7eb',
+        color: '#1d1d1f',
         fontSize: 12,
-        fontFamily: 'Outfit, sans-serif'
+        fontWeight: 500,
+        fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif'
       },
       lineStyle: {
         curveness: 0.25
       },
       emphasis: {
         focus: 'adjacency',
-        lineStyle: { width: 4, color: '#00f0ff' },
-        itemStyle: { borderWidth: 4, borderColor: '#fff', shadowBlur: 30 }
+        lineStyle: { width: 3.5, color: '#0071e3' },
+        itemStyle: { borderWidth: 3, borderColor: '#fff', shadowBlur: 18, shadowColor: 'rgba(0, 113, 227, 0.28)' }
       },
-      animationDuration: 1500,
+      animationDuration: 1200,
       animationEasing: 'cubicOut'
     }]
   })
@@ -638,7 +607,7 @@ const initMinimap = () => {
   if (!minimapRef.value) return
   minimap = echarts.init(minimapRef.value)
   minimap.setOption({
-    backgroundColor: 'rgba(26, 31, 78, 0.6)',
+    backgroundColor: '#f3f6fa',
     series: [{
       type: 'graph',
       layout: 'force',
@@ -708,18 +677,18 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 
 .header-left {
   display: flex;
   align-items: baseline;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .page-title {
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .total-count {
@@ -729,7 +698,7 @@ onUnmounted(() => {
 
 .header-actions {
   display: flex;
-  gap: 12px;
+  gap: var(--space-3);
   align-items: center;
 }
 
@@ -741,15 +710,15 @@ onUnmounted(() => {
 .refresh-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
 }
 
 .export-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
   background: rgba(16, 185, 129, 0.1);
   border-color: rgba(16, 185, 129, 0.3);
   color: var(--accent-green);
@@ -763,8 +732,8 @@ onUnmounted(() => {
 .link-mode-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 18px;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
 }
 
 .btn-icon {
@@ -803,18 +772,21 @@ onUnmounted(() => {
   left: 16px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  background: rgba(26, 31, 78, 0.8);
-  backdrop-filter: blur(8px);
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  gap: var(--space-2);
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-panel);
   z-index: 10;
 }
 
 .zoom-level {
   font-size: 12px;
   color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
   min-width: 40px;
   text-align: center;
 }
@@ -826,12 +798,13 @@ onUnmounted(() => {
   right: 16px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  background: rgba(0, 255, 136, 0.1);
-  backdrop-filter: blur(8px);
-  border-radius: 8px;
-  border: 1px solid rgba(0, 255, 136, 0.3);
+  gap: var(--space-2);
+  padding: 6px 14px;
+  background: rgba(234, 248, 238, 0.88);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(36, 138, 61, 0.2);
   z-index: 10;
 }
 
@@ -839,7 +812,7 @@ onUnmounted(() => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--neon-green);
+  background: #34c759;
   animation: pulse 1.5s ease-in-out infinite;
 }
 
@@ -850,8 +823,8 @@ onUnmounted(() => {
 
 .indicator-text {
   font-size: 12px;
-  color: var(--neon-green);
-  font-weight: 500;
+  color: var(--accent-green);
+  font-weight: 600;
 }
 
 /* Minimap */
@@ -861,10 +834,13 @@ onUnmounted(() => {
   bottom: 16px;
   width: 150px;
   height: 100px;
-  background: rgba(26, 31, 78, 0.6);
-  backdrop-filter: blur(8px);
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
   z-index: 10;
 }
 
@@ -872,21 +848,23 @@ onUnmounted(() => {
 .fullscreen-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
-  background: rgba(124, 58, 237, 0.1);
-  border-color: rgba(124, 58, 237, 0.3);
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: rgba(88, 86, 214, 0.08);
+  border-color: rgba(88, 86, 214, 0.22);
   color: var(--accent-purple);
 }
 
 .fullscreen-btn:hover {
-  background: rgba(124, 58, 237, 0.2);
+  background: rgba(88, 86, 214, 0.14);
   border-color: var(--accent-purple);
 }
 
 .chart-container {
   width: 100%;
   height: 100%;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 .connection-overlay {
@@ -897,10 +875,9 @@ onUnmounted(() => {
 }
 
 .draft-line {
-  stroke: #22d3ee;
-  stroke-width: 3;
+  stroke: var(--accent-cyan);
+  stroke-width: 2.5;
   stroke-dasharray: 8 6;
-  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.8));
 }
 
 /* Detail Panel */
@@ -908,14 +885,14 @@ onUnmounted(() => {
 .edge-detail {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 0 8px;
+  gap: var(--space-6);
+  padding: 0 var(--space-2);
 }
 
 .detail-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-2);
 }
 
 .detail-label {
@@ -932,26 +909,26 @@ onUnmounted(() => {
 
 .status-badge {
   display: inline-block;
-  padding: 4px 12px;
-  border-radius: 12px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
   font-weight: 500;
   width: fit-content;
 }
 
 .status-badge.online {
-  background: rgba(0, 255, 136, 0.15);
-  color: var(--neon-green);
+  background: #eaf8ee;
+  color: var(--accent-green);
 }
 
 .status-badge.offline {
-  background: rgba(156, 163, 175, 0.15);
-  color: #9ca3af;
+  background: var(--bg-secondary);
+  color: var(--text-muted);
 }
 
 .status-badge.error {
-  background: rgba(255, 107, 157, 0.15);
-  color: var(--neon-pink);
+  background: #ffecee;
+  color: var(--accent-red);
 }
 
 /* Empty State */
@@ -966,14 +943,14 @@ onUnmounted(() => {
 
 .empty-icon {
   color: var(--text-muted);
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 .empty-title {
   font-size: 18px;
   font-weight: 600;
   color: var(--text-secondary);
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .empty-desc {
@@ -995,11 +972,11 @@ onUnmounted(() => {
 .loading-spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid rgba(0, 212, 255, 0.2);
-  border-top-color: var(--neon-cyan);
+  border: 3px solid rgba(0, 113, 227, 0.16);
+  border-top-color: var(--accent-cyan);
   border-radius: 50%;
   animation: spin 1s linear infinite;
-  margin: 0 auto 16px;
+  margin: 0 auto var(--space-4);
 }
 
 @keyframes spin {
@@ -1023,25 +1000,25 @@ onUnmounted(() => {
 
 .error-icon {
   color: var(--neon-pink);
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 .error-title {
   font-size: 18px;
   font-weight: 600;
   color: var(--text-secondary);
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .error-desc {
   font-size: 14px;
   color: var(--text-muted);
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 .retry-btn {
-  --el-button-bg-color: rgba(0, 212, 255, 0.1);
-  --el-button-border-color: rgba(0, 212, 255, 0.3);
-  --el-button-text-color: var(--neon-cyan);
+  --el-button-bg-color: rgba(0, 113, 227, 0.08);
+  --el-button-border-color: rgba(0, 113, 227, 0.24);
+  --el-button-text-color: var(--accent-cyan);
 }
 </style>

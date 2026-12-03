@@ -122,17 +122,17 @@ onMounted(load)
 </script>
 
 <style scoped>
-.trace-panel { display: flex; flex-direction: column; gap: 12px; }
-.panel-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.trace-panel { display: flex; flex-direction: column; gap: var(--space-3); }
+.panel-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .hint { color: var(--text-muted); font-size: 12px; }
-.trace-timeline { padding-left: 4px; }
+.trace-timeline { padding-left: var(--space-1); }
 .span-card {
-  border: 1px solid var(--glass-border);
-  border-radius: 8px;
-  padding: 10px 12px;
-  background: rgba(148, 163, 184, .06);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
+  padding: 12px 14px;
+  background: var(--bg-secondary);
 }
-.span-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.span-head { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
 .span-duration { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
 .span-detail { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-secondary); word-break: break-word; }
 </style>

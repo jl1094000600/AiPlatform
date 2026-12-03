@@ -1,5 +1,5 @@
 <template>
-  <div class="ops-page">
+  <div class="app-page ops-page">
     <div class="ops-header">
       <div>
         <h2>低代码调用界面</h2>
@@ -125,13 +125,13 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.ops-page { padding: 24px; color: var(--text-primary); }
-.ops-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-.ops-header h2 { font-size: 26px; margin-bottom: 6px; }
+.ops-page { color: var(--text-primary); }
+.ops-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4); }
+.ops-header h2 { font-size: 26px; margin-bottom: var(--space-2); }
 .muted { color: var(--text-muted); }
-.ops-grid.two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 18px; }
-.ops-panel { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 8px; padding: 18px; }
-.panel-title { font-weight: 700; margin-bottom: 14px; }
-.result-box { margin-top: 14px; border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; }
-pre { margin-top: 8px; white-space: pre-wrap; color: var(--accent-cyan); max-height: 260px; overflow: auto; }
+.ops-grid.two { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--space-4); }
+.ops-panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-panel); padding: 20px; box-shadow: var(--shadow-panel); }
+.panel-title { font-weight: 600; letter-spacing: -0.015em; margin-bottom: var(--space-4); }
+.result-box { margin-top: var(--space-4); border: 1px solid var(--border-color); border-radius: var(--radius-control); background: var(--bg-secondary); padding: 12px 14px; }
+pre { margin-top: var(--space-2); font-family: var(--font-mono); font-size: 12.5px; white-space: pre-wrap; color: var(--text-primary); max-height: 260px; overflow: auto; }
 </style>

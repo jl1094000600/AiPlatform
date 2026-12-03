@@ -1,5 +1,5 @@
 <template>
-  <div class="prompt-page">
+  <div class="app-page prompt-page">
     <header class="page-head">
       <div>
         <h2>提示词工程</h2>
@@ -526,7 +526,7 @@ onMounted(loadAll)
 .prompt-page {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--space-4);
 }
 
 .page-head,
@@ -534,7 +534,7 @@ onMounted(loadAll)
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .page-head h2,
@@ -545,7 +545,7 @@ onMounted(loadAll)
 .page-head p,
 .section-title p,
 .muted {
-  margin: 6px 0 0;
+  margin: var(--space-2) 0 0;
   color: #64748b;
   line-height: 1.6;
 }
@@ -554,95 +554,107 @@ onMounted(loadAll)
 .inline-actions,
 .editor-actions {
   display: flex;
-  gap: 10px;
+  gap: var(--space-3);
   align-items: center;
 }
 
 .workspace-grid {
   display: grid;
   grid-template-columns: 300px minmax(520px, 1fr) 300px;
-  gap: 16px;
+  gap: var(--space-4);
   align-items: start;
 }
 
 .bottom-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .panel {
-  padding: 16px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background: #fff;
+  padding: 18px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-panel);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-panel);
 }
 
 .filter-row {
   display: grid;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
 }
 
 .prompt-items {
   display: grid;
   gap: 10px;
   min-height: 360px;
+  align-content: start;
 }
 
 .prompt-item,
 .version-pill,
 .run-list button {
   width: 100%;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
   text-align: left;
   cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.prompt-item:hover,
+.version-pill:hover,
+.run-list button:hover {
+  background: #ffffff;
+  box-shadow: var(--shadow-panel);
 }
 
 .prompt-item {
   display: grid;
   gap: 4px;
-  padding: 12px;
+  padding: 12px 14px;
 }
 
 .prompt-item.active,
 .version-pill.active {
-  border-color: #2563eb;
-  background: #eff6ff;
+  border-color: var(--accent-cyan);
+  background: rgba(0, 113, 227, 0.07);
+  color: var(--accent-cyan);
 }
 
 .item-title {
-  font-weight: 700;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .item-meta,
 .item-score {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
 .version-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 16px 0;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
 }
 
 .version-pill {
   width: auto;
-  padding: 9px 12px;
+  padding: var(--space-2) var(--space-3);
 }
 
 .version-pill span {
-  margin-left: 8px;
+  margin-left: var(--space-2);
   color: #64748b;
 }
 
 .prompt-editor {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .editor-actions {
@@ -655,16 +667,16 @@ onMounted(loadAll)
 
 .side-panel {
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .info-block h3 {
-  margin: 0 0 10px;
+  margin: 0 0 var(--space-3);
 }
 
 .info-block dl {
   display: grid;
-  gap: 10px;
+  gap: var(--space-3);
   margin: 0;
 }
 
@@ -674,19 +686,19 @@ onMounted(loadAll)
 }
 
 .info-block dd {
-  margin: 3px 0 0;
+  margin: var(--space-1) 0 0;
   word-break: break-word;
 }
 
 .run-list,
 .opt-list {
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .run-list button,
 .opt-list div {
-  padding: 10px;
+  padding: var(--space-3);
 }
 
 .run-list strong {
@@ -703,7 +715,7 @@ onMounted(loadAll)
 }
 
 .compact {
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .empty-state,
@@ -717,7 +729,7 @@ onMounted(loadAll)
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 @media (max-width: 1180px) {
